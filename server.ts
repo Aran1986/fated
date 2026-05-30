@@ -5,6 +5,7 @@ import http from "http";
 import { WebSocketServer, WebSocket } from "ws";
 import { GoogleGenAI } from "@google/genai";
 import crypto from "crypto";
+import { Pool } from "pg";
 
 const app = express();
 const server = http.createServer(app);
@@ -14,7 +15,12 @@ const PORT = 3000;
 
 app.use(express.json());
 
-// In-Memory Database Simulation to mock PostgreSQL backend for the prototype
+// Set up PostgreSQL Pool if DATABASE_URL is provided in environment variables
+const pool = process.env.DATABASE_URL 
+  ? new Pool({ connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: false } }) 
+  : null;
+
+// Fallback in-memory arrays if database is not yet configured or for AI profiles
 let users: any[] = [];
 let matches: any[] = [
   {

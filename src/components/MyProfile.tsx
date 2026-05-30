@@ -34,7 +34,7 @@ export default function MyProfile() {
     if (e.target.files && e.target.files.length > 0) {
       // Create local blob URLs for immediate display instead of uploading to mock server
       // In production, we would upload to S3/R2 here
-      const newUrls = Array.from(e.target.files).map(file => URL.createObjectURL(file));
+      const newUrls = Array.from(e.target.files).map((file: File) => URL.createObjectURL(file));
       setPhotos(prev => [...prev, ...newUrls]);
     }
   };

@@ -34,6 +34,10 @@ CREATE TABLE IF NOT EXISTS users (
     profile_picture_url VARCHAR(1024),
     bio TEXT,
     
+    -- Geospatial Discovery Fields
+    latitude DOUBLE PRECISION,
+    longitude DOUBLE PRECISION,
+    
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     
