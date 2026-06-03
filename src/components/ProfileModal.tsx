@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Star, MapPin } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface ProfileModalProps {
   profile: any;
@@ -9,6 +10,17 @@ interface ProfileModalProps {
 }
 
 export default function ProfileModal({ profile, onClose, isOpen }: ProfileModalProps) {
+  const { t } = useLanguage();
+  
+  const getZodiac = (sign: string) => sign ? t(`zodiac.${sign.toLowerCase()}`, sign) : '';
+  const getLocation = (loc: string) => {
+    if (!loc) return '';
+    if (loc.includes('Los Angeles')) return t('loc.la', loc);
+    if (loc.includes('London')) return t('loc.london', loc);
+    if (loc.includes('Paris')) return t('loc.paris', loc);
+    return loc;
+  };
+
   if (!isOpen || !profile) return null;
 
   return (
@@ -68,7 +80,7 @@ export default function ProfileModal({ profile, onClose, isOpen }: ProfileModalP
 
             <div className="px-6 pb-8 relative z-20 -mt-8">
               <div className="flex items-center gap-3 mb-1">
-                <h2 className="font-display font-bold text-3xl">{profile.full_name}, {profile.age || 24}</h2>
+                <h2 className="font-display font-bold text-3xl">{t('format.name_age', '{name}, {age}').replace('{name}', profile.full_name).replace('{age}', String(profile.age || 24))}</h2>
                 <div className="bg-mystic-purple/20 px-2 py-0.5 rounded-full flex items-center gap-1 border border-mystic-purple/30">
                   <Star className="w-3.5 h-3.5 text-cosmic-gold fill-cosmic-gold" />
                   <span className="text-[10px] uppercase font-bold text-mystic-purple">{profile.compatibility}%</span>
@@ -78,19 +90,19 @@ export default function ProfileModal({ profile, onClose, isOpen }: ProfileModalP
               {profile.location && (
                 <p className="text-gray-300 text-sm font-medium mb-6 flex items-center gap-1.5 align-middle">
                   <MapPin className="w-4 h-4 text-emerald-400 inline-block mb-0.5" />
-                  {profile.location}
+                  {getLocation(profile.location)}
                 </p>
               )}
 
               <div className="flex gap-2 mb-6">
-                <span className="text-xs font-semibold uppercase tracking-wider bg-white/5 border border-white/10 px-3 py-1.5 rounded-lg text-gray-200">☀️ {profile.sun_sign}</span>
-                <span className="text-xs font-semibold uppercase tracking-wider bg-white/5 border border-white/10 px-3 py-1.5 rounded-lg text-gray-200">🌙 {profile.moon_sign}</span>
+                <span className="text-xs font-semibold uppercase tracking-wider bg-white/5 border border-white/10 px-3 py-1.5 rounded-lg text-gray-200">☀️ {getZodiac(profile.sun_sign)}</span>
+                <span className="text-xs font-semibold uppercase tracking-wider bg-white/5 border border-white/10 px-3 py-1.5 rounded-lg text-gray-200">🌙 {getZodiac(profile.moon_sign)}</span>
               </div>
 
               <div className="glass-panel p-5 rounded-xl border-l-2 border-l-mystic-purple shadow-sm">
-                <h3 className="text-[10px] uppercase text-mystic-purple font-bold tracking-widest mb-2">Cosmic Bio</h3>
+                <h3 className="text-[10px] uppercase text-mystic-purple font-bold tracking-widest mb-2">{t('profile.bio', 'Cosmic Bio')}</h3>
                 <p className="text-sm text-gray-200 leading-relaxed font-medium">
-                  {profile.bio || "This cosmic entity is mysterious."}
+                  {profile.bio || t('profile.empty', 'This cosmic entity is mysterious.')}
                 </p>
               </div>
             </div>

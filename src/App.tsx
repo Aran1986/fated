@@ -13,10 +13,12 @@ import MyProfile from './components/MyProfile';
 import BottomNav from './components/BottomNav';
 import NearbyScan from './components/NearbyScan';
 import TopHeader from './components/TopHeader';
+import { LanguageProvider } from './contexts/LanguageContext';
 
 export default function App() {
   return (
-    <Router>
+    <LanguageProvider>
+      <Router>
       <div className="max-w-md mx-auto min-h-screen bg-astral-dark relative overflow-hidden shadow-2xl shadow-mystic-purple/10 pt-16">
         <TopHeader />
         <Routes>
@@ -33,5 +35,6 @@ export default function App() {
         <BottomNav />
       </div>
     </Router>
+    </LanguageProvider>
   );
 }

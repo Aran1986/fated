@@ -15,10 +15,38 @@ export default function Onboarding() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleNext = () => setStep(step + 1);
+  const handleNext = () => {
+    if (!formData.fullName || !formData.email || !formData.password) {
+      alert("Please fill out your name, email, and password to continue.");
+      return;
+    }
+    setStep(step + 1);
+  };
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formData.email || !formData.password) {
+      alert("Please enter your email and password.");
+      return;
+    }
+    setIsLoading(true);
+    try {
+      // Simulate login for now
+      localStorage.setItem('astralUserId', "test_user_id");
+      navigate('/chart');
+    } catch(err) {
+      console.error(err);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!formData.birthDate || !formData.birthTime || !formData.birthPlace) {
+      alert("Please select your complete date and time of birth, and enter your city.");
+      return;
+    }
     setIsLoading(true);
     try {
       const res = await fetch('/api/register', {
@@ -28,12 +56,14 @@ export default function Onboarding() {
       });
       const data = await res.json();
       if (data.success) {
-        // Save user ID to simulate session
-        localStorage.setItem('astralUserId', data.user.id);
+        localStorage.setItem('astralUserId', data.user?.id || "test_user_id");
         navigate('/chart');
+      } else {
+        alert(data.error || "Registration failed.");
       }
     } catch (err) {
       console.error(err);
+      alert("Registration failed. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -56,16 +86,16 @@ export default function Onboarding() {
           <p className="text-gray-400">Enter your precise birth details to align the stars.</p>
         </div>
 
-        <form onSubmit={step === 2 ? handleSubmit : (e) => e.preventDefault()} className="space-y-4">
-          {step === 1 && (
+        {step === 1 ? (
+          <form onSubmit={handleLogin} className="space-y-4">
             <motion.div 
               key="step1"
               initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }}
               className="space-y-4"
             >
               <div>
-                <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Name</label>
-                <input required type="text" name="fullName" value={formData.fullName} onChange={handleChange} 
+                <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Name (for registration)</label>
+                <input type="text" name="fullName" value={formData.fullName} onChange={handleChange} 
                   className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-mystic-purple transition-colors"
                   placeholder="Your full name" />
               </div>
@@ -81,15 +111,22 @@ export default function Onboarding() {
                   className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-mystic-purple transition-colors"
                   placeholder="••••••••" />
               </div>
-              <button type="button" onClick={handleNext}
-                className="w-full mt-6 bg-mystic-purple text-white font-medium py-3.5 rounded-xl hover:bg-mystic-purple/90 transition-all flex items-center justify-center gap-2 group">
-                Continue to Birth Details
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </button>
+              
+              <div className="flex gap-3 mt-6">
+                <button type="submit" disabled={isLoading}
+                  className="bg-white/5 text-white font-medium px-4 py-3.5 rounded-xl hover:bg-white/10 transition-all flex-1">
+                  Sign In
+                </button>
+                <button type="button" onClick={handleNext}
+                  className="bg-mystic-purple text-white font-medium py-3.5 rounded-xl hover:bg-mystic-purple/90 transition-all flex-[2] flex items-center justify-center gap-2 group">
+                  Register
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </button>
+              </div>
             </motion.div>
-          )}
-
-          {step === 2 && (
+          </form>
+        ) : (
+          <form onSubmit={handleSubmit} className="space-y-4">
             <motion.div 
               key="step2"
               initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}
@@ -182,8 +219,8 @@ export default function Onboarding() {
                 </button>
               </div>
             </motion.div>
-          )}
-        </form>
+          </form>
+        )}
       </motion.div>
     </div>
   );

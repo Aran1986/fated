@@ -1,8 +1,14 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Upload, Camera, Sparkles, X, Plus } from 'lucide-react';
+import LanguageSelector from './LanguageSelector';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export default function MyProfile() {
+  const { t } = useLanguage();
+  
+  const getZodiac = (sign: string) => sign ? t(`zodiac.${sign.toLowerCase()}`, sign) : '';
+
   const [profile, setProfile] = useState<any>(null);
   const [isEditing, setIsEditing] = useState(false);
   const [bio, setBio] = useState('');
@@ -47,13 +53,13 @@ export default function MyProfile() {
 
   return (
     <div className="min-h-screen flex flex-col p-6 space-y-6 pb-24 overflow-y-auto">
-      <h1 className="font-display font-bold text-2xl mb-2">My Profile</h1>
+      <h1 className="font-display font-bold text-2xl mb-2">{t('profile.title', 'My Profile')}</h1>
       
       {/* Photos Section */}
       <div className="space-y-3">
         <h3 className="font-semibold text-gray-400 uppercase tracking-widest text-xs flex justify-between items-center">
-          Cosmic Manifestations
-          <span className="text-[10px] text-gray-500 font-normal">{photos.length} / 6 Allowed</span>
+          {t('profile.photos', 'Cosmic Manifestations')}
+          <span className="text-[10px] text-gray-500 font-normal">{photos.length} / 6 {t('profile.allowed', 'Allowed')}</span>
         </h3>
         
         <div className="grid grid-cols-3 gap-3">
@@ -81,7 +87,7 @@ export default function MyProfile() {
             <motion.div layout className="aspect-[3/4] rounded-xl border-2 border-dashed border-white/20 hover:border-mystic-purple/50 bg-white/5 flex items-center justify-center cursor-pointer transition-colors" onClick={() => fileInputRef.current?.click()}>
               <div className="flex flex-col items-center text-gray-400">
                 <Plus className="w-6 h-6 mb-1 text-mystic-purple" />
-                <span className="text-[10px] font-medium uppercase tracking-wider">Add Aura</span>
+                <span className="text-[10px] font-medium uppercase tracking-wider">{t('profile.add', 'Add Aura')}</span>
               </div>
             </motion.div>
           )}
@@ -98,38 +104,38 @@ export default function MyProfile() {
 
       <div className="glass-panel p-5 rounded-2xl relative">
         <div className="flex justify-between items-center mb-4">
-          <h3 className="font-semibold text-gray-300 uppercase tracking-widest text-xs">Cosmic Bio</h3>
+          <h3 className="font-semibold text-gray-300 uppercase tracking-widest text-xs">{t('profile.bio', 'Cosmic Bio')}</h3>
           <button onClick={() => isEditing ? handleSave() : setIsEditing(true)} className="text-mystic-purple text-sm font-semibold bg-white/5 px-4 py-1.5 rounded-full">
-            {isEditing ? 'Save' : 'Edit'}
+            {isEditing ? t('profile.save', 'Save') : t('profile.edit', 'Edit')}
           </button>
         </div>
         {isEditing ? (
           <textarea 
             value={bio}
             onChange={(e) => setBio(e.target.value)}
-            placeholder="Write something about your cosmic journey..."
+            placeholder={t('profile.placeholder', 'Write something about your cosmic journey...')}
             className="w-full bg-black/20 border border-white/10 rounded-xl p-4 text-sm text-white focus:border-mystic-purple min-h-[120px] focus:outline-none transition-colors align-top"
           />
         ) : (
-          <p className="text-sm text-gray-300 min-h-[60px] leading-relaxed italic border-l-2 border-mystic-purple pl-4">{profile.bio || 'No bio written yet. Add some mystique.'}</p>
+          <p className="text-sm text-gray-300 min-h-[60px] leading-relaxed italic border-l-2 border-mystic-purple pl-4">{profile.bio || t('profile.empty', 'No bio written yet. Add some mystique.')}</p>
         )}
       </div>
 
        <div className="grid grid-cols-2 gap-3 pb-8">
         <div className="glass-panel p-4 flex flex-col items-center justify-center rounded-2xl">
-          <span className="text-sm uppercase text-gray-500 font-semibold tracking-wider mb-2">Sun</span>
-          <span className="font-display font-bold text-lg text-white">{profile.sun_sign}</span>
+          <span className="text-sm uppercase text-gray-500 font-semibold tracking-wider mb-2">{t('profile.sun', 'Sun')}</span>
+          <span className="font-display font-bold text-lg text-white">{getZodiac(profile.sun_sign)}</span>
         </div>
         <div className="glass-panel p-4 flex flex-col items-center justify-center rounded-2xl">
-          <span className="text-sm uppercase text-gray-500 font-semibold tracking-wider mb-2">Moon</span>
-          <span className="font-display font-bold text-lg text-white">{profile.moon_sign}</span>
+          <span className="text-sm uppercase text-gray-500 font-semibold tracking-wider mb-2">{t('profile.moon', 'Moon')}</span>
+          <span className="font-display font-bold text-lg text-white">{getZodiac(profile.moon_sign)}</span>
         </div>
         <div className="glass-panel p-4 flex flex-col items-center justify-center rounded-2xl">
-          <span className="text-sm uppercase text-gray-500 font-semibold tracking-wider mb-2">Ascendant</span>
-          <span className="font-display font-bold text-lg text-white">{profile.ascendant_sign}</span>
+          <span className="text-sm uppercase text-gray-500 font-semibold tracking-wider mb-2">{t('profile.ascendant', 'Ascendant')}</span>
+          <span className="font-display font-bold text-lg text-white">{getZodiac(profile.ascendant_sign)}</span>
         </div>
         <div className="glass-panel p-4 flex flex-col items-center justify-center rounded-2xl">
-          <span className="text-sm uppercase text-gray-500 font-semibold tracking-wider mb-2">Life Path</span>
+          <span className="text-sm uppercase text-gray-500 font-semibold tracking-wider mb-2">{t('profile.lifepath', 'Life Path')}</span>
           <span className="font-display font-bold text-lg text-white"># {profile.life_path_number}</span>
         </div>
       </div>

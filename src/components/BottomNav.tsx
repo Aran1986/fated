@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Compass, Sparkles, MessageCircle, User, MapPin } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export default function BottomNav() {
   const navigate = useNavigate();
   const location = useLocation();
+  const { t } = useLanguage();
 
   // Don't show nav on onboarding or inside direct chat
   const hiddenRoutes = ['/onboarding', '/chat'];
@@ -14,11 +16,11 @@ export default function BottomNav() {
   }
 
   const tabs = [
-    { path: '/chart', icon: Sparkles, label: 'Cosmos' },
-    { path: '/matches', icon: Compass, label: 'Discover' },
-    { path: '/nearby', icon: MapPin, label: 'Nearby' },
-    { path: '/messages', icon: MessageCircle, label: 'Chats' },
-    { path: '/profile', icon: User, label: 'Profile' },
+    { path: '/chart', icon: Sparkles, label: t('nav.chart', 'Cosmos') },
+    { path: '/matches', icon: Compass, label: t('nav.discover', 'Discover') },
+    { path: '/nearby', icon: MapPin, label: t('nav.nearby', 'Nearby') },
+    { path: '/messages', icon: MessageCircle, label: t('nav.chat', 'Chats') },
+    { path: '/profile', icon: User, label: t('nav.profile', 'Profile') },
   ];
 
   return (

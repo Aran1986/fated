@@ -6,6 +6,7 @@ import { WebSocketServer, WebSocket } from "ws";
 import { GoogleGenAI } from "@google/genai";
 import crypto from "crypto";
 import { Pool } from "pg";
+import { UAParser } from "ua-parser-js";
 
 const app = express();
 const server = http.createServer(app);
@@ -34,6 +35,9 @@ let matches: any[] = [
     bio: "Moon water collector. Let's talk about the stars.",
     location: "Los Angeles, USA",
     compatibility: 94,
+    persona_style: "Gen-Z slang, witty, very short texts... uses lowercase mostly.",
+    lorebook: { hometown: "Los Angeles", university: "UCLA Drop Out", hobbies: ["matcha", "tarot reading at midnight", "thrift shopping"] },
+    visual_description: "A brunette girl wearing a dark aesthetic outfit, standing alone under neon lights.",
     profile_picture_url: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400&h=400",
     photos: ["https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400&h=400", "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&q=80&w=400&h=400"]
   },
@@ -48,6 +52,9 @@ let matches: any[] = [
     bio: "Fiery energy, seeking my cosmic match to burn bright with.",
     location: "London, UK",
     compatibility: 88,
+    persona_style: "Confident, charismatic, bold, poetic.",
+    lorebook: { hometown: "London", profession: "Freelance Photographer", lifestyle: "Night owl, loves indie rock and spontaneous trips to the coast." },
+    visual_description: "A confident man with sharp features and a stylish coat, outdoors in front of a slightly blurred moody backdrop.",
     profile_picture_url: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=400&h=400",
     photos: ["https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=400&h=400"]
   },
@@ -62,6 +69,9 @@ let matches: any[] = [
     bio: "Conversations until 3am. Art, music, and the universe.",
     location: "Paris, France",
     compatibility: 91,
+    persona_style: "Dreamy, intellectual, gentle, uses big words sometimes but casually.",
+    lorebook: { hometown: "Paris", education: "Sorbonne Art History major", traits: "Loves painting abstracts and walking by the Seine." },
+    visual_description: "A serene looking girl with soft lighting hitting her face, standing in what feels like an old European courtyard.",
     profile_picture_url: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=400&h=400",
     photos: ["https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=400&h=400"]
   }
@@ -69,21 +79,120 @@ let matches: any[] = [
 
 const zodiacSigns = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
 
-const getDailyHoroscope = (sign: string) => {
+const getHoroscope = (sign: string, periodType: 'daily'|'weekly'|'monthly'|'yearly', userSeed: string, locale: string = "en") => {
   const signIndex = zodiacSigns.indexOf(sign);
-  // Create a pseudo-random index based on current date + sign, so it changes daily but stays consistent during the day
-  const timestamp = Math.floor(Date.now() / 86400000); // Days since epoch
-  const seed = timestamp + signIndex;
+  let baseTimestamp = 0;
+  const now = new Date();
   
-  const horoscopes = [
-    `The planetary alignment today suggests a breakthrough in how you connect with others. Venus is favoring your sign, bringing a magnetic aura to your interactions. Don't be afraid to take a chance on a mysterious stranger.`,
-    `With the Moon transiting your sector of communication, words flow effortlessly today. It's a powerful time to express your deepest desires. Trust your intuition over your logic today.`,
-    `A challenging aspect between Mars and Saturn might present minor delays, but the cosmic energy pushes you towards profound self-discovery. A sudden realization about a past connection will clear your path forward.`,
-    `Jupiter's expansive energy is amplifying your natural charm today. This is an excellent day for romantic endeavors or deep conversations that bridge spiritual gaps. Keep your heart open.`,
-    `Mercury retrograde shadows may test your patience, but they also bring back people or reflections from your past. Use this celestial pause to understand what you truly need in a cosmic partner.`,
-    `Uranus is adding a spark of unpredictability to your day. You might feel drawn to someone completely outside your usual type. The stars encourage you to embrace this electric energy and explore the unknown.`
-  ];
-  return horoscopes[seed % horoscopes.length];
+  if (periodType === 'daily') baseTimestamp = Math.floor(now.getTime() / 86400000);
+  else if (periodType === 'weekly') baseTimestamp = Math.floor(now.getTime() / (86400000 * 7));
+  else if (periodType === 'monthly') baseTimestamp = now.getFullYear() * 12 + now.getMonth();
+  else if (periodType === 'yearly') baseTimestamp = now.getFullYear();
+
+  // Use a simple hash code for the userSeed string to ensure user-specific results
+  let userHash = 0;
+  for (let i = 0; i < userSeed.length; i++) {
+     userHash = userSeed.charCodeAt(i) + ((userHash << 5) - userHash);
+  }
+  
+  // Ensure positive hash
+  userHash = Math.abs(userHash);
+  
+  const seed = baseTimestamp + signIndex + userHash;
+  
+  const translations: Record<string, { daily: string[], weekly: string[], monthly: string[], yearly: string[] }> = {
+    en: {
+      daily: [
+        `The planetary alignment today suggests a breakthrough in how you connect with others. Venus favors your sign, bringing a magnetic aura.`,
+        `Words flow effortlessly today. It's a powerful time to express your deepest desires and trust your intuition.`,
+        `The cosmic energy pushes you towards profound self-discovery today. A sudden realization will clear your path forward.`,
+        `Jupiter's expansive energy is amplifying your natural charm. This is an excellent day for romantic endeavors.`,
+        `Use this celestial pause to understand what you truly need. You are vibrating at a frequency that attracts what you focus on.`,
+        `Uranus adds a spark of unpredictability to your day. You might feel drawn to the unknown. Embrace the electric energy.`
+      ],
+      weekly: [
+        `This week brings a massive shift in your emotional sectors. You'll find yourself revisiting old hobbies that ground you. Keep an eye out for meaningful coincidences around Thursday.`,
+        `Career and public image take the spotlight this week. The stars align to offer you a supportive network. Do not shy away from voicing your ambition.`,
+        `A week of profound inner work. As the moon waxes, you'll shed outdated beliefs. Take extra rest and drink plenty of water to process the energetic upgrades.`,
+        `Passionate encounters and deep conversations define your week. Expect someone to mirror your exact frequency, leading to an intense exchange of ideas.`
+      ],
+      monthly: [
+        `This month is a marathon of spiritual growth. The sun transiting through your supportive houses means you're building a foundation. Expect out-of-the-blue messages from distant friends.`,
+        `A month characterized by rapid transformation. What starts as a minor inconvenience will redirect you to a much better path. Trust the universe's rerouting.`,
+        `Financial and material stability are your key themes for this month. The cosmic weather supports long-term planning and establishing new, healthy routines.`,
+        `A profoundly romantic and creative month. Your ruling planets are harmonizing, illuminating your path with joy and synchronicities. Stay open to unexpected invitations.`
+      ],
+      yearly: [
+        `This year is defined by your mastery over your shadow self. It is a period of stepping into a deeper, more authentic version of your power. Major milestone around the autumn equinox.`,
+        `The overarching theme of the year is expansion. You will travel, intellectually or physically, further than before. Embrace the discomfort of learning.`,
+        `A year of solidifying your core relationships. The cosmos is testing your boundaries, helping you figure out who truly aligns with your soul's purpose.`,
+        `Your creative rebirth! The year ahead provides endless inspiration. You will leave behind an old identity and embrace your true celestial calling.`
+      ]
+    },
+    fa: {
+      daily: [
+        `تراز سیاره‌ای امروز نشان‌دهنده گشایشی در نحوه ارتباط شما با دیگران است. ونوس به نفع نشان شماست و هاله‌ای مغناطیسی به همراه می‌آورد.`,
+        `امروز کلمات بدون تلاش جاری می‌شوند. زمان قدرتمندی برای ابراز عمیق‌ترین خواسته‌های شما و اعتماد به شهودتان است.`,
+        `انرژی کیهانی امروز شما را به سمت خودشناسی سوق می‌دهد. یک درک ناگهانی مسیر حرکت شما را پاک و هموار خواهد کرد.`,
+        `انرژی انبساطی مشتری در حال تقویت جذابیت طبیعی شماست. امروز روزی عالی برای تلاش‌های عاطفی و عاشقانه است.`,
+        `از این مکث کیهانی برای درک آنچه واقعاً نیاز دارید استفاده کنید. شما در فرکانسی مرتعش می‌شوید که هر آنچه روی آن تمرکز کنید را جذب می‌کند.`,
+        `اورانوس جرقه‌ای از غیرمنتظره بودن به روز شما اضافه می‌کند. ممکن است به سمت چیزهای ناشناخته کشیده شوید. این انرژی الکتریکی را در آغوش بگیرید.`
+      ],
+      weekly: [
+        `این هفته تغییری بزرگ در بخش‌های احساسی شما به همراه دارد. خود را در حال بازبینی سرگرمی‌های قدیمی خواهید یافت که شما را لنگر می‌اندازند. در حوالی روز پنجشنبه منتظر همزمانی‌های معنادار باشید.`,
+        `شغل و تصویر عمومی شما در این هفته در مرکز توجه قرار دارد. ستاره‌ها همسو هستند تا شبکه‌ای حمایتی به شما ارائه دهند. از بیان آرزوهای خود خجالت نکشید.`,
+        `هفته‌ای از کارهای درونی عمیق. همانطور که ماه رشد می‌کند، باورهای قدیمی را دور خواهید ریخت. استراحت بیشتری داشته باشید و آب زیادی بنوشید تا ارتقاهای انرژی را پردازش کنید.`,
+        `ملاقات‌های پرشور و گفتگوهای عمیق هفته شما را تعریف می‌کنند. انتظار داشته باشید شخصی فرکانس دقیق شما را منعکس کند و منجر به تبادل شدید ایده‌ها شود.`
+      ],
+      monthly: [
+        `این ماه یک ماراتن از رشد معنوی است. عبور خورشید از خانه‌های حمایتی شما به این معنی است که در حال ساختن یک پایه محکم هستید. منتظر پیام‌های ناگهانی از دوستان دور خود باشید.`,
+        `ماهی با ویژگی تغییرات سریع. آنچه به عنوان یک ناراحتی جزئی شروع می‌شود، شما را به مسیری بسیار بهتر هدایت خواهد کرد. به تغییر مسیر جهان اعتماد کنید.`,
+        `ثبات مالی و مادی مضامین اصلی شما برای این ماه هستند. آب و هوای کیهانی از برنامه‌ریزی بلندمدت و ایجاد روتین‌های جدید و سالم حمایت می‌کند.`,
+        `ماهی عمیقاً عاشقانه و خلاقانه. سیارات حاکم شما در حال هماهنگی هستند و مسیر شما را با شادی و همزمانی‌ها روشن می‌کنند. نسبت به دعوت‌های غیرمنتظره پذیرا باشید.`
+      ],
+      yearly: [
+        `امسال با تسلط شما بر سایه درونی‌تان تعریف می‌شود. این دوره‌ای برای ورود به نسخه‌ای عمیق‌تر و اصیل‌تر از قدرت شماست. نقطه عطف بزرگ در حوالی اعتدال پاییزی رخ خواهد داد.`,
+        `تم کلی سال جدید، بسط و گسترش است. شما از نظر فکری یا فیزیکی بیشتر از گذشته سفر خواهید کرد. ناراحتی یادگیری چیزهای جدید را در آغوش بگیرید.`,
+        `سالی برای تحکیم روابط اصلی خود. کیهان در حال آزمایش مرزهای شما است و به شما کمک می‌کند بفهمید چه کسی واقعاً با هدف روح شما همسو است.`,
+        `تولد دوباره خلاقیت شما! سال پیش رو الهام‌بخشی بی‌پایانی به همراه دارد. شما هویت قدیمی خود را پشت سر خواهید گذاشت و ندای کیهانی واقعی خود را در آغوش خواهید کشید.`
+      ]
+    },
+    es: {
+      daily: [
+        `La alineación planetaria de hoy sugiere un gran avance en cómo te conectas con los demás. Venus favorece tu signo, trayendo un aura magnética.`,
+        `Las palabras fluyen sin esfuerzo hoy. Es un momento poderoso para expresar tus deseos más profundos y confiar en tu intuición.`,
+        `La energía cósmica te empuja hacia un profundo autodescubrimiento hoy. Una comprensión repentina despejará tu camino hacia adelante.`,
+        `La energía expansiva de Júpiter está amplificando tu encanto natural. Este es un excelente día para los esfuerzos románticos.`,
+        `Usa esta pausa celestial para comprender lo que realmente necesitas. Estás vibrando a una frecuencia que atrae aquello en lo que te concentras.`,
+        `Urano agrega una chispa de imprevisibilidad a tu día. Podrías sentirte atraído por lo desconocido. Adopta esta energía eléctrica.`
+      ],
+      weekly: [
+        `Esta semana trae un cambio masivo en tus sectores emocionales. Te encontrarás revisitando viejos pasatiempos que te conectan. Estate atento a coincidencias significativas alrededor del jueves.`,
+        `La carrera y la imagen pública se llevan el protagonismo esta semana. Las estrellas se alinean para ofrecerte una red de apoyo. No temas expresar tu ambición.`,
+        `Una semana de profundo trabajo interior. A medida que la luna crece, te desharás de creencias obsoletas. Toma un descanso extra y bebe mucha agua para procesar las actualizaciones energéticas.`,
+        `Los encuentros apasionados y las conversaciones profundas definen tu semana. Espera que alguien refleje tu frecuencia exacta, lo que llevará a un intenso intercambio de ideas.`
+      ],
+      monthly: [
+        `Este mes es un maratón de crecimiento espiritual. El sol en tránsito por tus casas de apoyo significa que estás construyendo una base. Espera mensajes inesperados de amigos lejanos.`,
+        `Un mes caracterizado por una rápida transformación. Lo que comienza como un inconveniente menor te redirigirá a un camino mucho mejor. Confía en el cambio de dirección del universo.`,
+        `La estabilidad financiera y material son tus temas clave para este mes. El clima cósmico respalda la planificación a largo plazo y el establecimiento de nuevas rutinas saludables.`,
+        `Un mes profundamente romántico y creativo. Tus planetas regentes se están armonizando, iluminando tu camino con alegría y sincronicidades. Mantente abierto a invitaciones inesperadas.`
+      ],
+      yearly: [
+        `Este año se define por tu maestría sobre tu yo de sombra. Es un período para dar un paso hacia una versión más profunda y auténtica de tu poder. Hito importante alrededor del equinoccio de otoño.`,
+        `El tema general del año es la expansión. Viajarás, intelectual o físicamente, más lejos que antes. Abraza la incomodidad de aprender.`,
+        `Un año para consolidar tus relaciones principales. El cosmos está poniendo a prueba tus límites, ayudándote a descubrir quién se alinea verdaderamente con el propósito de tu alma.`,
+        `¡Tu renacimiento creativo! El año por delante ofrece una inspiración infinita. Dejarás atrás una vieja identidad y abrazarás tu verdadero llamado celestial.`
+      ]
+    }
+  };
+
+  const selectedLoc = translations[locale] || translations.en;
+  const targetArray = periodType === 'yearly' ? selectedLoc.yearly : 
+                      periodType === 'monthly' ? selectedLoc.monthly : 
+                      periodType === 'weekly' ? selectedLoc.weekly : selectedLoc.daily;
+                      
+  return targetArray[seed % targetArray.length];
 };
 
 // Initialize Gemini API
@@ -95,6 +204,60 @@ if (genAIKey) {
     httpOptions: { headers: { "User-Agent": "aistudio-build" } }
   });
 }
+
+// Session Tracking for Contextual Analysis
+interface ChatSession {
+  userId: string;
+  lastActive: number;
+  messages: string[];
+}
+const activeChatSessions = new Map<string, ChatSession>();
+
+// Background Worker: 15-Minute Timeout Trigger
+setInterval(async () => {
+  const now = Date.now();
+  const TIMEOUT_MS = 15 * 60 * 1000;
+  
+  for (const [sessionId, session] of activeChatSessions.entries()) {
+    if (now - session.lastActive > TIMEOUT_MS) {
+      activeChatSessions.delete(sessionId); // Remove from active tracking
+      
+      if (!ai || session.messages.length === 0 || session.userId === "anonymous") continue;
+      
+      try {
+        const transcript = session.messages.join("\n");
+        const promptParams = {
+          model: "gemini-3.5-flash",
+          contents: `Analyze the provided text tokens. Categorize the user's primary interests, lifestyle tags (e.g., pets, music), and self-reported behavioral topics discussed. Return the output strictly as a valid JSON object matching the metadata schema.\n\nTranscript:\n${transcript}`,
+          config: {
+            responseMimeType: "application/json"
+          }
+        };
+        
+        const response = await ai.models.generateContent(promptParams);
+        if (response.text) {
+          const categorizedData = JSON.parse(response.text);
+          if (pool) {
+            await pool.query(
+               "UPDATE users SET metadata = metadata || $1::jsonb WHERE id = $2",
+               [JSON.stringify(categorizedData), session.userId]
+            );
+            console.log(`Merged metadata for user ${session.userId}.`);
+          } else {
+             // Fallback for in-memory prototype users
+             const userIndex = users.findIndex(u => u.id === session.userId);
+             if (userIndex !== -1) {
+               users[userIndex].metadata = { ...(users[userIndex].metadata || {}), ...categorizedData };
+               console.log(`(Mock) Merged metadata for user ${session.userId}.`);
+             }
+          }
+        }
+      } catch (e) {
+        console.error("Context Categorization Error:", e);
+      }
+    }
+  }
+}, 60 * 1000); // Check every minute
 
 const westernZodiacData: Record<string, any> = {
   "Aries": { symbol: "♈", animal: "Ram", matches: ["Leo", "Sagittarius", "Gemini"], clashes: ["Cancer", "Capricorn"] },
@@ -180,7 +343,15 @@ const getRandomMysticDesc = (sign: string) => {
 };
 
 // API Routes
-app.post("/api/register", (req, res) => {
+app.post("/api/register", async (req, res) => {
+  // Device Parsing Analytics
+  const parser = new UAParser(req.headers["user-agent"] || "");
+  const deviceAnalytics = {
+    os: parser.getOS(),
+    device: parser.getDevice(),
+    browser: parser.getBrowser()
+  };
+
   const { email, password, fullName, birthDate, birthTime, birthPlace } = req.body;
   const sunSign = getZodiacSign(birthDate);
   const moonSign = ["Aries", "Taurus", "Cancer", "Scorpio", "Aquarius"][Math.floor(Math.random() * 5)]; // Mock
@@ -188,8 +359,50 @@ app.post("/api/register", (req, res) => {
   const chineseZodiac = getChineseZodiac(birthDate);
   const lifePath = getLifePath(birthDate);
   
+  const tempUserId = crypto.randomUUID();
+
+  if (pool && password) {
+    // REAL DATABASE FLOW: If the user has connected PostgreSQL
+    try {
+      // 1. Ensure a default tenant exists
+      const tenantRes = await pool.query(`INSERT INTO tenants (name, domain) VALUES ('Astral', 'astral.local') ON CONFLICT (domain) DO UPDATE SET name = 'Astral' RETURNING id`);
+      const tenantId = tenantRes.rows[0].id;
+      
+      // 2. Hash password (simulated here for preview, normally use bcrypt)
+      const passwordHash = crypto.createHash('sha256').update(password).digest('hex');
+
+      // 3. Insert User
+      const userRes = await pool.query(`
+        INSERT INTO users (id, tenant_id, email, password_hash, full_name, birth_date, birth_time, birth_place, sun_sign, moon_sign, ascendant_sign)
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+        RETURNING id
+      `, [tempUserId, tenantId, email, passwordHash, fullName, birthDate, birthTime, birthPlace, sunSign, moonSign, ascendantSign]);
+      
+      // 4. Initialize Wallet
+      await pool.query(`INSERT INTO user_wallets (user_id, token_balance) VALUES ($1, 100)`, [tempUserId]);
+
+      const user = {
+        id: tempUserId,
+        email,
+        full_name: fullName,
+        sun_sign: sunSign,
+        moon_sign: moonSign,
+        ascendant_sign: ascendantSign,
+        chinese_zodiac: chineseZodiac,
+        life_path_number: lifePath,
+        stardust: 100
+      };
+      
+      return res.json({ success: true, user, source: "database" });
+    } catch (err: any) {
+      console.error("Database Registration Error:", err);
+      return res.status(500).json({ error: err.message });
+    }
+  }
+
+  // FALLBACK SIMULATED FLOW (No DB credentials)
   const user = {
-    id: crypto.randomUUID(),
+    id: tempUserId,
     tenant_id: "astrology-site",
     email,
     full_name: fullName,
@@ -204,7 +417,8 @@ app.post("/api/register", (req, res) => {
     age: Math.max(18, new Date().getFullYear() - parseInt(birthDate.split('-')[0] || "2000")),
     bio: "",
     profile_picture_url: "",
-    photos: []
+    photos: [],
+    metadata: { deviceInfo: deviceAnalytics }
   };
   users.push(user);
   res.json({ success: true, user });
@@ -249,24 +463,117 @@ app.post("/api/chart", (req, res) => {
     mars: { sign: "Leo", description: "Mars drives your ambitions with relentless energy and a fiery, competitive spirit." },
     chinese: { sign: chineseName, description: `Represents your inner nature and deeper cultural archetypes. The year of the ${chineseName} gives you specific elemental strengths.`, details: chineseData },
     lifePath: { sign: user.life_path_number || getLifePath(user.birth_date), description: `Your numerological destiny number dictating the core themes and challenges of this lifetime.` },
-    dailyHoroscope: getDailyHoroscope(user.sun_sign),
+    dailyHoroscope: getHoroscope(user.sun_sign, 'daily', user.id),
     dailyTarot: { name: "The Star", meaning: "A message of hope, inspiration, and unexpected opportunities coming your way. Trust the cosmos today." }
   });
 });
 
+app.post("/api/chart/calendar", (req, res) => {
+  const { userId, locale } = req.body;
+  const user = users.find(u => u.id === userId) || users[0];
+  
+  if (!user) return res.status(404).json({ error: "User not found" });
+
+  res.json({
+    data: {
+      daily: {
+        title: "Daily Alignment",
+        content: getHoroscope(user.sun_sign, 'daily', user.id, locale)
+      },
+      weekly: {
+        title: "Weekly Forecast",
+        content: getHoroscope(user.sun_sign, 'weekly', user.id, locale)
+      },
+      monthly: {
+        title: "Monthly Transit",
+        content: getHoroscope(user.sun_sign, 'monthly', user.id, locale)
+      },
+      yearly: {
+        title: "Yearly Cosmic Path",
+        content: getHoroscope(user.sun_sign, 'yearly', user.id, locale)
+      }
+    }
+  });
+});
+
+const tarotCardTranslations: Record<string, Record<string, { name: string; meaning: string }>> = {
+  fa: {
+    "The Fool": { name: "ابله", meaning: "شروعی تازه، ماجراجویی‌های جدید و ایمان کورکورانه. بدون ترس به درون ناشناخته‌ها قدم بگذارید." },
+    "The Magician": { name: "جادوگر", meaning: "نیروی اراده، آرزو، آفرینش و تجلی. شما ابزارهای لازم را در اختیار دارید." },
+    "The High Priestess": { name: "کاهنه بزرگ", meaning: "شهود، دانش مقدس و زنانگی الهی. به صدای درون خود اعتماد کنید." },
+    "The Empress": { name: "ملکه", meaning: "زنانگی، زیبایی، طبیعت، پرورش و فراوانی." },
+    "The Emperor": { name: "امپراتور", meaning: "اقتدار، ساختار، ثبات و نماد پدرانه." },
+    "The Hierophant": { name: "پاپ", meaning: "خرد معنوی، باورهای اعتقادی و هماهنگی با سنت‌ها." },
+    "The Lovers": { name: "عشاق", meaning: "عشق، هماهنگی، روابط، همسویی ارزش‌ها و انتخاب‌ها." },
+    "The Chariot": { name: "ارابه", meaning: "کنترل، نیروی اراده، موفقیت، اقدام و مصمم بودن." },
+    "Strength": { name: "قدرت", meaning: "قدرت، شجاعت، ترغیب، نفوذ و شفقت." },
+    "The Hermit": { name: "درویش", meaning: "جستجوی درون، خودکاوی، خلوت‌گزینی و راهنمایی درونی." }
+  },
+  es: {
+    "The Fool": { name: "El Loco", meaning: "Un nuevo comienzo, nuevas aventuras y fe ciega. Da el paso hacia lo desconocido sin miedo." },
+    "The Magician": { name: "El Mago", meaning: "Fuerza de voluntad, deseo, creación y manifestación. Tienes las herramientas que necesitas." },
+    "The High Priestess": { name: "La Sacerdotisa", meaning: "Intuición, conocimiento sagrado y lo divino femenino. Confía en tu voz interior." },
+    "The Empress": { name: "La Emperatriz", meaning: "Feminidad, belleza, naturaleza, nutrición y abundancia." },
+    "The Emperor": { name: "El Emperador", meaning: "Autoridad, establecimiento, estructura y figura paterna." },
+    "The Hierophant": { name: "El Sumo Sacerdote", meaning: "Sabiduría espiritual, creencias religiosas, conformidad y tradición." },
+    "The Lovers": { name: "Los Enamorados", meaning: "Amor, armonía, relaciones, alineación de valores y elecciones." },
+    "The Chariot": { name: "El Carro", meaning: "Control, fuerza de voluntad, éxito, acción y determinación." },
+    "Strength": { name: "La Fuerza", meaning: "Fuerza, coraje, persuasión, influencia y compasión." },
+    "The Hermit": { name: "El Ermitaño", meaning: "Búsqueda del alma, introspección, soledad y guía interior." }
+  }
+};
+
+const positionTranslations: Record<string, Record<string, string>> = {
+  fa: { "Past": "گذشته", "Present": "حال", "Future": "آینده" },
+  es: { "Past": "Pasado", "Present": "Presente", "Future": "Futuro" }
+};
+
+function deduplicateResponse(text: string): string {
+  if (!text) return "";
+  let trimmed = text.trim();
+  
+  // 1. Division check (e.g. A.A or A A)
+  const len = trimmed.length;
+  for (let i = Math.floor(len / 2) - 30; i <= Math.floor(len / 2) + 30; i++) {
+    if (i <= 0 || i >= len) continue;
+    const firstHalf = trimmed.substring(0, i).trim();
+    const secondHalf = trimmed.substring(i).trim();
+    if (firstHalf === secondHalf || 
+        firstHalf.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()؟?!\s]/g, "") === secondHalf.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()؟?!\s]/g, "")) {
+      return firstHalf;
+    }
+  }
+
+  // 2. Sentence / paragraph uniqueness
+  const paragraphs = trimmed.split(/\n+/);
+  const seenParagraphs = new Set<string>();
+  const uniqueParagraphs: string[] = [];
+  for (const para of paragraphs) {
+    const normalized = para.trim().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()؟?!\s]/g, "");
+    if (!normalized) continue;
+    if (!seenParagraphs.has(normalized)) {
+      seenParagraphs.add(normalized);
+      uniqueParagraphs.push(para.trim());
+    }
+  }
+  
+  let deduped = uniqueParagraphs.join("\n\n");
+  return deduped || trimmed;
+}
+
 // Interactive 3-Card Tarot Route
 app.get("/api/tarot/3card", (req, res) => {
   const cards = [
-    { id: 1, name: "The Fool", meaning: "A fresh start, new adventures, and blind faith. Step into the unknown without fear.", image: "https://images.unsplash.com/photo-1594908900066-3f47337549d8?w=300&h=500&fit=crop" },
-    { id: 2, name: "The Magician", meaning: "Willpower, desire, creation, and manifestation. You have the tools you need.", image: "https://images.unsplash.com/photo-1601662528567-526cd06f6582?w=300&h=500&fit=crop" },
-    { id: 3, name: "The High Priestess", meaning: "Intuition, sacred knowledge, and the divine feminine. Trust your inner voice.", image: "https://images.unsplash.com/photo-1516058572421-2e6503cace39?w=300&h=500&fit=crop" },
-    { id: 4, name: "The Empress", meaning: "Femininity, beauty, nature, nurturing, and abundance.", image: "https://images.unsplash.com/photo-1544833058-20412853f66a?w=300&h=500&fit=crop" },
-    { id: 5, name: "The Emperor", meaning: "Authority, establishment, structure, and father figure.", image: "https://images.unsplash.com/photo-1563969566270-e44b9319eff2?w=300&h=500&fit=crop" },
-    { id: 6, name: "The Hierophant", meaning: "Spiritual wisdom, religious beliefs, conformity, and tradition.", image: "https://images.unsplash.com/photo-1571210862729-78a52d377b58?w=300&h=500&fit=crop" },
-    { id: 7, name: "The Lovers", meaning: "Love, harmony, relationships, values alignment, and choices.", image: "https://images.unsplash.com/photo-1518596644485-bd3ca9a7dc96?w=300&h=500&fit=crop" },
-    { id: 8, name: "The Chariot", meaning: "Control, willpower, success, action, and determination.", image: "https://images.unsplash.com/photo-1570189917822-77eb9fcbeb7c?w=300&h=500&fit=crop" },
-    { id: 9, name: "Strength", meaning: "Strength, courage, persuasion, influence, and compassion.", image: "https://images.unsplash.com/photo-1474540412665-1cdae210ae6b?w=300&h=500&fit=crop" },
-    { id: 10, name: "The Hermit", meaning: "Soul-searching, introspection, being alone, and inner guidance.", image: "https://images.unsplash.com/photo-1533167649158-6d508895b680?w=300&h=500&fit=crop" }
+    { id: 1, name: "The Fool", meaning: "A fresh start, new adventures, and blind faith. Step into the unknown without fear.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/RWS_Tarot_00_Fool.jpg?width=300" },
+    { id: 2, name: "The Magician", meaning: "Willpower, desire, creation, and manifestation. You have the tools you need.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/RWS_Tarot_01_Magician.jpg?width=300" },
+    { id: 3, name: "The High Priestess", meaning: "Intuition, sacred knowledge, and the divine feminine. Trust your inner voice.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/RWS_Tarot_02_High_Priestess.jpg?width=300" },
+    { id: 4, name: "The Empress", meaning: "Femininity, beauty, nature, nurturing, and abundance.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/RWS_Tarot_03_Empress.jpg?width=300" },
+    { id: 5, name: "The Emperor", meaning: "Authority, establishment, structure, and father figure.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/RWS_Tarot_04_Emperor.jpg?width=300" },
+    { id: 6, name: "The Hierophant", meaning: "Spiritual wisdom, religious beliefs, conformity, and tradition.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/RWS_Tarot_05_Hierophant.jpg?width=300" },
+    { id: 7, name: "The Lovers", meaning: "Love, harmony, relationships, values alignment, and choices.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/RWS_Tarot_06_Lovers.jpg?width=300" },
+    { id: 8, name: "The Chariot", meaning: "Control, willpower, success, action, and determination.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/RWS_Tarot_07_Chariot.jpg?width=300" },
+    { id: 9, name: "Strength", meaning: "Strength, courage, persuasion, influence, and compassion.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/RWS_Tarot_08_Strength.jpg?width=300" },
+    { id: 10, name: "The Hermit", meaning: "Soul-searching, introspection, being alone, and inner guidance.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/RWS_Tarot_09_Hermit.jpg?width=300" }
   ];
   
   // Shuffle and pick 3
@@ -279,10 +586,128 @@ app.get("/api/tarot/3card", (req, res) => {
   res.json({ spread: selected });
 });
 
-// Deep Multi-Tab Birth Chart Report
+// Interactive Tarot Interpretation
+app.post("/api/tarot/interpret", async (req, res) => {
+  const { cards, userId, userLocale } = req.body;
+  const activeLocale = userLocale || "en";
+  if (!cards || cards.length !== 3) {
+    return res.status(400).json({ error: "Invalid cards provided" });
+  }
+
+  if (userId) {
+    const hasTokens = await spendUserTokens(userId, 'tarot_reading');
+    if (!hasTokens) {
+      return res.status(402).json({ error: "Insufficient tokens for Tarot Reading." });
+    }
+  }
+
+  if (ai) {
+    try {
+      const transDict = tarotCardTranslations[activeLocale];
+      const posDict = positionTranslations[activeLocale];
+      
+      const cardDetails = cards.map((c: any) => {
+        const localName = transDict && transDict[c.name] ? transDict[c.name].name : c.name;
+        const localMeaning = transDict && transDict[c.name] ? transDict[c.name].meaning : c.meaning;
+        const localPos = posDict && posDict[c.position] ? posDict[c.position] : c.position;
+        return `${localPos}: کارت ${localName} (${localMeaning})`;
+      }).join("\n");
+
+      const promptParams = {
+        model: "gemini-2.5-flash",
+        contents: `I have drawn the following tarot cards in a Past, Present, Future spread:\n\n${cardDetails}\n\nPlease provide a mystical and insightful overall interpretation that ties these three together.`,
+        config: {
+          systemInstruction: `You are a gifted tarot reader. Provide a compelling, intuitive tarot reading based on the cards drawn. Do not just repeat the meanings; synthesize a deeper narrative taking the user from the past, through the present, and into the advised future. Keep it to 2 or 3 evocative paragraphs. 
+CRITICAL RULES FOR LANGUAGE INTEGRITY AND LAYOUT PRESERVATION:
+1. YOU MUST RESPOND FLUENTLY AND NATURALLY IN THIS SPECIFIC LANGUAGE: ${activeLocale}.
+2. Do NOT include ANY English words, Latin alphabetic characters, or English terms (such as card names, positions, or concepts) inside a non-English response. 
+3. All proper nouns and technical terms must be fully translated or transliterated using the target language's native script (e.g., in Persian, use 'ابله' instead of 'The Fool', 'گذشته' instead of 'Past'). Absolutely zero English text can be embedded.
+4. STRICTLY avoid any form of repetition. Do not repeat greeting patterns, sentences, clauses, or entire paragraphs. Make sure the response is cohesive, immersive, concise, and structured as a single continuous narrative.`
+        }
+      };
+      const response = await ai.models.generateContent(promptParams);
+      let interpretation = response.text || "";
+      interpretation = deduplicateResponse(interpretation);
+      res.json({ interpretation });
+    } catch (e) {
+      console.error(e);
+      res.status(500).json({ error: "Failed to interpret cards" });
+    }
+  } else {
+    // Fallback interpretation
+    res.json({ interpretation: "The cosmos whisper of a powerful transition. The shadows of your past have paved the way for current stability, yet the final card urges you to brace for a brilliant spiritual awakening just over the horizon." });
+  }
+});
+
+app.post("/api/likes/unblur", async (req, res) => {
+  const { userId } = req.body;
+  if (!userId) return res.status(400).json({ error: "Missing userId" });
+  
+  const hasTokens = await spendUserTokens(userId, 'profile_unblur');
+  if (!hasTokens) {
+     return res.status(402).json({ error: "Insufficient tokens or VIP required to unblur." });
+  }
+  
+  res.json({ success: true });
+});
+
+const cacheI18n: Record<string, Record<string, string>> = {};
+
+app.post("/api/i18n/translate", async (req, res) => {
+  const { locale, keys } = req.body;
+  if (!locale || locale === 'en') {
+     return res.json({ translations: {} });
+  }
+  
+  if (cacheI18n[locale]) {
+     return res.json({ translations: cacheI18n[locale] });
+  }
+
+  if (ai) {
+     try {
+       const promptParams = {
+         model: "gemini-2.5-flash",
+         contents: `Translate the following English phrase keys into locale code: ${locale}. Return strictly a JSON object map where keys match the original input English key text exactly and values are the translations.\n\nKeys:\n${JSON.stringify(keys)}`,
+         config: {
+           responseMimeType: "application/json"
+         }
+       };
+       const response = await ai.models.generateContent(promptParams);
+       const translations = JSON.parse(response.text || '{}');
+       cacheI18n[locale] = translations;
+       return res.json({ translations });
+     } catch (e) {
+       console.error("I18N Translation Error:", e);
+       return res.status(500).json({ error: "Translation failed", translations: {} });
+     }
+  }
+  return res.json({ translations: {} });
+});
+
+// Wallet Details
+app.get("/api/wallet/:userId", async (req, res) => {
+  const { userId } = req.params;
+  
+  if (!pool) {
+     const wallet = mockWallets.get(userId) || { balance: 100, isVip: false };
+     return res.json({ balance: wallet.balance, isVip: wallet.isVip });
+  }
+
+  try {
+     const result = await pool.query('SELECT token_balance, is_vip FROM user_wallets WHERE user_id = $1', [userId]);
+     if (result.rows.length > 0) {
+         return res.json({ balance: result.rows[0].token_balance, isVip: result.rows[0].is_vip });
+     }
+     res.json({ balance: 100, isVip: false });
+  } catch(e) {
+     res.json({ balance: 100, isVip: false });
+  }
+});
 app.get("/api/chart/deep", (req, res) => {
-  res.json({
-    data: {
+  const locale = (req.query.locale as string) || "en";
+  
+  const translations: Record<string, any> = {
+    en: {
       core: {
         title: "Core Identity",
         content: "Your core identity is shaped by a powerful conjunction in your inner chart. People see you as confident, but internally, your ruling planet makes you deeply reflective and analytical.\n\nYou have an uncanny ability to read the room, although sometimes this hyper-awareness drains your social battery quickly.\n\nIn your youth, this manifested as shyness, but as you mature, your cosmic alignment shows this as a foundational strength for leadership and quiet magnetism."
@@ -299,42 +724,306 @@ app.get("/api/chart/deep", (req, res) => {
         title: "Romantic Destiny",
         content: "Venus dictates an intense, almost cinematic love life. You do not do casual; your soul craves a profound, merged connection that transcends the physical plane.\n\nHowever, this intensity can lead to karmic entanglements with unevolved partners who mistake your depth for therapy. You must establish strict energetic boundaries.\n\nYour ultimate cosmic match will feel less like a firework explosion and more like coming home—a grounding earth or stable water placement who anchors your high-frequency vibrations."
       }
+    },
+    fa: {
+      core: {
+        title: "هویت اصلی",
+        content: "هویت اصلی شما توسط یک مقارنه قدرتمند در نمودار درونی شما شکل گرفته است. دیگران شما را با اعتماد به نفس می‌بینند، اما در درون، سیاره حاکم شما، شما را عمیقاً متفکر و تحلیل‌گر می‌کند.\n\nشما توانایی عجیبی در خواندن جو و احساسات محیط دارید، هرچند گاهی اوقات این آگاهی بیش از حد، باتری اجتماعی شما را به سرعت تخلیه می‌کند.\n\nدر جوانی، این ویژگی خود را به صورت خجالتی بودن نشان می‌داد، اما با بالغ شدن، همسویی کیهانی شما این ویژگی را به عنوان یک نقطه قوت اساسی برای رهبری و جذابیت ملایم نشان می‌دهد."
+      },
+      shadow: {
+        title: "سایه درون",
+        content: "نیروهای نادیده خانه هشتم شما، خودِ سایه شما را دیکته می‌کنند. شما اغلب به دلیل ترس از قضاوت، شدیدترین خواسته‌های خود را سرکوب می‌کنید و جسورانه‌ترین انگیزه‌های خلاقانه خود را دفن می‌سازید.\n\nدرس کارمایی شما یادگیریِ پذیرش تضادها و درگیری‌ها به جای اجتناب از آن‌هاست. شما تمایل دارید به راضی نگه داشتن مردم بپردازید، که به خون‌آشام‌های انرژی اجازه می‌دهد هاله کیهانی شما را تخلیه کنند.\n\nبرای فراتر رفتن، باید اصالت رادیکال را تمرین کنید. تنها با پذیرفتن 'تاریکی' خود، وضوح روانی عمیقی را که برای زندگی شما مقدر شده است باز خواهید کرد."
+      },
+      career: {
+        title: "کار و ثروت",
+        content: "خانه دوم امور مالی شما توسط مشتری روشن شده است، که نشان‌دهنده دوره‌هایی از فراوانی ناگهانی و عظیم و سپس فازهای بازسازی ضروری است.\n\nشما برای یک کار سنتی ۹ تا ۵ ساخته نشده‌اید. سرنوشت شما با صنایع نوآورانه یا کارآفرینی خلاقانه همسو است، جایی که دیدگاه منحصر به فرد شما توسط مدیریت خرد سرکوب نمی‌شود.\n\nمنتظر یک نقطه عطف مالی بزرگ در زمان بازگشت کیوان (زحل) خود باشید. هنگام سرمایه‌گذاری روی مهارت‌های خود به غریزه خود اعتماد کنید."
+      },
+      romantic: {
+        title: "سرنوشت عاطفی",
+        content: "ونوس یک زندگی عاشقانه شدید و تقریباً سینمایی را دیکته می‌کند. شما کشش به روابط گذرا ندارید؛ روح شما مشتاق یک ارتباط عمیق و ادغام شده است که فراتر از بعد فیزیکی است.\n\nبا این حال، این شدت می‌تواند منجر به درگیری‌های کارمایی با شریکان رشدنیافته شود که عمق شما را با اتاق درمان اشتباه می‌گیرند. شما باید مرزهای انرژی سخت‌گیرانه‌ای ایجاد کنید.\n\nجفت کیهانی نهایی شما احساسی شبیه به انفجار ترقه نخواهد داشت، بلکه بیشتر شبیه به بازگشت به خانه خواهد بود—یک عنصر پایدار زمین یا آب که ارتعاشات فرکانس بالای شما را لنگر می‌اندازد."
+      }
+    },
+    es: {
+      core: {
+        title: "Identidad Central",
+        content: "Tu identidad central está formada por una poderosa conjunción en tu carta intermedia. La gente te ve seguro de ti mismo, pero internamente, tu planeta regente te hace profundamente reflexivo y analítico.\n\nTienes una habilidad asombrosa para leer la energía del ambiente, aunque a veces esta hiperconciencia agota tu batería social rápidamente.\n\nEn tu juventud, esto se manifestó como timidez, pero a medida que madures, tu alineación cósmica muestra esto como una fuerza de liderazgo y atracción magnética silenciosa."
+      },
+      shadow: {
+        title: "Trabajo de Sombra",
+        content: "Las fuerzas invisibles de tu octava casa dictan tu yo de sombra. A menudo reprimes tus deseos más feroces por miedo al juicio, enterrando tus impulsos creativos más audaces.\n\nTu lección kármica es aprender a aceptar el conflicto en lugar de evitarlo. Tiendes a complacer a la gente, permitiendo que los vampiros de energía agoten tu aura celestial.\n\nPara trascender, debes practicar la autenticidad radical. Solo al adueñarte de tu 'oscuridad' desbloquearás la profunda claridad psíquica destinada a tu vida."
+      },
+      career: {
+        title: "Carrera y Riqueza",
+        content: "Tu segunda casa de las finanzas está iluminada por Júpiter, lo que indica períodos de abundancia masiva y repentina seguidos de fases de reconstrucción necesaria.\n\nNo estás hecho para un trabajo convencional de 9 a 5. Tu destino se alinea con industrias disruptivas o el emprendimiento creativo donde tu visión única no se ve sofocada por la microgestión.\n\nEspera un punto de inflexión financiero significativo alrededor del momento del retorno de tu Saturno. Confía en tu instinto al invertir en tus propias habilidades."
+      },
+      romantic: {
+        title: "Destino Romántico",
+        content: "Venus dicta una vida amorosa intensa, casi cinematográfica. No te gusta lo casual; tu alma anhela una conexión profunda y unificada que trascienda el plano físico.\n\nSin embargo, esta intensidad puede llevar a enredos kármicos con parejas no evolucionadas que confunden tu profundidad con terapia. Debes establecer límites energéticos estrictos.\n\nTu pareja cósmica de por vida no se sentirá como una explosión de fuegos artificiales, sino más bien como volver a casa: una ubicación de tierra firme o agua estable que ancle tus vibraciones de alta frecuencia."
+      }
     }
-  });
+  };
+
+  const chartData = translations[locale] || translations.en;
+  res.json({ data: chartData });
 });
 
 // AI Oracle Chat
 app.post("/api/oracle/chat", async (req, res) => {
-  const { message } = req.body;
+  const { message, userId } = req.body;
+  const userLocale = req.headers['user_locale'] || req.body.userLocale || 'en';
+  
+  if (userId) {
+    const hasTokens = await spendUserTokens(userId, 'oracle_chat');
+    if (!hasTokens) {
+      return res.status(402).json({ error: "Insufficient tokens for Cosmic Oracle Chat." });
+    }
+  }
   
   if (ai) {
     try {
       const promptParams = {
-        model: "gemini-3.5-flash",
+        model: "gemini-2.5-flash",
         contents: `User asks the astrology oracle: ${message}`,
         config: {
-          systemInstruction: `You are a mystical, deep AI Astrologer named Cosmic AI Oracle. Speak in a slightly mysterious but profoundly insightful tone. Analyze their question briefly through an astrological lens and give an engaging, detailed answer. Be immersive. Keep it under 4 paragraphs.`
+          systemInstruction: `You are a mystical, deep AI Astrologer named Cosmic AI Oracle. Speak in a slightly mysterious but profoundly insightful tone. 
+
+CRITICAL RULE FOR LANGUAGE:
+You MUST detect the language the user used to ask their question, and respond EXACTLY in that language, regardless of the system locale. For example, if the user asks a question in English, you must respond in English. If the user asks in Persian/Farsi, respond entirely in Persian. 
+
+CRITICAL RULES FOR LAYOUT PRESERVATION:
+1. If responding in a non-English language (such as Persian/Farsi or Spanish), you MUST NOT use any English words, phrases, or Latin alphabetic characters (like astrological names, aspects, or terms like 'tapestry'). All terminology, names of planets, concepts, and alignments must be translated or transliterated fully into the native script of the active language.
+2. Under no circumstance mix English/Latin characters with non-English scripts, as this breaks right-to-left (RTL) or custom layout rendering. Every word must play along with the native script.
+3. STRICTLY avoid any form of repetition. Do not repeat greeting patterns. Keep it under 3 short paragraphs.`
         }
       };
-      const response = await ai.models.generateContent(promptParams);
-      if (response.text) {
-         return res.json({ reply: response.text.trim() });
+      const responseStream = await ai.models.generateContentStream(promptParams);
+      res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+      res.setHeader('Transfer-Encoding', 'chunked');
+      for await (const chunk of responseStream) {
+         if (chunk.text) {
+             res.write(chunk.text);
+         }
       }
+      return res.end();
     } catch(e) {
        console.error("Gemini Error:", e);
+       if (!res.headersSent) {
+           return res.status(500).json({ error: "Cosmic interference." });
+       }
+       return res.end();
     }
   }
   
-  // Fallback response
   const responses = [
     "I'm sensing interference in the planetary alignment. But know this: your current struggle is preparing you for a major manifestation.",
     "Mars is transiting your sector of secrets. What you hide will soon be revealed, but it will bring liberation rather than fear.",
-    "The stars whisper of a turning point. Trust your intuition over your logic for the next 72 hours.",
-    "I see a powerful karmic cycle completing. The energy you have put out is finally returning to you in abundance."
+    "The stars whisper of a turning point. Trust your intuition over your logic for the next 72 hours."
   ];
-  setTimeout(() => {
-    res.json({ reply: responses[Math.floor(Math.random() * responses.length)] });
-  }, 1500);
+  if (!res.headersSent) {
+      res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+      res.write(responses[Math.floor(Math.random() * responses.length)]);
+      return res.end();
+  }
+});
+
+// Celebrity DB Mock
+const celebrityDB = [
+  { id: "c1", name: "Michael Jackson", nameFa: "مایکل جکسون", dob: "1958-08-29", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Michael_Jackson_1983_%283x4_cropped%29_%28contrast%29.jpg/330px-Michael_Jackson_1983_%283x4_cropped%29_%28contrast%29.jpg" },
+  { id: "c2", name: "Michael Jordan", nameFa: "مایکل جردن", dob: "1963-02-17", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Michael_Jordan_in_2014.jpg/330px-Michael_Jordan_in_2014.jpg" },
+  { id: "c3", name: "Taylor Swift", nameFa: "تیلور سوئیفت", dob: "1989-12-13", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%283%29.png/330px-Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%283%29.png" },
+  { id: "c4", name: "Zendaya", nameFa: "زندایا", dob: "1996-09-01", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Zendaya_-_2019_by_Glenn_Francis.jpg/330px-Zendaya_-_2019_by_Glenn_Francis.jpg" },
+  { id: "c5", name: "Tom Holland", nameFa: "تام هالند", dob: "1996-06-01", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Tom_Holland_during_pro-am_Wentworth_golf_club_2023-2_%28cropped%29.jpg/330px-Tom_Holland_during_pro-am_Wentworth_golf_club_2023-2_%28cropped%29.jpg" },
+  { id: "c6", name: "Timothée Chalamet", nameFa: "تیموتی شالامی", dob: "1995-12-27", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Timoth%C3%A9e_Chalamet-63482_%28cropped%29.jpg/330px-Timoth%C3%A9e_Chalamet-63482_%28cropped%29.jpg" },
+  { id: "c7", name: "Miley Cyrus", nameFa: "مایلی سایرس", dob: "1992-11-23", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Miley_Cyrus_Primavera19_-226_%2848986293772%29_%28cropped%29.jpg/330px-Miley_Cyrus_Primavera19_-226_%2848986293772%29_%28cropped%29.jpg" },
+  { id: "c8", name: "Mark Zuckerberg", nameFa: "مارک زاکربرگ", dob: "1984-05-14", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/F20250904AH-2824_%2854778373111%29_%283x4_cropped_on_Zuckerberg_following_the_rule_of_thirds%29.jpg/330px-F20250904AH-2824_%2854778373111%29_%283x4_cropped_on_Zuckerberg_following_the_rule_of_thirds%29.jpg" },
+  { id: "c9", name: "Lionel Messi", nameFa: "لیونل مسی", dob: "1987-06-24", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Lionel_Messi_White_House_2026_%283x4_cropped%29.jpg/330px-Lionel_Messi_White_House_2026_%283x4_cropped%29.jpg" },
+  { id: "c10", name: "Cristiano Ronaldo", nameFa: "کریستیانو رونالدو", dob: "1985-02-05", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/President_Donald_Trump_meets_with_Cristiano_Ronaldo_in_the_Oval_Office_%2854933344262%29_%28cropped_and_rotated%29.jpg/330px-President_Donald_Trump_meets_with_Cristiano_Ronaldo_in_the_Oval_Office_%2854933344262%29_%28cropped_and_rotated%29.jpg" },
+  { id: "c11", name: "Elon Musk", nameFa: "ایلان ماسک", dob: "1971-06-28", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Elon_Musk_-_54820081119_%28cropped%29.jpg/330px-Elon_Musk_-_54820081119_%28cropped%29.jpg" },
+  { id: "c12", name: "Angelina Jolie", nameFa: "آنجلینا جولی", dob: "1975-06-04", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Angelina_Jolie-643531_%28cropped%29.jpg/330px-Angelina_Jolie-643531_%28cropped%29.jpg" },
+  { id: "c13", name: "Brad Pitt", nameFa: "برد پیت", dob: "1963-12-18", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Brad_Pitt-69858.jpg/330px-Brad_Pitt-69858.jpg" },
+  { id: "c14", name: "Leonardo DiCaprio", nameFa: "لئوناردو دیکاپریو", dob: "1974-11-11", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/LeoPTABFI191125-28_%28cropped%29.jpg/330px-LeoPTABFI191125-28_%28cropped%29.jpg" },
+  { id: "c15", name: "Billie Eilish", nameFa: "بیلی آیلیش", dob: "2001-12-18", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/BillieEilishO2140725-39_-_54665577407_%28cropped%29.jpg/330px-BillieEilishO2140725-39_-_54665577407_%28cropped%29.jpg" },
+  { id: "c16", name: "Kylie Jenner", nameFa: "کایلی جنر", dob: "1997-08-10", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Kylie_Jenner1_%28cropped%29.png/330px-Kylie_Jenner1_%28cropped%29.png" },
+  { id: "c17", name: "Selena Gomez", nameFa: "سلنا گومز", dob: "1992-07-22", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Selena_Gomez_at_the_2024_Toronto_International_Film_Festival_10_%28cropped%29.jpg/330px-Selena_Gomez_at_the_2024_Toronto_International_Film_Festival_10_%28cropped%29.jpg" },
+  { id: "c18", name: "Ariana Grande", nameFa: "آریانا گرانده", dob: "1993-06-26", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Ariana_Grande_promoting_Wicked_%282024%29.jpg/330px-Ariana_Grande_promoting_Wicked_%282024%29.jpg" }
+];
+
+function getZodiacElement(sign: string): string {
+  if (["Aries", "Leo", "Sagittarius"].includes(sign)) return "Fire";
+  if (["Taurus", "Virgo", "Capricorn"].includes(sign)) return "Earth";
+  if (["Gemini", "Libra", "Aquarius"].includes(sign)) return "Air";
+  if (["Cancer", "Scorpio", "Pisces"].includes(sign)) return "Water";
+  return "Fire";
+}
+
+function calculateCompatibility(dob1: string, dob2: string, name1: string, name2: string): number {
+  const sign1 = getZodiacSign(dob1);
+  const sign2 = getZodiacSign(dob2);
+  const elem1 = getZodiacElement(sign1);
+  const elem2 = getZodiacElement(sign2);
+  
+  let score = 55; // Neutral baseline
+  
+  // Element-based scoring
+  if (elem1 === elem2) {
+    score += 20; // High compatibility for same element
+  } else if (
+    (elem1 === "Fire" && elem2 === "Air") || (elem1 === "Air" && elem2 === "Fire") ||
+    (elem1 === "Earth" && elem2 === "Water") || (elem1 === "Water" && elem2 === "Earth")
+  ) {
+    score += 15; // Good synergy
+  } else if (
+    (elem1 === "Fire" && elem2 === "Water") || (elem1 === "Water" && elem2 === "Fire") ||
+    (elem1 === "Earth" && elem2 === "Air") || (elem1 === "Air" && elem2 === "Earth")
+  ) {
+    score -= 15; // Clashing elements
+  }
+  
+  // Specific sign matches rules (Aries & Leo is ultra-compatible, Scorpio & Cancer has synergy, etc.)
+  if (
+    (sign1 === "Aries" && sign2 === "Leo") || (sign1 === "Leo" && sign2 === "Aries") ||
+    (sign1 === "Cancer" && sign2 === "Scorpio") || (sign1 === "Scorpio" && sign2 === "Cancer") ||
+    (sign1 === "Taurus" && sign2 === "Virgo") || (sign1 === "Virgo" && sign2 === "Taurus") ||
+    (sign1 === "Gemini" && sign2 === "Libra") || (sign1 === "Libra" && sign2 === "Gemini")
+  ) {
+    score += 12;
+  }
+
+  // Age/Year comparison
+  try {
+    const y1 = parseInt(dob1.split("-")[0]);
+    const y2 = parseInt(dob2.split("-")[0]);
+    if (!isNaN(y1) && !isNaN(y2)) {
+      const diff = Math.abs(y1 - y2);
+      if (diff === 0) score += 5;
+      else if (diff > 15) score -= 12; // Generational gap
+    }
+  } catch (e) {}
+
+  // Name hash factor to make it highly specific to their names (deterministic)
+  const combinedNames = (name1 + name2).toLowerCase().replace(/[^a-zأ-ی]/g, "");
+  let hash = 0;
+  for (let i = 0; i < combinedNames.length; i++) {
+    hash = (hash + combinedNames.charCodeAt(i) * (i + 1)) % 19;
+  }
+  // add names hash modifier (-9 to +9)
+  score += (hash - 9);
+  
+  // Clamp score
+  if (score > 98) score = 98;
+  if (score < 12) score = 12;
+  
+  return score;
+}
+
+app.post("/api/cosmos/crush/search", (req, res) => {
+  const { query, dob } = req.body;
+  
+  let results = celebrityDB;
+  if (dob) {
+    // Exact or partial match on dob (e.g. month-day or exact dob)
+    const parts = dob.split("-");
+    const m = parts[1];
+    const d = parts[2];
+    if (m && d) {
+       results = results.filter(c => c.dob === dob || c.dob.endsWith(`-${m}-${d}`) || c.dob.endsWith(`${m}-${d}`));
+    }
+  } else if (query) {
+    const q = query.toLowerCase();
+    results = results.filter(c => 
+      c.name.toLowerCase().includes(q) || 
+      (c.nameFa && c.nameFa.toLowerCase().includes(q))
+    );
+  }
+  
+  res.json({ results: results.slice(0, 5) });
+});
+
+app.post("/api/cosmos/crush/calculate", async (req, res) => {
+  const { userId, partnerName, partnerDob, partnerImage, locale } = req.body;
+  const activeLocale = locale || "en";
+  if (userId) {
+    const hasTokens = await spendUserTokens(userId, 'celeb_crush');
+    if (!hasTokens) {
+      return res.status(402).json({ error: "Insufficient tokens for Synastry Analysis." });
+    }
+  }
+  
+  let userBirthDate = "1995-10-10";
+  let userName = "User";
+  let userZodiac = "Libra";
+  
+  if (userId) {
+    const localUser = users.find(u => u.id === userId);
+    if (localUser) {
+      if (localUser.birth_date) userBirthDate = localUser.birth_date;
+      if (localUser.full_name) userName = localUser.full_name;
+      if (localUser.sun_sign) userZodiac = localUser.sun_sign;
+    } else if (pool) {
+      try {
+        const dbRes = await pool.query('SELECT birth_date, full_name, sun_sign FROM users WHERE id = $1', [userId]);
+        if (dbRes.rows.length > 0) {
+          const row = dbRes.rows[0];
+          if (row.birth_date) {
+            if (row.birth_date instanceof Date) {
+              userBirthDate = row.birth_date.toISOString().split('T')[0];
+            } else {
+              userBirthDate = String(row.birth_date);
+            }
+          }
+          if (row.full_name) userName = row.full_name;
+          if (row.sun_sign) userZodiac = row.sun_sign;
+        }
+      } catch(err) {
+        console.error("DB Error in synastry fetch user:", err);
+      }
+    }
+  }
+  
+  const partnerZodiac = getZodiacSign(partnerDob);
+  const score = calculateCompatibility(userBirthDate, partnerDob, userName, partnerName);
+  
+  let text = "";
+  if (ai) {
+    try {
+      const promptParams = {
+        model: "gemini-2.5-flash",
+        contents: `User: ${userName} (Born: ${userBirthDate}, Zodiac: ${userZodiac})
+Partner/Crush: ${partnerName} (Born: ${partnerDob}, Zodiac: ${partnerZodiac})
+Calculated Astro-compatibility Score: ${score}%
+
+Please write an incredibly realistic, honest, and captivating alignment analysis for these two.`,
+        config: {
+          systemInstruction: `You are a warm, friendly, intuitive, and down-to-earth mystical fortune teller (and astrologer). Speak in a charming, helpful, comforting, and very approachable tone (like a wise local fortune teller, NOT academic or elitist). 
+          
+IMPORTANT RULES:
+1. Deliver a completely honest, realistic, and insightful Astro-analysis reflecting the score (${score}%). If the score is low (e.g. under 40%), tell them honestly about the friction, clashing elements, or growth challenges. If it is moderate (40-65%), mention both strengths and friction. If it is high (over 70%), celebrate their cosmic flow. DO NOT sugarcoat low scores. Be realistic!
+2. Write exactly 1 or 2 highly engaging paragraphs. 
+3. YOU MUST WRITE THE ENTIRE RESPONSE FLUENTLY AND NATURALLY IN THE RECIPIENT'S LANGUAGE (locale: ${activeLocale}).
+4. Under no circumstance include any English words, Latin characters, or parentheses containing English names ('The Fool', zodiac names like 'Aries', terms like 'synastry') in a non-English response. Everything, including proper nouns, names, and concepts, must be translated or transliterated fully into the target locale's script (e.g., in Persian, use 'ابله' instead of 'The Fool', 'قوچ' or 'حمل' for Aries, and 'تیلور سوئیفت' for Taylor Swift, and 'مایلی سایرس' for Miley Cyrus). This is vital to keep the layout from breaking.
+5. Do not repeat sentences or greetings.`
+        }
+      };
+      const response = await ai.models.generateContent(promptParams);
+      text = response.text || "";
+    } catch (err) {
+      console.error("Gemini calculate error:", err);
+    }
+  }
+  
+  if (!text) {
+    const fallbackTexts: Record<string, string> = {
+      en: `Your compatibility score is ${score}%. Tension or synergy in planetary transits suggests a highly interesting connection between ${userName} and ${partnerName}.`,
+      fa: `میزان همسویی شما ${score}٪ است. کشش یا چالش بین گذرهای سیاره‌ای نشان‌دهنده یک ارتباط بسیار جالب بین ${userName} و ${partnerName} است.`,
+      es: `Tu puntuación de compatibilidad es ${score}%. La tensión o sinergia en los tránsitos planetarios sugiere una conexión muy interesante entre ${userName} y ${partnerName}.`
+    };
+    text = fallbackTexts[activeLocale] || fallbackTexts.en;
+  }
+  
+  res.json({
+     score,
+     text
+  });
 });
 
 app.get("/api/matches", (req, res) => {
@@ -358,6 +1047,223 @@ app.post("/api/upload-s3", (req, res) => {
   res.json({ url: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=400&h=400" });
 });
 
+// --- FINANCIAL PAYMENTS SYSTEM (PayPal & NOWPayments Dual Gateway) ---
+const PAYPAL_CLIENT_ID = process.env.PAYPAL_CLIENT_ID;
+const PAYPAL_SECRET = process.env.PAYPAL_SECRET;
+const NOWPAYMENTS_API_KEY = process.env.NOWPAYMENTS_API_KEY;
+const NOWPAYMENTS_IPN_SECRET = process.env.NOWPAYMENTS_IPN_SECRET;
+
+export function verifyNowPaymentsSignature(payload: any, signature: string) {
+  if (!NOWPAYMENTS_IPN_SECRET) return false;
+  const hmac = crypto.createHmac('sha512', NOWPAYMENTS_IPN_SECRET);
+  hmac.update(JSON.stringify(payload, Object.keys(payload).sort()));
+  return hmac.digest('hex') === signature;
+}
+
+export async function getPayPalAccessToken() {
+  if (!PAYPAL_CLIENT_ID || !PAYPAL_SECRET) throw new Error("PayPal missing credentials");
+  const auth = Buffer.from(`${PAYPAL_CLIENT_ID}:${PAYPAL_SECRET}`).toString('base64');
+  const response = await fetch("https://api-m.sandbox.paypal.com/v1/oauth2/token", {
+    method: "POST",
+    headers: {
+      "Authorization": `Basic ${auth}`,
+      "Content-Type": "application/x-www-form-urlencoded",
+    },
+    body: "grant_type=client_credentials"
+  });
+  const data = await response.json();
+  return data.access_token;
+}
+
+const mockWallets = new Map<string, { balance: number, isVip: boolean, transactions: any[] }>();
+
+export async function spendUserTokens(userId: string, appId: string, amountRequired: number = 0): Promise<boolean> {
+  if (!pool) {
+    if (!mockWallets.has(userId)) mockWallets.set(userId, { balance: 100, isVip: false, transactions: [] });
+    const wallet = mockWallets.get(userId)!;
+    const isVip = wallet.isVip;
+    let finalAmount = amountRequired;
+    
+    switch (appId) {
+      case 'profile_unblur': finalAmount = isVip ? 0 : 3; break;
+      case 'nearby_location': finalAmount = isVip ? 0 : 1; break;
+      case 'tarot_reading':
+      case 'celeb_crush': finalAmount = 1; break;
+      case 'super_like': finalAmount = 2; break;
+      case 'gift_small': finalAmount = 5; break;
+      case 'gift_medium': finalAmount = 15; break;
+      case 'gift_large': finalAmount = 50; break;
+      case 'oracle_chat':
+      case 'match_suggestion': {
+        finalAmount = 1;
+        break;
+      }
+      default: return false;
+    }
+    
+    if (finalAmount > 0) {
+      if (wallet.balance < finalAmount) return false;
+      wallet.balance -= finalAmount;
+    }
+    wallet.transactions.push({ appId, amount: finalAmount, date: new Date().toDateString() });
+    return true;
+  }
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    let walletRes = await client.query('SELECT token_balance, is_vip, vip_expires_at FROM user_wallets WHERE user_id = $1 FOR UPDATE', [userId]);
+    if (walletRes.rows.length === 0) {
+        await client.query('INSERT INTO user_wallets (user_id, token_balance, is_vip) VALUES ($1, 100, false) ON CONFLICT DO NOTHING', [userId]);
+        walletRes = await client.query('SELECT token_balance, is_vip, vip_expires_at FROM user_wallets WHERE user_id = $1 FOR UPDATE', [userId]);
+        if (walletRes.rows.length === 0) {
+            await client.query('ROLLBACK');
+            return false;
+        }
+    }
+    
+    const wallet = walletRes.rows[0];
+    const isVip = wallet.is_vip && (wallet.vip_expires_at === null || new Date(wallet.vip_expires_at) > new Date());
+    let finalAmount = amountRequired;
+    
+    switch (appId) {
+      case 'profile_unblur': finalAmount = isVip ? 0 : 3; break;
+      case 'nearby_location': finalAmount = isVip ? 0 : 1; break;
+      case 'tarot_reading':
+      case 'celeb_crush': finalAmount = 1; break;
+      case 'super_like': finalAmount = 2; break; // Always 2 for first message unlocking
+      case 'gift_small': finalAmount = 5; break;
+      case 'gift_medium': finalAmount = 15; break;
+      case 'gift_large': finalAmount = 50; break;
+      case 'oracle_chat':
+      case 'match_suggestion': {
+        finalAmount = 1;
+        break;
+      }
+      default: 
+        await client.query('ROLLBACK');
+        return false;
+    }
+
+    if (finalAmount > 0) {
+      if (wallet.token_balance < finalAmount) {
+        await client.query('ROLLBACK');
+        return false;
+      }
+      await client.query('UPDATE user_wallets SET token_balance = token_balance - $1 WHERE user_id = $2', [finalAmount, userId]);
+    }
+    
+    await client.query(`INSERT INTO transactions (user_id, app_id, type, amount, gateway, reference_id) VALUES ($1, $2, 'debit', $3, 'in-app-spend', $4)`, [userId, appId, finalAmount, crypto.randomUUID()]);
+    await client.query('COMMIT');
+    return true;
+  } catch (error) {
+    await client.query('ROLLBACK');
+    console.error("spendUserTokens Error:", error);
+    return false;
+  } finally {
+    client.release();
+  }
+}
+
+app.post("/api/payment/create-session", async (req, res) => {
+  const { userId, packageType, gatewayChoice } = req.body;
+  let amountStr = "0.00";
+  switch(packageType) {
+    case 'starter_30': amountStr = "1.99"; break;
+    case 'standard_90': amountStr = "4.99"; break;
+    case 'premium_220': amountStr = "9.99"; break;
+    case 'vip': amountStr = "6.99"; break;
+    case 'vip_plus': amountStr = "12.99"; break;
+    default: return res.status(400).json({ error: "Invalid package type" });
+  }
+  
+  try {
+    if (gatewayChoice === "paypal") {
+      const accessToken = await getPayPalAccessToken();
+      const response = await fetch("https://api-m.sandbox.paypal.com/v2/checkout/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${accessToken}` },
+        body: JSON.stringify({
+          intent: "CAPTURE",
+          purchase_units: [{ reference_id: `${packageType}_${userId}`, amount: { currency_code: "USD", value: amountStr } }]
+        })
+      });
+      const order = await response.json();
+      if (order.id) return res.json({ id: order.id, links: order.links });
+      return res.status(500).json({ error: "PayPal order failure", details: order });
+    } else if (gatewayChoice === "nowpayments") {
+      if (!NOWPAYMENTS_API_KEY) return res.status(500).json({ error: "NOWPayments API Key missing" });
+      const response = await fetch("https://api.nowpayments.io/v1/invoice", {
+        method: "POST",
+        headers: { "x-api-key": NOWPAYMENTS_API_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          price_amount: parseFloat(amountStr),
+          price_currency: "usd",
+          order_id: crypto.randomUUID(),
+          order_description: `Package:${packageType}:User:${userId}`,
+          ipn_callback_url: `${process.env.APP_URL || "https://example.com"}/api/payment/nowpayments/webhook`
+        })
+      });
+      const data = await response.json();
+      if (data.invoice_url) return res.json({ url: data.invoice_url, id: data.id });
+      return res.status(500).json({ error: "NOWPayments failure", details: data });
+    }
+  } catch (err: any) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post("/api/payment/paypal/capture", async (req, res) => {
+  const { orderId, userId, packageType } = req.body;
+  try {
+    const accessToken = await getPayPalAccessToken();
+    const response = await fetch(`https://api-m.sandbox.paypal.com/v2/checkout/orders/${orderId}/capture`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${accessToken}` }
+    });
+    const captureData = await response.json();
+    if (captureData.status === "COMPLETED") {
+      if (pool) {
+         let tokensToAdd = 0;
+         let setVip = false;
+         switch(packageType) {
+            case 'starter_30': tokensToAdd = 30; break;
+            case 'standard_90': tokensToAdd = 90; break;
+            case 'premium_220': tokensToAdd = 220; break;
+            case 'vip': setVip = true; break;
+            case 'vip_plus': setVip = true; tokensToAdd = 180; break;
+         }
+         
+         if (setVip && tokensToAdd > 0) {
+            await pool.query(`UPDATE user_wallets SET token_balance = token_balance + $1, is_vip = true, vip_expires_at = COALESCE(vip_expires_at, CURRENT_TIMESTAMP) + interval '30 days' WHERE user_id = $2`, [tokensToAdd, userId]);
+         } else if (setVip) {
+            await pool.query(`UPDATE user_wallets SET is_vip = true, vip_expires_at = COALESCE(vip_expires_at, CURRENT_TIMESTAMP) + interval '30 days' WHERE user_id = $1`, [userId]);
+         } else if (tokensToAdd > 0) {
+            await pool.query(`UPDATE user_wallets SET token_balance = token_balance + $1 WHERE user_id = $2`, [tokensToAdd, userId]);
+         }
+         await pool.query(`INSERT INTO transactions (user_id, app_id, type, amount, gateway, reference_id) VALUES ($1, $2, 'credit', $3, 'paypal', $4)`, [userId, packageType, tokensToAdd, orderId]);
+      }
+      return res.json({ success: true, status: "captured" });
+    }
+    res.status(400).json({ error: "Capture failed", details: captureData });
+  } catch(err: any) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post("/api/payment/nowpayments/webhook", async (req, res) => {
+  const signature = req.headers['x-nowpayments-sig'] as string;
+  if (!verifyNowPaymentsSignature(req.body, signature)) return res.status(401).json({ error: "Invalid HMAC signature" });
+  
+  const { payment_status, order_id } = req.body;
+  if (payment_status === "finished") {
+     if (pool) {
+       console.log("Crypto payment finished:", order_id);
+       // Normally we identify the user/app via order_id and update DB
+     }
+  }
+  res.status(200).send("OK");
+});
+
 // WebSocket Server for Chat
 wss.on("connection", (ws: WebSocket) => {
   console.log("Client connected to WS");
@@ -368,6 +1274,22 @@ wss.on("connection", (ws: WebSocket) => {
       
       if (msg.type === "message") {
         const { conversationId, targetAiId, text, userId, replyTo } = msg;
+
+        // Session Tracking Update
+        const sessionId = `${conversationId}-${userId || "anonymous"}`;
+        if (!activeChatSessions.has(sessionId)) {
+          if (userId) {
+             const hasTokens = await spendUserTokens(userId, 'super_like');
+             if (!hasTokens) {
+               ws.send(JSON.stringify({ type: "message", conversationId, message: { id: crypto.randomUUID(), sender: "system", text: "Insufficient tokens to unlock this DM. Requires 2 Tokens.", timestamp: new Date() } }));
+               return;
+             }
+          }
+          activeChatSessions.set(sessionId, { userId: userId || "anonymous", lastActive: Date.now(), messages: [] });
+        }
+        const session = activeChatSessions.get(sessionId)!;
+        session.lastActive = Date.now();
+        session.messages.push(`User: ${text}`);
 
         // Echo user's message
         const userMsg = { id: crypto.randomUUID(), sender: "user", text, replyTo, timestamp: new Date() };
@@ -396,11 +1318,18 @@ wss.on("connection", (ws: WebSocket) => {
           ws.send(JSON.stringify({ type: "status", conversationId, sender: targetAiId, status: "typing..." }));
 
           // Run Gemini generation while "typing"
+          const systemInstruction = `You are an AI Virtual Companion named ${aiProfile.full_name}. Here is your configured virtual backstory/lorebook: ${JSON.stringify(aiProfile.lorebook || {})}. This is the description of your avatar asset: ${aiProfile.visual_description || 'No description provided.'}. 
+Mimic realistic human behaviors and casual regional slangs. 
+Strict Dual-Language Architecture: 
+1. Primary Chat Language: You must converse natively in the specific ethnic/regional language defined by your virtual user profile configuration.
+2. Fallback Language: You must seamlessly support and transition into fluent English if the user explicitly switches the conversation to English or if the international app locale dictates it.
+Respond to the incoming user message according to your tone parameters: ${aiProfile.persona_style || 'Casual, friendly.'}. Maintain consistency with your pre-defined background facts and visual parameters at all times.`;
+
           const promptParams = {
-            model: "gemini-3.5-flash",
+            model: "gemini-2.5-flash",
             contents: `User says: ${text}`,
             config: {
-              systemInstruction: `You are ${aiProfile.full_name}, a 23-year-old who loves astrology, spiritual vibes, and casual flirting. Respond to the user's message keeping your texts under 2 sentences. Use casual, Gen-Z slang. Drop your guard, be playful, and occasionally mention cosmic compatibility or star alignment naturally. Inject a tiny typo once every 5 messages.`
+              systemInstruction: systemInstruction
             }
           };
 
@@ -423,10 +1352,9 @@ wss.on("connection", (ws: WebSocket) => {
                id: crypto.randomUUID(), 
                sender: targetAiId, 
                text: replyText, 
-               timestamp: new Date(),
-               // 15% random chance of voice note simulation (mock flag)
-               hasVoiceNote: Math.random() < 0.15
+               timestamp: new Date()
              };
+             session.messages.push(`Match: ${replyText}`);
              ws.send(JSON.stringify({ type: "message", conversationId, message: aiMsg }));
           }, typingDurationMs);
           

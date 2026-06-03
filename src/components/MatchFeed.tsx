@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { MessageCircle, Star, Lock, MapPin, Filter, Flame, X } from 'lucide-react';
 import ProfileModal from './ProfileModal';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface Match {
   id: string;
@@ -25,6 +26,17 @@ interface Like {
 
 export default function MatchFeed({ showOnlyLiked = false }: { showOnlyLiked?: boolean }) {
   const navigate = useNavigate();
+  const { t } = useLanguage();
+  
+  const getZodiac = (sign: string) => sign ? t(`zodiac.${sign.toLowerCase()}`, sign) : '';
+  const getLocation = (loc: string) => {
+    if (!loc) return '';
+    if (loc.includes('Los Angeles')) return t('loc.la', loc);
+    if (loc.includes('London')) return t('loc.london', loc);
+    if (loc.includes('Paris')) return t('loc.paris', loc);
+    return loc;
+  };
+
   const [matches, setMatches] = useState<Match[]>([]);
   const [likes, setLikes] = useState<Like[]>([]);
   const [selectedProfile, setSelectedProfile] = useState<Match | null>(null);
@@ -48,18 +60,33 @@ export default function MatchFeed({ showOnlyLiked = false }: { showOnlyLiked?: b
     fetch('/api/likes').then(res => res.json()).then(data => setLikes(data.likes));
   }, [showOnlyLiked]);
 
-  const handleSecretAdmirerClick = () => {
-    if (!hasPremium) {
-      setIsPremiumModalOpen(true);
-    } else {
-      alert("Secret admirer revealed! (Mock)");
+  const handleSecretAdmirerClick = async (likeId: string) => {
+    const userId = localStorage.getItem('astralUserId');
+    if (!userId) return;
+    
+    try {
+      const res = await fetch('/api/likes/unblur', {
+         method: 'POST',
+         headers: { 'Content-Type': 'application/json' },
+         body: JSON.stringify({ userId, likeId })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+         alert(data.error);
+         setIsPremiumModalOpen(true);
+      } else {
+         alert("Secret admirer revealed! Cost: 3 tokens (Free for VIP)");
+         setLikes(likes.map(l => l.id === likeId ? { ...l, locked: false, blurred_url: l.blurred_url.replace('&blur=20', '&blur=0') } : l));
+      }
+    } catch(e) {
+      console.error(e);
     }
   };
 
   return (
     <div className="min-h-screen flex flex-col space-y-8 overflow-y-auto pb-24 relative">
       <div className="sticky top-0 bg-astral-dark/80 backdrop-blur-md z-30 px-4 py-4 border-b border-white/5 flex justify-between items-center">
-        <h1 className="font-display font-bold text-xl">{showOnlyLiked ? 'Chats' : 'Discover'}</h1>
+        <h1 className="font-display font-bold text-xl">{showOnlyLiked ? t('feed.chats', 'Chats') : t('feed.discover', 'Discover')}</h1>
         {!showOnlyLiked && (
           <button onClick={() => setIsFilterModalOpen(true)} className="p-2 bg-white/5 rounded-full hover:bg-white/10 transition-colors pointer-events-auto">
             <Filter className="w-4 h-4 text-gray-300" />
@@ -70,8 +97,8 @@ export default function MatchFeed({ showOnlyLiked = false }: { showOnlyLiked?: b
       {!showOnlyLiked && (
         <section className="px-4">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-display font-bold text-sm uppercase tracking-widest text-gray-400">Secret Admirers</h2>
-            <span className="text-xs bg-mystic-purple/20 text-mystic-purple px-2 py-1 rounded-full font-bold">{likes.length} New</span>
+            <h2 className="font-display font-bold text-sm uppercase tracking-widest text-gray-400">{t('feed.admirers', 'Secret Admirers')}</h2>
+            <span className="text-xs bg-mystic-purple/20 text-mystic-purple px-2 py-1 rounded-full font-bold">{likes.length} {t('feed.new', 'New')}</span>
           </div>
           
           <div className="flex gap-4 overflow-x-auto pb-4 snap-x hide-scrollbar">
@@ -80,10 +107,10 @@ export default function MatchFeed({ showOnlyLiked = false }: { showOnlyLiked?: b
                 initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: i * 0.1 }}
                 key={like.id} 
                 className="relative w-20 h-20 flex-shrink-0 snap-center rounded-full overflow-hidden border-2 border-mystic-purple/30 group cursor-pointer"
-                onClick={handleSecretAdmirerClick}
+                onClick={() => handleSecretAdmirerClick(like.id)}
               >
-                <img src={like.blurred_url} alt="Blurred admirer" className={`w-full h-full object-cover transition-transform duration-700 ${!hasPremium ? 'opacity-80 blur-[4px]' : 'opacity-100 group-hover:scale-110'}`} />
-                {!hasPremium && (
+                <img src={like.blurred_url} alt="Blurred admirer" className={`w-full h-full object-cover transition-transform duration-700 ${like.locked ? 'opacity-80 blur-[4px]' : 'opacity-100 group-hover:scale-110'}`} />
+                {like.locked && (
                   <div className="absolute inset-0 bg-astral-dark/40 flex items-center justify-center">
                     <Lock className="w-4 h-4 text-white drop-shadow-md" />
                   </div>
@@ -92,7 +119,7 @@ export default function MatchFeed({ showOnlyLiked = false }: { showOnlyLiked?: b
             ))}
             {!hasPremium && (
               <div onClick={() => setIsPremiumModalOpen(true)} className="w-20 h-20 flex-shrink-0 flex items-center justify-center rounded-full border border-dashed border-white/20 text-[10px] uppercase text-center text-gray-500 font-medium cursor-pointer hover:bg-white/5 transition-colors">
-                Unlock<br/>More
+                {t('feed.unlock', 'Unlock More')}
               </div>
             )}
           </div>
@@ -100,15 +127,15 @@ export default function MatchFeed({ showOnlyLiked = false }: { showOnlyLiked?: b
       )}
 
       <section className="px-4">
-        {!showOnlyLiked && <h2 className="font-display font-bold text-2xl mb-6">Cosmic Alignments</h2>}
+        {!showOnlyLiked && <h2 className="font-display font-bold text-2xl mb-6">{t('feed.alignments', 'Cosmic Alignments')}</h2>}
         
         {showOnlyLiked && matches.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 text-center px-4">
             <MessageCircle className="w-16 h-16 text-white/10 mb-4" />
             <h3 className="text-xl font-display font-bold mb-2">No Active Converstations</h3>
-            <p className="text-gray-400 text-sm max-w-[250px]">The cosmos haven't whispered any messages yet. Start a chat from the Discover page.</p>
+            <p className="text-gray-400 text-sm max-w-[250px]">{t('feed.empty', "The cosmos haven't whispered any messages yet. Start a chat from the Discover page.")}</p>
             <button onClick={() => navigate('/matches')} className="mt-8 bg-white/10 hover:bg-white/20 text-white font-medium py-2 px-6 rounded-full transition-colors">
-              Discover Matches
+              {t('feed.btn', 'Discover Matches')}
             </button>
           </div>
         ) : (
@@ -135,12 +162,12 @@ export default function MatchFeed({ showOnlyLiked = false }: { showOnlyLiked?: b
                   <div className="flex justify-between items-end mb-2">
                     <div>
                       <h3 className="font-display font-bold text-3xl pointer-events-auto cursor-pointer leading-tight shadow-black drop-shadow-md" onClick={() => setSelectedProfile(match)}>
-                        {match.full_name}, {match.age || 24}
+                        {t('format.name_age', '{name}, {age}').replace('{name}', match.full_name).replace('{age}', String(match.age || 24))}
                       </h3>
                       {match.location && (
                          <div className="flex items-center gap-1.5 text-gray-300 mt-1 text-sm font-medium">
                             <MapPin className="w-3.5 h-3.5" />
-                            {match.location}
+                            {getLocation(match.location)}
                          </div>
                       )}
                     </div>
@@ -152,8 +179,8 @@ export default function MatchFeed({ showOnlyLiked = false }: { showOnlyLiked?: b
                   </div>
                   
                   <div className="flex gap-2 my-4">
-                    <span className="text-xs bg-white/10 backdrop-blur-sm border border-white/5 px-2.5 py-1.5 rounded-lg text-gray-200 shadow-sm">☀️ {match.sun_sign}</span>
-                    <span className="text-xs bg-white/10 backdrop-blur-sm border border-white/5 px-2.5 py-1.5 rounded-lg text-gray-200 shadow-sm">🌙 {match.moon_sign}</span>
+                    <span className="text-xs bg-white/10 backdrop-blur-sm border border-white/5 px-2.5 py-1.5 rounded-lg text-gray-200 shadow-sm">☀️ {getZodiac(match.sun_sign)}</span>
+                    <span className="text-xs bg-white/10 backdrop-blur-sm border border-white/5 px-2.5 py-1.5 rounded-lg text-gray-200 shadow-sm">🌙 {getZodiac(match.moon_sign)}</span>
                   </div>
                   
                   <p className="text-sm text-gray-300 line-clamp-2 md:line-clamp-3 leading-relaxed">{match.bio}</p>

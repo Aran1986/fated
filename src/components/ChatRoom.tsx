@@ -7,6 +7,7 @@ import { format } from 'date-fns';
 import ProfileModal from './ProfileModal';
 import PhotoCarouselModal from './PhotoCarouselModal';
 import ChatOptionsModal from './ChatOptionsModal';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface Message {
   id: string;
@@ -21,6 +22,7 @@ interface Message {
 export default function ChatRoom() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const [profile, setProfile] = useState<any>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
@@ -113,7 +115,7 @@ export default function ChatRoom() {
           </div>
           
           <div className="flex flex-col cursor-pointer pl-1" onClick={() => setIsProfileModalOpen(true)}>
-            <h2 className="font-display font-semibold text-[15px] hover:text-mystic-purple transition-colors leading-tight">{profile.full_name}, {profile.age || 24}</h2>
+            <h2 className="font-display font-semibold text-[15px] hover:text-mystic-purple transition-colors leading-tight">{t('format.name_age', '{name}, {age}').replace('{name}', profile.full_name).replace('{age}', String(profile.age || 24))}</h2>
             <AnimatePresence mode="wait">
               <motion.span 
                 key={status}
@@ -173,18 +175,6 @@ export default function ChatRoom() {
                   isMe ? "bg-mystic-purple text-white rounded-br-sm shadow-sm" : "bg-white/10 text-gray-100 rounded-bl-sm border border-white/5 shadow-sm"
                 )}
               >
-                {msg.hasVoiceNote && !isMe ? (
-                  <div className="flex items-center gap-3 w-48 mb-2 p-2 bg-astral-dark/50 rounded-xl border border-white/5">
-                    <button className="p-2 bg-mystic-purple rounded-full shrink-0">
-                      <Play className="w-3.5 h-3.5 fill-current text-white ml-0.5" />
-                    </button>
-                    <div className="flex-1">
-                      <div className="h-1 bg-white/20 rounded-full w-full overflow-hidden">
-                        <div className="h-full bg-mystic-purple w-1/3 rounded-full" />
-                      </div>
-                    </div>
-                  </div>
-                ) : null}
                 <p>{msg.text}</p>
                 {msg.liked && (
                   <div className="absolute -bottom-2 -right-2 bg-[#1a1a24] border border-white/10 rounded-full p-1 shadow-sm">
@@ -292,7 +282,7 @@ export default function ChatRoom() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => { if(e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(e); } }}
-                placeholder="Message" 
+                placeholder={t('chat.message', 'Message')} 
                 className="flex-1 bg-transparent px-3 py-3 text-[15px] text-white focus:outline-none resize-none max-h-[120px]"
                 rows={1}
               />

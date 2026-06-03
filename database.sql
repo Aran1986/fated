@@ -34,9 +34,17 @@ CREATE TABLE IF NOT EXISTS users (
     profile_picture_url VARCHAR(1024),
     bio TEXT,
     
+    -- Virtual Agent Config
+    persona_style TEXT,
+    lorebook JSONB DEFAULT '{}'::jsonb,
+    visual_description TEXT,
+    
     -- Geospatial Discovery Fields
     latitude DOUBLE PRECISION,
     longitude DOUBLE PRECISION,
+    
+    -- Analytics & Capabilities Metadata
+    metadata JSONB DEFAULT '{}'::jsonb,
     
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
@@ -86,16 +94,31 @@ CREATE TABLE IF NOT EXISTS user_likes (
     UNIQUE(source_user_id, target_user_id)
 );
 
--- Wallet for virtual currency
-CREATE TABLE IF NOT EXISTS wallets (
+-- User Wallets (Financial Database)
+CREATE TABLE IF NOT EXISTS user_wallets (
+    user_id UUID PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    token_balance INTEGER DEFAULT 0,
+    is_vip BOOLEAN DEFAULT FALSE,
+    vip_expires_at TIMESTAMP WITH TIME ZONE
+);
+
+-- Immutable Ledger Transactions
+CREATE TYPE transaction_type AS ENUM ('credit', 'debit');
+CREATE TYPE transaction_gateway AS ENUM ('paypal', 'nowpayments', 'in-app-spend');
+
+CREATE TABLE IF NOT EXISTS transactions (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    coins_balance INTEGER DEFAULT 0,
-    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-    UNIQUE(user_id)
+    app_id VARCHAR(255) NOT NULL,
+    type transaction_type NOT NULL,
+    amount INTEGER NOT NULL,
+    gateway transaction_gateway NOT NULL,
+    reference_id TEXT UNIQUE,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
 
 -- Create some indexes for performance
 CREATE INDEX idx_users_tenant ON users(tenant_id);
 CREATE INDEX idx_messages_conversation ON messages(conversation_id);
 CREATE INDEX idx_likes_target ON user_likes(target_user_id);
+CREATE INDEX idx_users_metadata_gin ON users USING GIN (metadata);
