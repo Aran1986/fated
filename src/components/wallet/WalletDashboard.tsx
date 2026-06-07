@@ -31,7 +31,7 @@ export default function WalletDashboard() {
         <p className="text-xs text-gray-400 mb-6 font-serif">{t('wallet.subtitle', 'Manage your stardust reserves to empower cosmic interactions.')}</p>
 
         {/* Balance Card */}
-        <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="glass-panel p-6 rounded-3xl cosmic-border relative overflow-hidden mb-8 border-cosmic-gold/30">
+        <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="glass-panel p-6 rounded-3xl cosmic-border relative overflow-hidden mb-6 border-cosmic-gold/30">
           <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_top_right,rgba(255,215,0,0.1)_0%,transparent_70%)] pointer-events-none" />
           <div className="flex flex-col items-center justify-center relative z-10 py-4">
              <span className="text-[10px] font-bold uppercase tracking-widest text-cosmic-gold mb-2">{t('wallet.balance', 'Current Balance')}</span>
@@ -41,6 +41,20 @@ export default function WalletDashboard() {
              </div>
           </div>
         </motion.div>
+
+        {/* Promotions link */}
+        <button 
+           onClick={() => navigate('/referrals')}
+           className="w-full bg-mystic-purple/10 border border-mystic-purple/30 text-white rounded-2xl p-4 flex items-center justify-between mb-8 hover:bg-mystic-purple/20 transition-all group"
+        >
+           <div className="text-left">
+              <div className="font-bold text-sm tracking-wide mb-1 text-cosmic-gold group-hover:text-yellow-400 transition-colors">{t('wallet.earnFree', 'Earn Free Stardust')}</div>
+              <div className="text-[10px] text-gray-400 font-serif">{t('wallet.inviteFriends', 'Invite friends & social bounties')}</div>
+           </div>
+           <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
+             <Sparkles className="w-4 h-4 text-cosmic-gold" />
+           </div>
+        </button>
 
         {/* Packages */}
         <div className="mb-8">

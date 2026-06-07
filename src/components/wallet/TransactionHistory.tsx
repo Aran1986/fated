@@ -11,14 +11,14 @@ export interface Transaction {
   date: string;
 }
 
-const history: Transaction[] = [
-  { id: '1', type: 'spend', amount: 10, description: 'Synastry Connection', date: 'Today, 14:32' },
-  { id: '2', type: 'spend', amount: 5, description: 'Super Match Boost', date: 'Yesterday, 09:12' },
-  { id: '3', type: 'purchase', amount: 550, description: 'Stardust Package (500 + 50)', date: 'Oct 12, 18:45' },
-];
-
 export default function TransactionHistory() {
   const { t } = useLanguage();
+
+  const history: Transaction[] = [
+    { id: '1', type: 'spend', amount: 10, description: t('tx.synastryConnection', 'Synastry Connection'), date: t('tx.today', 'Today') + ', 14:32' },
+    { id: '2', type: 'spend', amount: 5, description: t('tx.superMatchBoost', 'Super Match Boost'), date: t('tx.yesterday', 'Yesterday') + ', 09:12' },
+    { id: '3', type: 'purchase', amount: 550, description: t('tx.stardustPackage', 'Stardust Package') + ' (500 + 50)', date: 'Oct 12, 18:45' },
+  ];
 
   return (
     <div className="bg-[#1a1a24] border border-white/5 p-5 rounded-2xl">

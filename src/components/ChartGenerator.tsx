@@ -137,22 +137,22 @@ function DeepChartTab() {
           <div>
              <h4 className="text-[10px] uppercase tracking-widest text-gray-500 font-bold mb-2">{t('deep.legendPlanets', 'Planets')}</h4>
              <ul className="text-[11px] text-gray-300 space-y-1.5 font-serif">
-               <li><span className="text-[#ffd700] font-sans font-bold">☉</span> {t('planet.sun', 'Sun')}: Identity</li>
-               <li><span className="text-[#93c5fd] font-sans font-bold">☽</span> {t('planet.moon', 'Moon')}: Emotions</li>
-               <li><span className="text-[#c084fc] font-sans font-bold">☿</span> {t('planet.mercury', 'Mercury')}: Intellect</li>
-               <li><span className="text-[#f472b6] font-sans font-bold">♀</span> {t('planet.venus', 'Venus')}: Love</li>
-               <li><span className="text-[#ef4444] font-sans font-bold">♂</span> {t('planet.mars', 'Mars')}: Action</li>
-               <li><span className="text-[#fcd34d] font-sans font-bold">♃</span> {t('planet.jupiter', 'Jupiter')}: Growth</li>
-               <li><span className="text-[#9ca3af] font-sans font-bold">♄</span> {t('planet.saturn', 'Saturn')}: Structure</li>
+               <li><span className="text-[#ffd700] font-sans font-bold">☉</span> {t('planet.sun', 'Sun')}: {t('deep.identity', 'Identity')}</li>
+               <li><span className="text-[#93c5fd] font-sans font-bold">☽</span> {t('planet.moon', 'Moon')}: {t('deep.emotions', 'Emotions')}</li>
+               <li><span className="text-[#c084fc] font-sans font-bold">☿</span> {t('planet.mercury', 'Mercury')}: {t('deep.intellect', 'Intellect')}</li>
+               <li><span className="text-[#f472b6] font-sans font-bold">♀</span> {t('planet.venus', 'Venus')}: {t('deep.love', 'Love')}</li>
+               <li><span className="text-[#ef4444] font-sans font-bold">♂</span> {t('planet.mars', 'Mars')}: {t('deep.action', 'Action')}</li>
+               <li><span className="text-[#fcd34d] font-sans font-bold">♃</span> {t('planet.jupiter', 'Jupiter')}: {t('deep.growth', 'Growth')}</li>
+               <li><span className="text-[#9ca3af] font-sans font-bold">♄</span> {t('planet.saturn', 'Saturn')}: {t('deep.structure', 'Structure')}</li>
              </ul>
           </div>
           <div>
              <h4 className="text-[10px] uppercase tracking-widest text-gray-500 font-bold mb-2">{t('deep.legendAspects', 'Aspects (Lines)')}</h4>
              <ul className="text-[11px] text-gray-300 space-y-1.5 font-serif mb-3">
-               <li className="flex items-center gap-1.5"><span className="w-3 h-0.5 bg-[#4ecdc4] inline-block"></span> Trine</li>
-               <li className="flex items-center gap-1.5"><span className="w-3 h-0.5 bg-[#ff6b6b] inline-block"></span> Square</li>
-               <li className="flex items-center gap-1.5"><span className="w-3 h-0.5 bg-[#ffe66d] inline-block"></span> Oppose</li>
-               <li className="flex items-center gap-1.5"><span className="w-3 h-0.5 bg-[#9d4edd] inline-block"></span> Conjunct</li>
+               <li className="flex items-center gap-1.5"><span className="w-3 h-0.5 bg-[#4ecdc4] inline-block"></span> {t('deep.trine', 'Trine')}</li>
+               <li className="flex items-center gap-1.5"><span className="w-3 h-0.5 bg-[#ff6b6b] inline-block"></span> {t('deep.square', 'Square')}</li>
+               <li className="flex items-center gap-1.5"><span className="w-3 h-0.5 bg-[#ffe66d] inline-block"></span> {t('deep.oppose', 'Oppose')}</li>
+               <li className="flex items-center gap-1.5"><span className="w-3 h-0.5 bg-[#9d4edd] inline-block"></span> {t('deep.conjunct', 'Conjunct')}</li>
              </ul>
              <h4 className="text-[10px] uppercase tracking-widest text-gray-500 font-bold mb-1">{t('deep.legendZodiac', 'Zodiac Ring')}</h4>
           </div>

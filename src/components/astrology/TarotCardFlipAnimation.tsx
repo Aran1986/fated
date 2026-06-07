@@ -35,8 +35,8 @@ export default function TarotCardFlipAnimation({ card, isVisible, onReveal }: Ta
                   <img src={card.image} alt={card.name} className="w-full h-full object-cover opacity-80" />
                 </div>
                 <div className="w-[60%] p-4 flex flex-col justify-center overflow-y-auto no-scrollbar">
-                  <h3 className="font-display font-bold text-cosmic-gold text-lg leading-tight mb-2">{t(`tarot.card.${card.name.toLowerCase().replace(/\\s+/g, '')}`, card.name)}</h3>
-                  <p className="text-xs text-gray-300 leading-relaxed font-serif">{t(`tarot.meaning.${card.name.toLowerCase().replace(/\\s+/g, '')}`, card.meaning)}</p>
+                  <h3 className="font-display font-bold text-cosmic-gold text-lg leading-tight mb-2">{t(`tarot.card.${card.name.toLowerCase().replace(/\s+/g, '')}`, card.name)}</h3>
+                  <p className="text-xs text-gray-300 leading-relaxed font-serif">{t(`tarot.meaning.${card.name.toLowerCase().replace(/\s+/g, '')}`, card.meaning)}</p>
                 </div>
             </div>
         </motion.div>

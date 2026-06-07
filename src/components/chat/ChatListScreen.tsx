@@ -55,7 +55,7 @@ export default function ChatListScreen() {
     <div className="flex flex-col min-h-screen bg-astral-dark px-4 pb-20 pt-16">
       <div className="flex items-center gap-3 mb-6 px-2 text-white">
         <MessageSquare className="w-6 h-6 text-mystic-purple" />
-        <h1 className="font-display font-bold text-2xl tracking-tight">Cosmic Links</h1>
+        <h1 className="font-display font-bold text-2xl tracking-tight">{t('chat.cosmicLinks', 'Cosmic Links')}</h1>
       </div>
 
       <div className="mb-6 relative">
@@ -64,7 +64,7 @@ export default function ChatListScreen() {
         </div>
         <input
           type="text"
-          placeholder="Search alignments..."
+          placeholder={t('chat.search', "Search alignments...")}
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           className="w-full bg-white/5 border border-white/10 rounded-2xl py-3 pl-11 pr-4 text-white focus:outline-none focus:border-mystic-purple transition-all"

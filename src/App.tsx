@@ -17,13 +17,14 @@ import MainLayout from './components/layout/MainLayout';
 import WalletDashboard from './components/wallet/WalletDashboard';
 import SettingsScreen from './components/settings/SettingsScreen';
 import ReferralDashboard from './components/referral/ReferralDashboard';
+import AdminDashboard from './components/admin/AdminDashboard';
 import AIChatInvite from './components/onboarding/AIChatInvite';
 import CelebrityInvite from './components/onboarding/CelebrityInvite';
 import { LanguageProvider } from './contexts/LanguageContext';
 
 function AppContent() {
   const location = useLocation();
-  const hiddenRoutes = ['/auth', '/onboarding', '/chat', '/wallet', '/settings', '/referrals', '/invite'];
+  const hiddenRoutes = ['/auth', '/onboarding', '/chat', '/wallet', '/settings', '/referrals', '/invite', '/admin'];
   const hideNavs = hiddenRoutes.some(route => location.pathname.startsWith(route));
 
   return (
@@ -36,6 +37,7 @@ function AppContent() {
         <Route path="/invite/chat/:code" element={<AIChatInvite />} />
         <Route path="/invite/celebrity/:code" element={<CelebrityInvite />} />
         <Route path="/referrals" element={<ReferralDashboard />} />
+        <Route path="/admin" element={<AdminDashboard />} />
         <Route path="/chart" element={<ChartGenerator />} />
         <Route path="/matches" element={<MatchFeed />} />
         <Route path="/chat/:id" element={<ChatRoomScreen />} />

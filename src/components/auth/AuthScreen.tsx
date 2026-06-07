@@ -33,7 +33,7 @@ export default function AuthScreen() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.email || !formData.password || (isRegister && !formData.fullName)) {
-      alert("Please fill out all required fields.");
+      alert(t('auth.alertFillAll', "Please fill out all required fields."));
       return;
     }
     
@@ -49,7 +49,7 @@ export default function AuthScreen() {
       }
     } catch(err) {
       console.error(err);
-      alert(isRegister ? "Registration failed." : "Login failed.");
+      alert(isRegister ? t('auth.alertFailRegister', "Registration failed.") : t('auth.alertFailLogin', "Login failed."));
     } finally {
       setIsLoading(false);
     }
@@ -94,7 +94,7 @@ export default function AuthScreen() {
               <div className="w-full border-t border-white/10"></div>
             </div>
             <div className="relative flex justify-center text-xs">
-              <span className="bg-[#1a1a24] px-2 text-gray-500 uppercase tracking-wider font-semibold">Or continue with</span>
+              <span className="bg-[#1a1a24] px-2 text-gray-500 uppercase tracking-wider font-semibold">{t('auth.orContinueWith', 'Or continue with')}</span>
             </div>
           </div>
           

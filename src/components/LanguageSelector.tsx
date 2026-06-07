@@ -22,7 +22,7 @@ export default function LanguageSelector() {
          <div className="w-8 h-8 rounded-full bg-mystic-purple/20 flex items-center justify-center">
              <Globe className="w-4 h-4 text-mystic-purple" />
          </div>
-         <h3 className="font-semibold text-gray-200">System Language</h3>
+         <h3 className="font-semibold text-gray-200">{t('profile.systemLanguage', 'System Language')}</h3>
        </div>
        <select
           value={locale}

@@ -23,6 +23,7 @@ const pool = process.env.DATABASE_URL
 
 // Fallback in-memory arrays if database is not yet configured or for AI profiles
 let users: any[] = [];
+let socialBounties: any[] = [];
 let matches: any[] = [
   {
     id: "ai-1",
@@ -695,6 +696,88 @@ app.post("/api/i18n/translate", async (req, res) => {
 });
 
 // Wallet Details
+// Social Bounty Endpoints
+app.post("/api/bounties", (req, res) => {
+  const { userId, url } = req.body;
+  if (!url) return res.status(400).json({ error: "URL is required" });
+
+  let type = "social_post";
+  let reward = 20;
+
+  if (url.includes("youtube.com") || url.includes("youtu.be")) {
+    type = "youtube_video";
+    reward = 100;
+  } else if (url.includes("instagram.com/stories/")) {
+    type = "ig_story";
+    reward = 2;
+  } else if (url.includes("reddit.com")) {
+    type = "reddit_post";
+    reward = 2;
+  }
+
+  // Enforce limits
+  if (type === "ig_story" || type === "reddit_post") {
+    const pastTypeSubmissions = socialBounties.filter(b => b.userId === userId && b.type === type);
+    if (pastTypeSubmissions.length >= 3) {
+      return res.status(400).json({ error: `نهایت ظرفیت تعداد تبلیغ با ${type === "ig_story" ? "استوری اینستا" : "پست ردیت"} سه عدد می‌باشد.` });
+    }
+  }
+
+  const bounty = {
+    id: crypto.randomUUID(),
+    userId,
+    url,
+    type,
+    reward,
+    status: "pending",
+    createdAt: new Date().toISOString()
+  };
+
+  socialBounties.push(bounty);
+
+  return res.json({ success: true, bounty });
+});
+
+app.get("/api/bounties/:userId", (req, res) => {
+  const { userId } = req.params;
+  const userBounties = socialBounties.filter(b => b.userId === userId);
+  return res.json({ bounties: userBounties });
+});
+
+app.get("/api/admin/bounties", (req, res) => {
+  return res.json({ bounties: socialBounties });
+});
+
+app.post("/api/admin/bounties/:id/:action", async (req, res) => {
+  const { id, action } = req.params;
+  const bounty = socialBounties.find(b => b.id === id);
+  if (!bounty) return res.status(404).json({ error: "Bounty not found" });
+
+  if (bounty.status !== "pending") return res.status(400).json({ error: "Already processed" });
+
+  if (action === "approve") {
+    bounty.status = "approved";
+    // Add reward to user wallet
+    if (pool) {
+      try {
+        await pool.query(`UPDATE user_wallets SET token_balance = token_balance + $1 WHERE user_id = $2`, [bounty.reward, bounty.userId]);
+      } catch (e) {
+        console.error("DB error adding bounty reward", e);
+      }
+    } else {
+      const w = mockWallets.get(bounty.userId) || { balance: 100, isVip: false, transactions: [] };
+      w.balance += bounty.reward;
+      mockWallets.set(bounty.userId, w);
+    }
+    return res.json({ success: true, bounty });
+  } else if (action === "reject") {
+    bounty.status = "rejected";
+    return res.json({ success: true, bounty });
+  }
+
+  return res.status(400).json({ error: "Invalid action" });
+});
+
 app.get("/api/wallet/:userId", async (req, res) => {
   const { userId } = req.params;
   

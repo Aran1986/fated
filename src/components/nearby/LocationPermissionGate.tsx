@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { MapPin, ShieldAlert } from 'lucide-react';
 import Button from '../ui/Button';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 export interface LocationPermissionGateProps {
   onGrantPermission: () => void;
@@ -10,6 +11,7 @@ export interface LocationPermissionGateProps {
 }
 
 export default function LocationPermissionGate({ onGrantPermission, onDeny, isLoading }: LocationPermissionGateProps) {
+  const { t } = useLanguage();
   return (
     <motion.div 
       initial={{ opacity: 0, scale: 0.95 }}
@@ -21,9 +23,9 @@ export default function LocationPermissionGate({ onGrantPermission, onDeny, isLo
         <MapPin className="w-10 h-10 text-mystic-purple drop-shadow-lg" />
       </div>
 
-      <h2 className="text-2xl font-display font-bold text-white mb-3">Enable Location</h2>
+      <h2 className="text-2xl font-display font-bold text-white mb-3">{t('nearby.enable', 'Enable Location')}</h2>
       <p className="text-gray-400 text-sm mb-8 leading-relaxed">
-        To discover nearby cosmic connections and match with local energy signatures, we need access to your device's location.
+        {t('nearby.enableDesc', "To discover nearby cosmic connections and match with local energy signatures, we need access to your device's location.")}
       </p>
 
       <div className="w-full space-y-3">
@@ -34,7 +36,7 @@ export default function LocationPermissionGate({ onGrantPermission, onDeny, isLo
           disabled={isLoading}
           className="shadow-lg shadow-mystic-purple/20"
         >
-          {isLoading ? 'Requesting...' : 'Allow Location Access'}
+          {isLoading ? t('nearby.requesting', 'Requesting...') : t('nearby.allow', 'Allow Location Access')}
         </Button>
         
         {onDeny && (
@@ -43,14 +45,14 @@ export default function LocationPermissionGate({ onGrantPermission, onDeny, isLo
             fullWidth 
             onClick={onDeny}
           >
-            Not Now
+            {t('nearby.notNow', 'Not Now')}
           </Button>
         )}
       </div>
 
       <div className="mt-8 flex items-center gap-2 justify-center text-xs text-gray-500 bg-white/5 py-2 px-4 rounded-full">
         <ShieldAlert className="w-3.5 h-3.5" />
-        <span>Your exact location is never shared</span>
+        <span>{t('nearby.privacy', 'Your exact location is never shared')}</span>
       </div>
     </motion.div>
   );

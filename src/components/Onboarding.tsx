@@ -6,8 +6,10 @@ import BirthDataStep from './onboarding/BirthDataStep';
 import CosmicRevealStep from './onboarding/CosmicRevealStep';
 import PhotoUploadStep from './onboarding/PhotoUploadStep';
 import InitialBioStep from './onboarding/InitialBioStep';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export default function Onboarding() {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const refCode = searchParams.get('ref') || '';
@@ -47,7 +49,7 @@ export default function Onboarding() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.birthDate || !formData.birthTime || !formData.birthPlace) {
-      alert("Please select your complete date and time of birth, and enter your city.");
+      alert(t('onboarding.alertMissing', "Please select your complete date and time of birth, and enter your city."));
       return;
     }
     setIsLoading(true);
@@ -114,8 +116,8 @@ export default function Onboarding() {
                 <div className="inline-flex items-center justify-center p-3 rounded-full bg-mystic-purple/20 mb-4 shadow-lg shadow-mystic-purple/20">
                   <Stars className="text-mystic-purple w-8 h-8" />
                 </div>
-                <h1 className="font-display text-3xl font-bold mb-2">Final Alignment</h1>
-                <p className="text-gray-400">Enter your precise birth details to calculate your chart.</p>
+                <h1 className="font-display text-3xl font-bold mb-2">{t('onboarding.finalTitle', 'Final Alignment')}</h1>
+                <p className="text-gray-400">{t('onboarding.finalDesc', 'Enter your precise birth details to calculate your chart.')}</p>
               </div>
 
               <BirthDataStep 

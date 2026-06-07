@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react';
 import { motion } from 'motion/react';
 import { Upload, X, Crop, Image as ImageIcon } from 'lucide-react';
 import Button from '../ui/Button';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 export interface PhotoUploadStepProps {
   key?: React.Key;
@@ -11,6 +12,7 @@ export interface PhotoUploadStepProps {
 }
 
 export default function PhotoUploadStep({ onPhotoUploaded, onSkip, isLoading }: PhotoUploadStepProps) {
+  const { t } = useLanguage();
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -37,8 +39,8 @@ export default function PhotoUploadStep({ onPhotoUploaded, onSkip, isLoading }: 
       className="space-y-6"
     >
       <div className="text-center">
-        <h2 className="text-2xl font-display font-bold text-white mb-2">Show Your Vibe</h2>
-        <p className="text-sm text-gray-400">Upload a nice photo to help the cosmic algorithm find your perfect match.</p>
+        <h2 className="text-2xl font-display font-bold text-white mb-2">{t('onboarding.photoTitle', 'Show Your Vibe')}</h2>
+        <p className="text-sm text-gray-400">{t('onboarding.photoDesc', 'Upload a nice photo to help the cosmic algorithm find your perfect match.')}</p>
       </div>
 
       <div className="flex flex-col items-center justify-center">
@@ -70,14 +72,14 @@ export default function PhotoUploadStep({ onPhotoUploaded, onSkip, isLoading }: 
             <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-mystic-purple/20 transition-colors">
               <Upload className="w-8 h-8 text-gray-400 group-hover:text-mystic-purple transition-colors" />
             </div>
-            <span className="text-sm font-medium text-gray-400 group-hover:text-white transition-colors">Tap to Upload</span>
+            <span className="text-sm font-medium text-gray-400 group-hover:text-white transition-colors">{t('onboarding.tapToUpload', 'Tap to Upload')}</span>
           </button>
         )}
       </div>
 
       <div className="flex gap-3 pt-4">
         <Button type="button" onClick={onSkip} variant="glass" className="flex-1">
-          Skip
+          {t('onboarding.skip', 'Skip')}
         </Button>
         <Button 
           type="button" 
@@ -86,7 +88,7 @@ export default function PhotoUploadStep({ onPhotoUploaded, onSkip, isLoading }: 
           variant={photoPreview ? "primary" : "outline"} 
           className="flex-[2] border-white/10"
         >
-          {isLoading ? 'Processing...' : (photoPreview ? 'Use This Photo' : 'Select Photo')}
+          {isLoading ? t('onboarding.processing', 'Processing...') : (photoPreview ? t('onboarding.usePhoto', 'Use This Photo') : t('onboarding.selectPhoto', 'Select Photo'))}
         </Button>
       </div>
     </motion.div>

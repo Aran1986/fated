@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Compass, Sparkles, Star } from 'lucide-react';
 import Button from '../ui/Button';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 export interface CosmicRevealStepProps {
   key?: React.Key;
@@ -14,6 +15,7 @@ export interface CosmicRevealStepProps {
 }
 
 export default function CosmicRevealStep({ signs, onContinue }: CosmicRevealStepProps) {
+  const { t } = useLanguage();
   return (
     <motion.div 
       key="reveal-step"
@@ -25,7 +27,7 @@ export default function CosmicRevealStep({ signs, onContinue }: CosmicRevealStep
         <div className="absolute inset-0 bg-gradient-to-br from-mystic-purple/20 to-cosmic-gold/5 opacity-50 blur-xl pointer-events-none" />
         
         <h2 className="text-xl font-bold mb-6 font-display text-transparent bg-clip-text bg-gradient-to-r from-cosmic-gold to-white">
-          Your Core Placements
+          {t('onboarding.corePlacements', 'Your Core Placements')}
         </h2>
         
         <div className="space-y-4 relative z-10">
@@ -35,7 +37,7 @@ export default function CosmicRevealStep({ signs, onContinue }: CosmicRevealStep
                 <Star className="text-orange-400 w-5 h-5" />
               </div>
               <div className="text-left">
-                <p className="text-xs text-gray-400">Sun Sign</p>
+                <p className="text-xs text-gray-400">{t('onboarding.sunSign', 'Sun Sign')}</p>
                 <p className="font-bold capitalize">{signs.sun}</p>
               </div>
             </div>
@@ -48,7 +50,7 @@ export default function CosmicRevealStep({ signs, onContinue }: CosmicRevealStep
                 <Compass className="text-blue-400 w-5 h-5" />
               </div>
               <div className="text-left">
-                <p className="text-xs text-gray-400">Moon Sign</p>
+                <p className="text-xs text-gray-400">{t('onboarding.moonSign', 'Moon Sign')}</p>
                 <p className="font-bold capitalize">{signs.moon}</p>
               </div>
             </div>
@@ -61,7 +63,7 @@ export default function CosmicRevealStep({ signs, onContinue }: CosmicRevealStep
                 <Sparkles className="text-mystic-purple w-5 h-5" />
               </div>
               <div className="text-left">
-                <p className="text-xs text-gray-400">Ascendant</p>
+                <p className="text-xs text-gray-400">{t('onboarding.ascendant', 'Ascendant')}</p>
                 <p className="font-bold capitalize">{signs.rising}</p>
               </div>
             </div>
@@ -76,7 +78,7 @@ export default function CosmicRevealStep({ signs, onContinue }: CosmicRevealStep
         fullWidth
         className="mt-6 shadow-lg shadow-mystic-purple/20"
       >
-        Enter The Cosmos
+        {t('onboarding.enterCosmos', 'Enter The Cosmos')}
       </Button>
     </motion.div>
   );
