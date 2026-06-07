@@ -1,22 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { MessageCircle, Star, Lock, MapPin, Filter, Flame, X } from 'lucide-react';
+import { MessageCircle, Lock, Filter, Flame, X } from 'lucide-react';
 import ProfileModal from './ProfileModal';
 import { useLanguage } from '../contexts/LanguageContext';
-
-interface Match {
-  id: string;
-  full_name: string;
-  sun_sign: string;
-  moon_sign: string;
-  bio: string;
-  compatibility: number;
-  profile_picture_url: string;
-  location?: string;
-  photos?: string[];
-  age?: number;
-}
+import MatchCard, { MatchDetails } from './feed/MatchCard';
 
 interface Like {
   id: string;
@@ -24,11 +12,10 @@ interface Like {
   locked: boolean;
 }
 
-export default function MatchFeed({ showOnlyLiked = false }: { showOnlyLiked?: boolean }) {
+export default function MatchFeedView({ showOnlyLiked = false }: { showOnlyLiked?: boolean }) {
   const navigate = useNavigate();
   const { t } = useLanguage();
   
-  const getZodiac = (sign: string) => sign ? t(`zodiac.${sign.toLowerCase()}`, sign) : '';
   const getLocation = (loc: string) => {
     if (!loc) return '';
     if (loc.includes('Los Angeles')) return t('loc.la', loc);
@@ -37,9 +24,9 @@ export default function MatchFeed({ showOnlyLiked = false }: { showOnlyLiked?: b
     return loc;
   };
 
-  const [matches, setMatches] = useState<Match[]>([]);
+  const [matches, setMatches] = useState<MatchDetails[]>([]);
   const [likes, setLikes] = useState<Like[]>([]);
-  const [selectedProfile, setSelectedProfile] = useState<Match | null>(null);
+  const [selectedProfile, setSelectedProfile] = useState<MatchDetails | null>(null);
   const [isFilterModalOpen, setIsFilterModalOpen] = useState(false);
   const [isPremiumModalOpen, setIsPremiumModalOpen] = useState(false);
   const [hasPremium, setHasPremium] = useState(false);
@@ -49,7 +36,7 @@ export default function MatchFeed({ showOnlyLiked = false }: { showOnlyLiked?: b
       if (showOnlyLiked) {
         try {
           const history = JSON.parse(localStorage.getItem('chatHistory') || '[]');
-          setMatches(data.matches.filter((m: Match) => history.includes(m.id)));
+          setMatches(data.matches.filter((m: MatchDetails) => history.includes(m.id)));
         } catch {
           setMatches([]);
         }
@@ -142,50 +129,14 @@ export default function MatchFeed({ showOnlyLiked = false }: { showOnlyLiked?: b
         <div className="space-y-6">
           <AnimatePresence>
             {matches.map((match, i) => (
-              <motion.div 
+              <MatchCard 
                 key={match.id}
-                initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }}
-                className="relative rounded-3xl overflow-hidden bg-white/5 cosmic-border group"
-              >
-                <div className="h-80 w-full relative cursor-pointer" onClick={() => setSelectedProfile(match)}>
-                  <img src={match.profile_picture_url} className="w-full h-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-105" alt={match.full_name} />
-                  <div className="absolute inset-0 bg-gradient-to-t from-astral-dark via-astral-dark/40 to-transparent pointer-events-none" />
-                  
-                  {/* Compatibility Badge */}
-                  <div className="absolute top-4 right-4 bg-black/50 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10 flex items-center gap-1.5 z-10">
-                    <Star className="w-4 h-4 text-cosmic-gold fill-cosmic-gold" />
-                    <span className="font-bold text-sm text-cosmic-gold">{match.compatibility}%</span>
-                  </div>
-                </div>
-
-                <div className="p-5 relative z-10 -mt-20 pointer-events-none">
-                  <div className="flex justify-between items-end mb-2">
-                    <div>
-                      <h3 className="font-display font-bold text-3xl pointer-events-auto cursor-pointer leading-tight shadow-black drop-shadow-md" onClick={() => setSelectedProfile(match)}>
-                        {t('format.name_age', '{name}, {age}').replace('{name}', match.full_name).replace('{age}', String(match.age || 24))}
-                      </h3>
-                      {match.location && (
-                         <div className="flex items-center gap-1.5 text-gray-300 mt-1 text-sm font-medium">
-                            <MapPin className="w-3.5 h-3.5" />
-                            {getLocation(match.location)}
-                         </div>
-                      )}
-                    </div>
-                    <button 
-                      onClick={(e) => { e.stopPropagation(); navigate(`/chat/${match.id}`); }}
-                      className="w-14 h-14 rounded-full bg-mystic-purple text-white justify-center items-center flex hover:bg-mystic-purple/80 transition-transform hover:scale-105 shadow-lg shadow-mystic-purple/20 pointer-events-auto">
-                      <MessageCircle className="w-6 h-6 fill-current" />
-                    </button>
-                  </div>
-                  
-                  <div className="flex gap-2 my-4">
-                    <span className="text-xs bg-white/10 backdrop-blur-sm border border-white/5 px-2.5 py-1.5 rounded-lg text-gray-200 shadow-sm">☀️ {getZodiac(match.sun_sign)}</span>
-                    <span className="text-xs bg-white/10 backdrop-blur-sm border border-white/5 px-2.5 py-1.5 rounded-lg text-gray-200 shadow-sm">🌙 {getZodiac(match.moon_sign)}</span>
-                  </div>
-                  
-                  <p className="text-sm text-gray-300 line-clamp-2 md:line-clamp-3 leading-relaxed">{match.bio}</p>
-                </div>
-              </motion.div>
+                match={match}
+                delay={i * 0.1}
+                getLocationString={getLocation}
+                onSelectProfile={(m) => setSelectedProfile(m)}
+                onChatClick={(id) => navigate(`/chat/${id}`)}
+              />
             ))}
           </AnimatePresence>
         </div>
@@ -304,7 +255,7 @@ export default function MatchFeed({ showOnlyLiked = false }: { showOnlyLiked?: b
         )}
       </AnimatePresence>
       
-      <ProfileModal profile={selectedProfile} isOpen={!!selectedProfile} onClose={() => setSelectedProfile(null)} />
+      <ProfileModal profile={selectedProfile as any} isOpen={!!selectedProfile} onClose={() => setSelectedProfile(null)} />
 
       <style>{`
         .hide-scrollbar::-webkit-scrollbar { display: none; }

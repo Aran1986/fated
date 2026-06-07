@@ -352,7 +352,7 @@ app.post("/api/register", async (req, res) => {
     browser: parser.getBrowser()
   };
 
-  const { email, password, fullName, birthDate, birthTime, birthPlace } = req.body;
+  const { email, password, fullName, birthDate, birthTime, birthPlace, refCode } = req.body;
   const sunSign = getZodiacSign(birthDate);
   const moonSign = ["Aries", "Taurus", "Cancer", "Scorpio", "Aquarius"][Math.floor(Math.random() * 5)]; // Mock
   const ascendantSign = ["Leo", "Virgo", "Libra", "Pisces", "Gemini"][Math.floor(Math.random() * 5)]; // Mock
@@ -360,6 +360,7 @@ app.post("/api/register", async (req, res) => {
   const lifePath = getLifePath(birthDate);
   
   const tempUserId = crypto.randomUUID();
+  const startingBalance = refCode ? 102 : 100;
 
   if (pool && password) {
     // REAL DATABASE FLOW: If the user has connected PostgreSQL
@@ -378,8 +379,17 @@ app.post("/api/register", async (req, res) => {
         RETURNING id
       `, [tempUserId, tenantId, email, passwordHash, fullName, birthDate, birthTime, birthPlace, sunSign, moonSign, ascendantSign]);
       
-      // 4. Initialize Wallet
-      await pool.query(`INSERT INTO user_wallets (user_id, token_balance) VALUES ($1, 100)`, [tempUserId]);
+      // 4. Initialize Wallet with bonus
+      await pool.query(`INSERT INTO user_wallets (user_id, token_balance) VALUES ($1, $2)`, [tempUserId, startingBalance]);
+
+      // 5. Reward referrer if refCode exists (assuming refCode is the first 8 chars of a user UUID or exact UUID)
+      if (refCode) {
+        // Find existing user loosely matching the refCode
+        const referrerRes = await pool.query(`SELECT user_id FROM user_wallets WHERE CAST(user_id AS TEXT) LIKE $1 LIMIT 1`, [`${refCode}%`]);
+        if (referrerRes.rows.length > 0) {
+           await pool.query(`UPDATE user_wallets SET token_balance = token_balance + 5 WHERE user_id = $1`, [referrerRes.rows[0].user_id]);
+        }
+      }
 
       const user = {
         id: tempUserId,
@@ -390,7 +400,7 @@ app.post("/api/register", async (req, res) => {
         ascendant_sign: ascendantSign,
         chinese_zodiac: chineseZodiac,
         life_path_number: lifePath,
-        stardust: 100
+        stardust: startingBalance
       };
       
       return res.json({ success: true, user, source: "database" });
@@ -705,30 +715,38 @@ app.get("/api/wallet/:userId", async (req, res) => {
 });
 app.get("/api/chart/deep", (req, res) => {
   const locale = (req.query.locale as string) || "en";
+  const dob = (req.query.dob as string) || "2000-01-01";
+  
+  // Deterministic seed based on DOB string length + sum of chars
+  let seed = 0;
+  for (let i = 0; i < dob.length; i++) seed += dob.charCodeAt(i);
+  
+  // Pseudo-random deterministic choice
+  const p = (mod: number) => seed % mod;
   
   const translations: Record<string, any> = {
     en: {
       core: {
         title: "Core Identity",
-        content: "Your core identity is shaped by a powerful conjunction in your inner chart. People see you as confident, but internally, your ruling planet makes you deeply reflective and analytical.\n\nYou have an uncanny ability to read the room, although sometimes this hyper-awareness drains your social battery quickly.\n\nIn your youth, this manifested as shyness, but as you mature, your cosmic alignment shows this as a foundational strength for leadership and quiet magnetism."
+        content: `Your core identity is shaped by a powerful conjunction in your inner chart. People see you as confident, but internally, your ruling planet makes you deeply reflective and analytical.\n\nYou have an uncanny ability to read the room, although sometimes this hyper-awareness drains your social battery quickly.\n\nBorn in ${dob.split('-')[0]}, you bring a unique generational energy. In your youth, this manifested as shyness, but as you mature, your cosmic alignment shows this as a foundational strength for leadership and quiet magnetism.`
       },
       shadow: {
         title: "Shadow Work",
-        content: "The unseen forces of your 8th house dictate your shadow self. You often repress your fiercest desires out of fear of judgment, burying your boldest creative impulses.\n\nYour karmic lesson is learning to embrace conflict instead of avoiding it. You tend to people-please, allowing energy vampires to drain your celestial aura.\n\nTo transcend, you must practice radical authenticity. Only by owning your 'darkness' will you unlock the profound psychic clarity meant for your lifetime."
+        content: `The unseen forces of your 8th house dictate your shadow self. You often repress your fiercest desires out of fear of judgment, burying your boldest creative impulses.\n\nYour karmic lesson is learning to embrace conflict instead of avoiding it. You tend to people-please, allowing energy vampires to drain your celestial aura.\n\nTo transcend, you must practice radical authenticity. Only by owning your 'darkness' will you unlock the profound psychic clarity meant for your lifetime.`
       },
       career: {
         title: "Career & Wealth",
-        content: "Your 2nd house of finances is illuminated by Jupiter, indicating periods of massive, sudden abundance followed by phases of necessary rebuilding.\n\nYou are not meant for a conventional 9-to-5. Your destiny aligns with disruptive industries or creative entrepreneurship where your unique vision isn't stifled by micromanagement.\n\nExpect a significant financial turning point around the time of your impending Saturn return. Trust your instinct when investing in your own skills."
+        content: `Your 2nd house of finances is illuminated by Jupiter, indicating periods of massive, sudden abundance followed by phases of necessary rebuilding.\n\nYou are not meant for a conventional 9-to-5. Your destiny aligns with disruptive industries or creative entrepreneurship where your unique vision isn't stifled by micromanagement.\n\nExpect a significant financial turning point around the time of your impending Saturn return. Trust your instinct when investing in your own skills.`
       },
       romantic: {
         title: "Romantic Destiny",
-        content: "Venus dictates an intense, almost cinematic love life. You do not do casual; your soul craves a profound, merged connection that transcends the physical plane.\n\nHowever, this intensity can lead to karmic entanglements with unevolved partners who mistake your depth for therapy. You must establish strict energetic boundaries.\n\nYour ultimate cosmic match will feel less like a firework explosion and more like coming home—a grounding earth or stable water placement who anchors your high-frequency vibrations."
+        content: `Venus dictates an intense, almost cinematic love life. You do not do casual; your soul craves a profound, merged connection that transcends the physical plane.\n\nHowever, this intensity can lead to karmic entanglements with unevolved partners who mistake your depth for therapy. You must establish strict energetic boundaries.\n\nYour ultimate cosmic match will feel less like a firework explosion and more like coming home—a grounding earth or stable water placement who anchors your high-frequency vibrations.`
       }
     },
     fa: {
       core: {
         title: "هویت اصلی",
-        content: "هویت اصلی شما توسط یک مقارنه قدرتمند در نمودار درونی شما شکل گرفته است. دیگران شما را با اعتماد به نفس می‌بینند، اما در درون، سیاره حاکم شما، شما را عمیقاً متفکر و تحلیل‌گر می‌کند.\n\nشما توانایی عجیبی در خواندن جو و احساسات محیط دارید، هرچند گاهی اوقات این آگاهی بیش از حد، باتری اجتماعی شما را به سرعت تخلیه می‌کند.\n\nدر جوانی، این ویژگی خود را به صورت خجالتی بودن نشان می‌داد، اما با بالغ شدن، همسویی کیهانی شما این ویژگی را به عنوان یک نقطه قوت اساسی برای رهبری و جذابیت ملایم نشان می‌دهد."
+        content: `هویت اصلی شما توسط یک مقارنه قدرتمند در نمودار درونی شما شکل گرفته است. دیگران شما را با اعتماد به نفس می‌بینند، اما در درون، سیاره حاکم شما، شما را عمیقاً متفکر و تحلیل‌گر می‌کند.\n\nشما توانایی عجیبی در خواندن جو و احساسات محیط دارید، هرچند گاهی اوقات این آگاهی بیش از حد، باتری اجتماعی شما را به سرعت تخلیه می‌کند.\n\nاز آنجا که متولد سال ${dob.split('-')[0]} هستید، انرژی نسلی منحصرانه ای با خود دارید. در جوانی، این ویژگی خود را به صورت خجالتی بودن نشان می‌داد، اما با بالغ شدن، همسویی کیهانی شما این ویژگی را به عنوان یک نقطه قوت اساسی برای رهبری و جذابیت ملایم نشان می‌دهد.`
       },
       shadow: {
         title: "سایه درون",

@@ -2,6 +2,12 @@ import React, { useEffect, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Moon, Sun, Sunrise, Sparkles, Star, Map, Hash, X, Orbit, Send, RefreshCw, MoveUpRight, Zap, Users, Heart } from 'lucide-react';
+import NatalChartRenderer from './astrology/NatalChartRenderer';
+import PlanetPlacementsList, { Placement } from './astrology/PlanetPlacementsList';
+import TimeframeTabs from './astrology/TimeframeTabs';
+import HoroscopePassage from './astrology/HoroscopePassage';
+import TarotDeckView from './astrology/TarotDeckView';
+import SynastryComparison from './astrology/SynastryComparison';
 import { useLanguage } from '../contexts/LanguageContext';
 
 export default function ChartGenerator() {
@@ -34,9 +40,9 @@ export default function ChartGenerator() {
         <AnimatePresence mode="wait">
            {activeTab === 'deep' && <DeepChartTab key="deep" />}
            {activeTab === 'calendar' && <CalendarTab key="calendar" />}
-           {activeTab === 'tarot' && <TarotTab key="tarot" />}
+           {activeTab === 'tarot' && <TarotDeckView key="tarot" />}
            {activeTab === 'oracle' && <OracleTab key="oracle" />}
-           {activeTab === 'synastry' && <SynastryTab key="synastry" />}
+           {activeTab === 'synastry' && <SynastryComparison key="synastry" />}
         </AnimatePresence>
       </div>
     </div>
@@ -64,34 +70,13 @@ function CalendarTab() {
   return (
     <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }}>
       {/* Tab Selectors */}
-      <div className="grid grid-cols-2 gap-2 mb-6">
-         {sections.map(sec => (
-            <button 
-              key={sec} 
-              onClick={() => setActiveSection(sec)}
-              className={`p-3 rounded-xl border flex flex-col items-center justify-center gap-1 transition-colors ${activeSection === sec ? 'bg-mystic-purple/20 border-mystic-purple text-white shadow-[0_0_15px_rgba(157,78,221,0.2)]' : 'bg-white/5 border-white/5 text-gray-400 hover:bg-white/10'}`}
-            >
-              {sec === 'daily' && <Sun className="w-5 h-5" />}
-              {sec === 'weekly' && <Moon className="w-5 h-5" />}
-              {sec === 'monthly' && <Star className="w-5 h-5" />}
-              {sec === 'yearly' && <Orbit className="w-5 h-5" />}
-              <span className="text-[10px] font-bold uppercase tracking-wider">{t(`calendar.${sec}`, sec)}</span>
-            </button>
-         ))}
-      </div>
+      <TimeframeTabs sections={sections} activeSection={activeSection} onSelect={setActiveSection} />
 
-      <motion.div 
-        key={activeSection}
-        initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-        className="glass-panel p-6 rounded-2xl relative overflow-hidden cosmic-border"
-      >
-        <h2 className="font-display font-bold text-xl mb-4 text-cosmic-gold">{t(`calendar.title.${activeSection}`, calendarData[activeSection].title)}</h2>
-        <div className="space-y-4 text-sm text-gray-300 leading-relaxed font-serif">
-          {calendarData[activeSection].content.split('\n\n').map((paragraph: string, i: number) => (
-            <p key={i}>{paragraph}</p>
-          ))}
-        </div>
-      </motion.div>
+      <HoroscopePassage 
+        activeSectionId={activeSection}
+        title={t(`calendar.title.${activeSection}`, calendarData[activeSection].title)}
+        content={calendarData[activeSection].content}
+      />
     </motion.div>
   );
 }
@@ -102,15 +87,82 @@ function DeepChartTab() {
   const { t, locale } = useLanguage();
 
   useEffect(() => {
-    fetch(`/api/chart/deep?locale=${locale}`).then(res => res.json()).then(data => setDeepData(data.data));
+    const userId = localStorage.getItem('astralUserId') || 'anonymous';
+    const dob = localStorage.getItem('astralDOB') || '2000-01-01';
+    const time = localStorage.getItem('astralTime') || '12:00';
+    fetch(`/api/chart/deep?locale=${locale}&userId=${userId}&dob=${dob}&time=${time}`).then(res => res.json()).then(data => setDeepData(data.data));
   }, [locale]);
 
   if (!deepData) return <div className="text-center py-10 opacity-50"><Sparkles className="w-8 h-8 animate-spin mx-auto mb-2 text-cosmic-gold"/>{t('deep.loading', 'Loading Matrix...')}</div>;
 
   const sections = ['core', 'shadow', 'career', 'romantic'];
+
+  const sampleAspects = [
+    { p1: 45, p2: 135, color: '#ff6b6b' }, // Square
+    { p1: 135, p2: 240, color: '#4ecdc4' }, // Trine
+    { p1: 240, p2: 45, color: '#ffe66d' }, // Opposition
+    { p1: 10, p2: 190, color: '#9d4edd' }, // Conjunction
+    { p1: 80, p2: 300, color: '#ff6b6b' }
+  ];
+
+  const samplePlanets = [
+    { angle: 45, label: '☉', color: '#ffd700' }, // Sun
+    { angle: 135, label: '☽', color: '#93c5fd' }, // Moon
+    { angle: 240, label: '☿', color: '#c084fc' }, // Mercury
+    { angle: 10, label: '♀', color: '#f472b6' }, // Venus
+    { angle: 190, label: '♂', color: '#ef4444' }, // Mars
+    { angle: 80, label: '♃', color: '#fcd34d' }, // Jupiter
+    { angle: 300, label: '♄', color: '#9ca3af' }, // Saturn
+  ];
+
+  const samplePlacements: Placement[] = [
+    { planet: 'Sun', sign: 'Taurus', house: 1, degree: '12° 44\'' },
+    { planet: 'Moon', sign: 'Cancer', house: 3, degree: '04° 11\'' },
+    { planet: 'Mercury', sign: 'Gemini', house: 2, degree: '29° 52\'' },
+    { planet: 'Venus', sign: 'Aries', house: 12, degree: '18° 03\'', isRetrograde: true },
+    { planet: 'Mars', sign: 'Leo', house: 4, degree: '01° 22\'' },
+  ];
   
   return (
     <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }}>
+      {/* Visual Chart Section */}
+      <div className="bg-[#1a1a24] border border-white/5 rounded-3xl p-6 flex flex-col items-center cosmic-border relative overflow-hidden mb-6 mt-2">
+        <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_center,rgba(157,78,221,0.05)_0%,transparent_70%)] pointer-events-none" />
+        <h2 className="text-sm font-bold tracking-widest text-cosmic-gold uppercase mb-6 z-10 w-full text-center">{t('deep.natalTitle', 'Natal Birth Chart')}</h2>
+        
+        <NatalChartRenderer size={window.innerWidth > 400 ? 360 : Math.max(window.innerWidth - 60, 300)} lines={sampleAspects} planets={samplePlanets} />
+        
+        {/* Chart Legend */}
+        <div className="w-full mt-6 grid grid-cols-2 gap-4 z-10 bg-black/30 p-4 rounded-2xl border border-white/5">
+          <div>
+             <h4 className="text-[10px] uppercase tracking-widest text-gray-500 font-bold mb-2">{t('deep.legendPlanets', 'Planets')}</h4>
+             <ul className="text-[11px] text-gray-300 space-y-1.5 font-serif">
+               <li><span className="text-[#ffd700] font-sans font-bold">☉</span> {t('planet.sun', 'Sun')}: Identity</li>
+               <li><span className="text-[#93c5fd] font-sans font-bold">☽</span> {t('planet.moon', 'Moon')}: Emotions</li>
+               <li><span className="text-[#c084fc] font-sans font-bold">☿</span> {t('planet.mercury', 'Mercury')}: Intellect</li>
+               <li><span className="text-[#f472b6] font-sans font-bold">♀</span> {t('planet.venus', 'Venus')}: Love</li>
+               <li><span className="text-[#ef4444] font-sans font-bold">♂</span> {t('planet.mars', 'Mars')}: Action</li>
+               <li><span className="text-[#fcd34d] font-sans font-bold">♃</span> {t('planet.jupiter', 'Jupiter')}: Growth</li>
+               <li><span className="text-[#9ca3af] font-sans font-bold">♄</span> {t('planet.saturn', 'Saturn')}: Structure</li>
+             </ul>
+          </div>
+          <div>
+             <h4 className="text-[10px] uppercase tracking-widest text-gray-500 font-bold mb-2">{t('deep.legendAspects', 'Aspects (Lines)')}</h4>
+             <ul className="text-[11px] text-gray-300 space-y-1.5 font-serif mb-3">
+               <li className="flex items-center gap-1.5"><span className="w-3 h-0.5 bg-[#4ecdc4] inline-block"></span> Trine</li>
+               <li className="flex items-center gap-1.5"><span className="w-3 h-0.5 bg-[#ff6b6b] inline-block"></span> Square</li>
+               <li className="flex items-center gap-1.5"><span className="w-3 h-0.5 bg-[#ffe66d] inline-block"></span> Oppose</li>
+               <li className="flex items-center gap-1.5"><span className="w-3 h-0.5 bg-[#9d4edd] inline-block"></span> Conjunct</li>
+             </ul>
+             <h4 className="text-[10px] uppercase tracking-widest text-gray-500 font-bold mb-1">{t('deep.legendZodiac', 'Zodiac Ring')}</h4>
+          </div>
+        </div>
+      </div>
+
+      <div className="mb-8">
+        <PlanetPlacementsList placements={samplePlacements} />
+      </div>
+
       {/* Tab Selectors */}
       <div className="grid grid-cols-2 gap-2 mb-6">
          {sections.map(sec => (
@@ -144,104 +196,7 @@ function DeepChartTab() {
   );
 }
 
-function TarotTab() {
-  const [cards, setCards] = useState<any[]>([]);
-  const [revealed, setRevealed] = useState<Record<number, boolean>>({});
-  const [interpretation, setInterpretation] = useState<string | null>(null);
-  const [isInterpreting, setIsInterpreting] = useState(false);
-  const { t, locale } = useLanguage();
 
-  useEffect(() => {
-    fetch('/api/tarot/3card').then(res => res.json()).then(data => setCards(data.spread));
-  }, []);
-
-  const handleReveal = (index: number) => {
-    if (revealed[index]) return;
-    const next = { ...revealed, [index]: true };
-    setRevealed(next);
-    if (Object.keys(next).length === 3 && cards.length === 3) {
-      setIsInterpreting(true);
-      fetch('/api/tarot/interpret', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ cards, userId: localStorage.getItem('astralUserId'), userLocale: locale })
-      })
-        .then(async res => {
-          window.dispatchEvent(new Event('stardust-update'));
-          const data = await res.json();
-          if (!res.ok) {
-              alert(data.error || "Matrix Error");
-          } else {
-              setInterpretation(data.interpretation);
-          }
-          setIsInterpreting(false);
-        })
-        .catch(() => setIsInterpreting(false));
-    }
-  };
-
-  if (!cards.length) return <div className="text-center py-10 opacity-50"><Sparkles className="w-8 h-8 animate-spin mx-auto mb-2 text-cosmic-gold"/>{t('tarot.shuffling', 'Shuffling...')}</div>;
-
-  return (
-    <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }}>
-      <p className="text-sm text-gray-300 mb-6 text-center italic">{t('tarot.subtitle', 'Take a deep breath and select each card to reveal your three-part temporal reading.')}</p>
-      
-      <div className="flex flex-col gap-10 mb-10">
-        {cards.map((card, idx) => (
-           <div key={card.id || idx} style={{ perspective: 1000 }} className="cursor-pointer" onClick={() => handleReveal(idx)}>
-              <div className="text-center mb-2">
-                 <span className="text-xs font-bold uppercase tracking-widest text-mystic-purple">{t(`tarot.${card.position.toLowerCase()}`, card.position)}</span>
-              </div>
-              <motion.div 
-                 animate={{ rotateY: revealed[idx] ? 180 : 0 }} 
-                 transition={{ duration: 0.8, type: "spring", stiffness: 50 }} 
-                 className="relative w-full h-[220px] preserve-3d"
-              >
-                  {/* Back of Card */}
-                  <div className="absolute inset-0 w-full h-full backface-hidden bg-gradient-to-br from-mystic-purple/50 to-astral-dark border border-white/20 rounded-2xl flex flex-col items-center justify-center shadow-xl">
-                      <Sparkles className="text-white/30 w-8 h-8 mb-2" />
-                      <span className="text-xs uppercase font-medium tracking-widest text-gray-400">{t('tarot.reveal', 'Reveal')}</span>
-                  </div>
-                  
-                  {/* Front of Card */}
-                  <div className="absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-[#1a1a24] border border-cosmic-gold/50 rounded-2xl flex overflow-hidden shadow-[0_0_20px_rgba(255,215,0,0.15)] relative z-20">
-                     <div className="w-[40%] shrink-0 bg-black/50 border-r border-cosmic-gold/20 overflow-hidden">
-                       <img src={card.image} alt={card.name} className="w-full h-full object-cover opacity-80" />
-                     </div>
-                     <div className="w-[60%] p-4 flex flex-col justify-center overflow-y-auto no-scrollbar">
-                       <h3 className="font-display font-bold text-cosmic-gold text-lg leading-tight mb-2">{t(`tarot.card.${card.name.toLowerCase().replace(/\s+/g, '')}`, card.name)}</h3>
-                       <p className="text-xs text-gray-300 leading-relaxed font-serif">{t(`tarot.meaning.${card.name.toLowerCase().replace(/\s+/g, '')}`, card.meaning)}</p>
-                     </div>
-                  </div>
-              </motion.div>
-           </div>
-        ))}
-      </div>
-
-      <AnimatePresence>
-        {isInterpreting && (
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="text-center py-6 border-t border-white/10">
-             <Sparkles className="w-6 h-6 animate-spin mx-auto mb-3 text-mystic-purple" />
-             <p className="font-serif text-gray-400 italic">{t('tarot.interpreting', 'The Oracle is interpreting your timeline...')}</p>
-          </motion.div>
-        )}
-        
-        {interpretation && !isInterpreting && (
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-8 glass-panel p-6 rounded-2xl border border-mystic-purple/30 shadow-[0_0_30px_rgba(157,78,221,0.1)]">
-            <h3 className="font-display font-bold text-xl text-center mb-4 text-transparent bg-clip-text bg-gradient-to-r from-mystic-purple to-cosmic-gold">
-              {t('tarot.heading', 'Your Cosmic Reading')}
-            </h3>
-            <div className="space-y-4 text-sm text-gray-200 leading-relaxed font-serif">
-              {interpretation.split('\n\n').map((paragraph: string, i: number) => (
-                <p key={i}>{paragraph}</p>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.div>
-  );
-}
 
 function deduplicateClientResponse(text: string): string {
   if (!text) return "";
@@ -388,172 +343,4 @@ function OracleTab() {
   );
 }
 
-export function SynastryTab() {
-  const { t, locale } = useLanguage();
-  const [partnerName, setPartnerName] = useState("");
-  const [partnerDob, setPartnerDob] = useState("");
-  const [partnerImage, setPartnerImage] = useState<string | null>(null);
-  const [suggestions, setSuggestions] = useState<any[]>([]);
-  const [result, setResult] = useState<any>(null);
-  const [analyzing, setAnalyzing] = useState(false);
 
-  // Debounced Search
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (partnerName.length > 1 && !partnerImage) {
-        fetch('/api/cosmos/crush/search', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ query: partnerName })
-        }).then(res => res.json()).then(data => {
-            if (data.results) setSuggestions(data.results);
-        });
-      } else {
-        setSuggestions([]);
-      }
-    }, 400);
-    return () => clearTimeout(timer);
-  }, [partnerName, partnerImage]);
-
-  const selectSuggestion = (sug: any) => {
-    setPartnerName(sug.name);
-    setPartnerDob(sug.dob);
-    setPartnerImage(sug.image);
-    setSuggestions([]);
-  };
-
-  const handleDobChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const newDob = e.target.value;
-    setPartnerDob(newDob);
-    
-    // Auto query by dob
-    if (newDob && !partnerImage) {
-       fetch('/api/cosmos/crush/search', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ dob: newDob })
-       }).then(res => res.json()).then(data => {
-           if (data.results && data.results.length > 0) {
-               setSuggestions(data.results);
-           }
-       });
-    }
-  };
-
-  const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setPartnerName(e.target.value);
-    setPartnerImage(null); // clear image on edit
-  };
-
-  const calculate = async () => {
-    if (!partnerName || !partnerDob) return;
-    setAnalyzing(true);
-    
-    try {
-        const userId = localStorage.getItem('astralUserId') || 'anonymous';
-        const res = await fetch('/api/cosmos/crush/calculate', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                userId,
-                partnerName,
-                partnerDob,
-                partnerImage,
-                locale
-            })
-        });
-        const data = await res.json();
-        if (!res.ok) {
-           alert(data.error);
-        } else {
-           setResult(data);
-        }
-    } catch (e) {
-        console.error(e);
-    } finally {
-        setAnalyzing(false);
-    }
-  };
-
-  return (
-    <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }}>
-      {result ? (
-        <div className="glass-panel p-6 rounded-2xl relative overflow-hidden cosmic-border text-center">
-            <h2 className="font-display text-lg font-bold mb-4 text-cosmic-gold uppercase tracking-wider">{t('synastry.result.title', 'Soul Frequency')}</h2>
-            
-            {partnerImage && (
-                <div className="flex justify-center mb-4">
-                  <div className="w-16 h-16 rounded-full border-2 border-cosmic-gold/50 overflow-hidden shadow-lg object-cover">
-                     <img src={partnerImage} alt={partnerName} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
-                  </div>
-                </div>
-            )}
-
-            <div className="flex justify-center items-center mb-6">
-               <div className="relative w-32 h-32 flex items-center justify-center">
-                  <div className="absolute inset-0 border-4 border-cosmic-gold/30 rounded-full animate-pulse"></div>
-                  <div className="absolute inset-2 border-4 border-dashed border-mystic-purple/50 rounded-full animate-[spin_10s_linear_infinite]"></div>
-                  <span className="font-display font-black text-4xl text-white drop-shadow-[0_0_10px_rgba(255,215,0,0.5)]">{result.score}%</span>
-               </div>
-            </div>
-
-            <p className="text-sm text-gray-300 leading-relaxed font-serif italic mb-6">
-              {result.text}
-            </p>
-
-            <button onClick={() => {
-                setResult(null);
-                setPartnerImage(null);
-                setPartnerName("");
-                setPartnerDob("");
-            }} className="w-full py-3 bg-white/5 border border-white/10 rounded-xl font-bold uppercase tracking-widest text-xs hover:bg-white/10">{t('crush.try', 'Try Another')}</button>
-        </div>
-      ) : (
-        <div className="bg-[#1a1a24] border border-white/5 rounded-2xl p-6">
-           <h2 className="font-display font-bold text-center text-lg mb-2">{t('crush.title', 'Crush Synastry Test')}</h2>
-           <p className="text-xs text-center text-gray-400 mb-6 font-serif">{t('crush.subtitle', 'Enter the details of a crush or celebrity to calculate your frequency alignment.')}</p>
-           
-           <div className="space-y-4 mb-6 relative">
-             <div className="relative">
-               <label className="text-xs font-bold uppercase tracking-widest text-gray-500 ml-1">{t('crush.name', 'Entity Name')}</label>
-               <input type="text" value={partnerName} onChange={handleNameChange} placeholder={t('crush.namePlaceholder', 'e.g. Taylor Swift')} className="w-full bg-black/40 border border-white/5 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cosmic-gold transition-colors mt-1" />
-               {suggestions.length > 0 && (
-                 <div className="absolute top-full mt-1 w-full z-50 bg-[#1a1a24] border border-white/10 rounded-xl overflow-hidden shadow-xl">
-                    {suggestions.map((s) => (
-                       <button key={s.id} onClick={() => selectSuggestion(s)} className="w-full flex items-center gap-3 p-3 text-left hover:bg-white/5 transition-colors">
-                          <img src={s.image} alt={s.name} className="w-8 h-8 rounded-full border border-white/20 object-cover" />
-                          <div>
-                            <p className="text-sm text-white font-medium">{s.name}</p>
-                            <p className="text-xs text-gray-500">{s.dob}</p>
-                          </div>
-                       </button>
-                    ))}
-                 </div>
-               )}
-             </div>
-             <div>
-               <label className="text-xs font-bold uppercase tracking-widest text-gray-500 ml-1">{t('crush.dob', 'Birth Date')}</label>
-               <input type="date" value={partnerDob} onChange={handleDobChange} className="w-full bg-black/40 border border-white/5 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cosmic-gold transition-colors mt-1 [&::-webkit-calendar-picker-indicator]:invert" />
-             </div>
-           </div>
-
-           {partnerImage && (
-             <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} className="flex justify-center mb-6">
-                 <div className="w-24 h-24 rounded-full border-4 border-mystic-purple/50 bg-black overflow-hidden shadow-[0_0_30px_rgba(157,78,221,0.2)]">
-                     <img src={partnerImage} alt={partnerName} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
-                 </div>
-             </motion.div>
-           )}
-
-           <button 
-            onClick={calculate}
-            disabled={!partnerName || !partnerDob || analyzing}
-            className="w-full bg-gradient-to-r from-mystic-purple to-cosmic-gold text-white font-bold uppercase tracking-widest py-3.5 rounded-xl shadow-[0_0_20px_rgba(157,78,221,0.3)] disabled:opacity-50 flex items-center justify-center gap-2"
-           >
-             {analyzing ? <><Sparkles className="w-4 h-4 animate-spin"/> {t('crush.calculating', 'Calculating Matrix...')}</> : t('crush.btn', 'Synthesize Alignment (1 Token)')}
-           </button>
-        </div>
-      )}
-    </motion.div>
-  );
-}

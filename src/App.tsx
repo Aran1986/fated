@@ -4,37 +4,57 @@
  */
 
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Onboarding from './components/Onboarding';
+import AuthScreen from './components/auth/AuthScreen';
 import ChartGenerator from './components/ChartGenerator';
 import MatchFeed from './components/MatchFeed';
-import ChatRoom from './components/ChatRoom';
-import MyProfile from './components/MyProfile';
-import BottomNav from './components/BottomNav';
+import ChatRoomScreen from './components/chat/ChatRoomScreen';
+import ChatListScreen from './components/chat/ChatListScreen';
+import MyProfileScreen from './components/profile/MyProfileScreen';
 import NearbyScan from './components/NearbyScan';
-import TopHeader from './components/TopHeader';
+import MainLayout from './components/layout/MainLayout';
+import WalletDashboard from './components/wallet/WalletDashboard';
+import SettingsScreen from './components/settings/SettingsScreen';
+import ReferralDashboard from './components/referral/ReferralDashboard';
+import AIChatInvite from './components/onboarding/AIChatInvite';
+import CelebrityInvite from './components/onboarding/CelebrityInvite';
 import { LanguageProvider } from './contexts/LanguageContext';
+
+function AppContent() {
+  const location = useLocation();
+  const hiddenRoutes = ['/auth', '/onboarding', '/chat', '/wallet', '/settings', '/referrals', '/invite'];
+  const hideNavs = hiddenRoutes.some(route => location.pathname.startsWith(route));
+
+  return (
+    <MainLayout showTopHeader={!hideNavs} showBottomTabs={!hideNavs}>
+      <Routes>
+        <Route path="/" element={<Navigate to="/auth" replace />} />
+        <Route path="/auth" element={<AuthScreen />} />
+        <Route path="/onboarding" element={<Onboarding />} />
+        <Route path="/invite/:code" element={<Navigate to="/onboarding?ref=:code" />} />
+        <Route path="/invite/chat/:code" element={<AIChatInvite />} />
+        <Route path="/invite/celebrity/:code" element={<CelebrityInvite />} />
+        <Route path="/referrals" element={<ReferralDashboard />} />
+        <Route path="/chart" element={<ChartGenerator />} />
+        <Route path="/matches" element={<MatchFeed />} />
+        <Route path="/chat/:id" element={<ChatRoomScreen />} />
+        <Route path="/profile" element={<MyProfileScreen />} />
+        <Route path="/nearby" element={<NearbyScan />} />
+        <Route path="/messages" element={<ChatListScreen />} />
+        <Route path="/wallet" element={<WalletDashboard />} />
+        <Route path="/settings" element={<SettingsScreen />} />
+      </Routes>
+    </MainLayout>
+  );
+}
 
 export default function App() {
   return (
     <LanguageProvider>
       <Router>
-      <div className="max-w-md mx-auto min-h-screen bg-astral-dark relative overflow-hidden shadow-2xl shadow-mystic-purple/10 pt-16">
-        <TopHeader />
-        <Routes>
-          <Route path="/" element={<Navigate to="/onboarding" replace />} />
-          <Route path="/onboarding" element={<Onboarding />} />
-          <Route path="/chart" element={<ChartGenerator />} />
-          <Route path="/matches" element={<MatchFeed />} />
-          <Route path="/chat/:id" element={<ChatRoom />} />
-          <Route path="/profile" element={<MyProfile />} />
-          <Route path="/nearby" element={<NearbyScan />} />
-          {/* We reuse the match feed as a mock for the message list for simplicity */}
-          <Route path="/messages" element={<MatchFeed showOnlyLiked={true} />} />
-        </Routes>
-        <BottomNav />
-      </div>
-    </Router>
+        <AppContent />
+      </Router>
     </LanguageProvider>
   );
 }

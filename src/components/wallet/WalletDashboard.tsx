@@ -1,0 +1,55 @@
+import React, { useState, useEffect } from 'react';
+import { motion } from 'motion/react';
+import { Sparkles, ArrowLeft } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { useLanguage } from '../../contexts/LanguageContext';
+import StardustPackages from './StardustPackages';
+import TransactionHistory from './TransactionHistory';
+
+export default function WalletDashboard() {
+  const { t } = useLanguage();
+  const navigate = useNavigate();
+  const [balance, setBalance] = useState(0);
+
+  useEffect(() => {
+    // In a real app, load this from API
+    // For now, load from localStorage or set a default
+    const saved = localStorage.getItem('astralStardustToken');
+    setBalance(saved ? parseInt(saved, 10) : 150);
+  }, []);
+
+  return (
+    <div className="min-h-screen flex flex-col p-6 space-y-6 pb-24 relative overflow-y-auto w-full">
+      <div className="absolute top-0 right-0 w-64 h-64 bg-cosmic-gold/10 blur-[100px] pointer-events-none rounded-full" />
+      
+      <div className="relative z-10 w-full max-w-2xl mx-auto">
+        <button onClick={() => navigate(-1)} className="mb-4 w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors">
+          <ArrowLeft className="w-5 h-5" />
+        </button>
+
+        <h1 className="font-display font-bold text-2xl mb-1">{t('wallet.title', 'Vessel')}</h1>
+        <p className="text-xs text-gray-400 mb-6 font-serif">{t('wallet.subtitle', 'Manage your stardust reserves to empower cosmic interactions.')}</p>
+
+        {/* Balance Card */}
+        <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="glass-panel p-6 rounded-3xl cosmic-border relative overflow-hidden mb-8 border-cosmic-gold/30">
+          <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_top_right,rgba(255,215,0,0.1)_0%,transparent_70%)] pointer-events-none" />
+          <div className="flex flex-col items-center justify-center relative z-10 py-4">
+             <span className="text-[10px] font-bold uppercase tracking-widest text-cosmic-gold mb-2">{t('wallet.balance', 'Current Balance')}</span>
+             <div className="flex items-center justify-center gap-2">
+                 <span className="font-display font-black text-5xl text-white drop-shadow-[0_0_15px_rgba(255,215,0,0.3)]">{balance}</span>
+                 <Sparkles className="w-8 h-8 text-cosmic-gold animate-pulse" />
+             </div>
+          </div>
+        </motion.div>
+
+        {/* Packages */}
+        <div className="mb-8">
+           <StardustPackages />
+        </div>
+
+        {/* Transaction History */}
+        <TransactionHistory />
+      </div>
+    </div>
+  );
+}

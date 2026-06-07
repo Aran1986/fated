@@ -8,6 +8,10 @@ import ProfileModal from './ProfileModal';
 import PhotoCarouselModal from './PhotoCarouselModal';
 import ChatOptionsModal from './ChatOptionsModal';
 import { useLanguage } from '../contexts/LanguageContext';
+import Avatar from './ui/Avatar';
+import IconButton from './ui/IconButton';
+import TextInput from './ui/TextInput';
+import Badge from './ui/Badge';
 
 interface Message {
   id: string;
@@ -105,13 +109,12 @@ export default function ChatRoom() {
       {/* Header */}
       <header className="flex items-center justify-between px-3 py-3 border-b border-white/5 bg-astral-dark/95 backdrop-blur-xl z-20 w-full max-w-md mx-auto pt-safe mt-16">
         <div className="flex items-center gap-3">
-          <button onClick={() => navigate('/matches')} className="p-2 -ml-2 rounded-full hover:bg-white/5 transition-colors">
-            <ArrowLeft className="w-5 h-5 text-gray-300" />
-          </button>
+          <IconButton onClick={() => navigate('/matches')} variant="ghost" className="-ml-2 text-gray-300">
+            <ArrowLeft className="w-5 h-5" />
+          </IconButton>
           
-          <div className="relative cursor-pointer" onClick={() => setIsPhotoModalOpen(true)}>
-            <img src={profile.profile_picture_url} className="w-10 h-10 rounded-full object-cover border border-white/10" alt="" />
-            <div className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 rounded-full border-2 border-astral-dark"></div>
+          <div className="cursor-pointer" onClick={() => setIsPhotoModalOpen(true)}>
+            <Avatar src={profile.profile_picture_url} alt={profile.full_name} size="md" hasStatus />
           </div>
           
           <div className="flex flex-col cursor-pointer pl-1" onClick={() => setIsProfileModalOpen(true)}>
@@ -128,9 +131,9 @@ export default function ChatRoom() {
           </div>
         </div>
         
-        <button onClick={() => setIsOptionsModalOpen(true)} className="p-2 text-gray-400 hover:text-white transition-colors rounded-full hover:bg-white/5">
+        <IconButton onClick={() => setIsOptionsModalOpen(true)} variant="ghost" className="text-gray-400">
           <MoreVertical className="w-5 h-5" />
-        </button>
+        </IconButton>
       </header>
 
       {/* Messages Area */}
@@ -218,10 +221,10 @@ export default function ChatRoom() {
                </div>
                
                <div className="px-3 py-2 bg-black/20">
-                 <input 
+                 <TextInput 
                    type="text" 
+                   fullWidth
                    placeholder={`Search ${pickerTab}...`} 
-                   className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-1.5 text-sm text-white focus:outline-none focus:border-mystic-purple"
                  />
                </div>
 
