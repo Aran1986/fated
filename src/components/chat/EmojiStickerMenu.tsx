@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useLanguage } from '../../contexts/LanguageContext';
 import { motion } from 'motion/react';
 import TextInput from '../ui/TextInput';
 
@@ -9,14 +10,15 @@ export interface EmojiStickerMenuProps {
 }
 
 export default function EmojiStickerMenu({ onEmojiSelect, onStickerSelect, onGifSelect }: EmojiStickerMenuProps) {
+  const { t } = useLanguage();
   const [pickerTab, setPickerTab] = useState<'emoji'|'sticker'|'gif'>('emoji');
 
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }} className="absolute bottom-[calc(100%+10px)] left-2 bg-[#1a1a24] border border-white/10 w-[340px] max-w-[calc(100vw-16px)] h-80 rounded-2xl shadow-2xl flex flex-col z-50 overflow-hidden">
       <div className="flex gap-4 p-3 border-b border-white/10 bg-[#1a1a24]">
-        <button type="button" className={`text-sm font-bold tracking-wider ${pickerTab === 'emoji' ? 'text-cosmic-gold' : 'text-gray-400 hover:text-gray-200'}`} onClick={() => setPickerTab('emoji')}>Emoji</button>
-        <button type="button" className={`text-sm font-bold tracking-wider ${pickerTab === 'sticker' ? 'text-cosmic-gold' : 'text-gray-400 hover:text-gray-200'}`} onClick={() => setPickerTab('sticker')}>Stickers</button>
-        <button type="button" className={`text-sm font-bold tracking-wider ${pickerTab === 'gif' ? 'text-cosmic-gold' : 'text-gray-400 hover:text-gray-200'}`} onClick={() => setPickerTab('gif')}>GIFs</button>
+        <button type="button" className={`text-sm font-bold tracking-wider ${pickerTab === 'emoji' ? 'text-cosmic-gold' : 'text-gray-400 hover:text-gray-200'}`} onClick={() => setPickerTab('emoji')}>{t("chat.emoji", "Emoji")}</button>
+        <button type="button" className={`text-sm font-bold tracking-wider ${pickerTab === 'sticker' ? 'text-cosmic-gold' : 'text-gray-400 hover:text-gray-200'}`} onClick={() => setPickerTab('sticker')}>{t("chat.stickers", "Stickers")}</button>
+        <button type="button" className={`text-sm font-bold tracking-wider ${pickerTab === 'gif' ? 'text-cosmic-gold' : 'text-gray-400 hover:text-gray-200'}`} onClick={() => setPickerTab('gif')}>{t("chat.gifs", "GIFs")}</button>
       </div>
       
       <div className="px-3 py-2 bg-black/20">
@@ -27,7 +29,7 @@ export default function EmojiStickerMenu({ onEmojiSelect, onStickerSelect, onGif
         {pickerTab === 'emoji' && (
           <div className="space-y-4">
             <div>
-              <p className="text-xs text-gray-500 font-bold mb-2 uppercase">Smileys</p>
+              <p className="text-xs text-gray-500 font-bold mb-2 uppercase">{t("chat.smileys", "Smileys")}</p>
               <div className="grid grid-cols-7 gap-2 text-2xl">
                 {['😀','😃','😄','😁','😆','😅','😂','🤣','🥲','☺️','😊','😇','🙂','🙃','😉','😌','😍','🥰','😘','😗','😙','😚','😋','😛','😝','😜','🤪','🤨','🧐','🤓','😎','🥸','🤩','🥳','😏','😒','😞','😔','😟','😕','🙁','☹️','😣','😖','😫','😩','🥺','😢','😭','😤','😠','😡','🤬','🤯','😳','🥵','🥶','😱','😨','😰','😥','🤗','🤔','🤭','🤫','🤥','😶','😐','😑','😬','🙄','😯','😦','😧','😮','😲','🥱','😴','🤤','😪','😵','🤐','🥴','🤢','🤮','🤧','😷','🤒','🤕','🤑','🤠','😈','👿','👹','👺','🤡','💩','👻','💀','☠️','👽','👾','🤖','🎃','😺','😸','😹','😻','😼','😽','🙀','😿','😾'].map(emoji => (
                   <button type="button" key={emoji} onClick={() => onEmojiSelect(emoji)} className="hover:scale-125 transition-transform">{emoji}</button>

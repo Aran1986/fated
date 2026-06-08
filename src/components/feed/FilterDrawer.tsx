@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLanguage } from '../../contexts/LanguageContext';
 import { motion, AnimatePresence } from 'motion/react';
 import { Filter, X } from 'lucide-react';
 import Button from '../ui/Button';
@@ -10,6 +11,7 @@ export interface FilterDrawerProps {
 }
 
 export default function FilterDrawer({ isOpen, onClose, onApply }: FilterDrawerProps) {
+  const { t } = useLanguage();
   return (
     <AnimatePresence>
       {isOpen && (
@@ -44,7 +46,7 @@ export default function FilterDrawer({ isOpen, onClose, onApply }: FilterDrawerP
               {/* Distance */}
               <div>
                 <div className="flex justify-between mb-2">
-                  <label className="text-sm font-semibold text-gray-300">Maximum Distance</label>
+                  <label className="text-sm font-semibold text-gray-300">{t("feed.maxDistance", "Maximum Distance")}</label>
                   <span className="text-sm text-mystic-purple font-bold">50 km</span>
                 </div>
                 <input type="range" min="1" max="100" defaultValue="50" className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-mystic-purple" />
@@ -53,7 +55,7 @@ export default function FilterDrawer({ isOpen, onClose, onApply }: FilterDrawerP
               {/* Age Range */}
               <div>
                 <div className="flex justify-between mb-2">
-                  <label className="text-sm font-semibold text-gray-300">Age Range</label>
+                  <label className="text-sm font-semibold text-gray-300">{t("feed.ageRange", "Age Range")}</label>
                   <span className="text-sm text-mystic-purple font-bold">18 - 35</span>
                 </div>
                 <input type="range" min="18" max="99" defaultValue="35" className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-mystic-purple" />
@@ -61,7 +63,7 @@ export default function FilterDrawer({ isOpen, onClose, onApply }: FilterDrawerP
 
               {/* Zodiac Elements */}
               <div>
-                <label className="text-sm font-semibold text-gray-300 block mb-3">Preferred Elements</label>
+                <label className="text-sm font-semibold text-gray-300 block mb-3">{t("feed.preferredElements", "Preferred Elements")}</label>
                 <div className="grid grid-cols-2 gap-2">
                   {['Fire', 'Earth', 'Air', 'Water'].map(el => (
                     <button key={el} className="bg-white/5 border border-white/10 rounded-xl py-2 px-4 text-sm font-medium text-gray-300 hover:bg-white/10 hover:border-mystic-purple/50 transition-colors text-center">
@@ -72,8 +74,8 @@ export default function FilterDrawer({ isOpen, onClose, onApply }: FilterDrawerP
               </div>
 
               <div className="pt-4 flex gap-3 pb-8">
-                <Button variant="ghost" onClick={onClose} className="flex-1">Clear</Button>
-                <Button variant="primary" onClick={() => onApply({})} className="flex-[2]">Apply Filters</Button>
+                <Button variant="ghost" onClick={onClose} className="flex-1">{t("feed.clear", "Clear")}</Button>
+                <Button variant="primary" onClick={() => onApply({})} className="flex-[2]">{t("feed.apply", "Apply Filters")}</Button>
               </div>
             </div>
           </motion.div>

@@ -1,21 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { 
-  ShieldAlert, 
-  Trash2, 
-  X, 
-  Heart, 
-  UserPlus, 
-  Gift, 
-  AlertTriangle,
-  BellOff,
-  Search,
-  Eraser,
-  Image as ImageIcon,
-  Share2,
-  Ban
-} from 'lucide-react';
+import { ShieldAlert, Trash2, X, Heart, UserPlus, Gift, AlertTriangle, BellOff, Search, Eraser, Image as ImageIcon, Share2, Ban } from 'lucide-react';
 import Button from '../ui/Button';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 export interface ChatOptionsDropdownProps {
   isOpen: boolean;
@@ -133,8 +120,8 @@ export default function ChatOptionsDropdown({ isOpen, onClose, profileName }: Ch
                     <option value="harassment">Harassment / Bullying / Abuse</option>
                     <option value="inappropriate">Inappropriate Content / Nudity</option>
                     <option value="scam">Scam / Phishing / Fraud</option>
-                    <option value="underage">Underage User</option>
-                    <option value="other">Other</option>
+                    <option value="underage">{t("report.underage", "Underage User")}</option>
+                    <option value="other">{t("report.other", "Other")}</option>
                   </select>
                 </div>
 

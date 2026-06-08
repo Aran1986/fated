@@ -76,7 +76,7 @@ export default function SocialBountyDisplay() {
       </p>
 
       <div className="mb-6">
-        <h4 className="text-[10px] uppercase font-bold text-gray-500 tracking-widest mb-2">Submit Link</h4>
+        <h4 className="text-[10px] uppercase font-bold text-gray-500 tracking-widest mb-2">{t("bounty.submitLink", "Submit Link")}</h4>
         <form onSubmit={handleSubmit} className="flex gap-2 relative">
           <input 
             type="url" 
@@ -103,7 +103,7 @@ export default function SocialBountyDisplay() {
       </div>
 
       <div className="space-y-3">
-        <h4 className="text-[10px] uppercase font-bold text-gray-500 tracking-widest mb-2">Your Submissions</h4>
+        <h4 className="text-[10px] uppercase font-bold text-gray-500 tracking-widest mb-2">{t("bounty.yourSubmissions", "Your Submissions")}</h4>
         {bounties.length === 0 ? (
            <div className="text-xs text-gray-600 font-serif">No submissions yet.</div>
         ) : (
@@ -117,9 +117,9 @@ export default function SocialBountyDisplay() {
                  </div>
               </div>
               <div className="text-[10px] uppercase font-bold tracking-wider px-2 py-1 rounded-md">
-                 {b.status === 'pending' && <span className="text-yellow-500 bg-yellow-500/10 px-2 py-1 rounded-lg">Pending Review</span>}
+                 {b.status === 'pending' && <span className="text-yellow-500 bg-yellow-500/10 px-2 py-1 rounded-lg">{t("bounty.pending", "Pending Review")}</span>}
                  {b.status === 'approved' && <span className="text-green-500 bg-green-500/10 px-2 py-1 rounded-lg">Approved ✓</span>}
-                 {b.status === 'rejected' && <span className="text-red-500 bg-red-500/10 px-2 py-1 rounded-lg">Rejected</span>}
+                 {b.status === 'rejected' && <span className="text-red-500 bg-red-500/10 px-2 py-1 rounded-lg">{t("bounty.rejected", "Rejected")}</span>}
               </div>
             </motion.div>
           ))

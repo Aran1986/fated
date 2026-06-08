@@ -119,7 +119,7 @@ export default function MatchFeedView({ showOnlyLiked = false }: { showOnlyLiked
         {showOnlyLiked && matches.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 text-center px-4">
             <MessageCircle className="w-16 h-16 text-white/10 mb-4" />
-            <h3 className="text-xl font-display font-bold mb-2">No Active Converstations</h3>
+            <h3 className="text-xl font-display font-bold mb-2">{t("feed.noChats", "No Active Conversations")}</h3>
             <p className="text-gray-400 text-sm max-w-[250px]">{t('feed.empty', "The cosmos haven't whispered any messages yet. Start a chat from the Discover page.")}</p>
             <button onClick={() => navigate('/matches')} className="mt-8 bg-white/10 hover:bg-white/20 text-white font-medium py-2 px-6 rounded-full transition-colors">
               {t('feed.btn', 'Discover Matches')}
@@ -148,17 +148,17 @@ export default function MatchFeedView({ showOnlyLiked = false }: { showOnlyLiked
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end justify-center">
            <motion.div initial={{ opacity: 0, y: "100%" }} animate={{ opacity: 1, y: 0 }} className="bg-[#13131a] border-t border-white/10 p-6 rounded-t-3xl w-full max-w-sm relative pb-safe">
              <div className="flex justify-between items-center mb-6">
-                <h3 className="font-display text-xl font-bold">Astral Filters</h3>
+                <h3 className="font-display text-xl font-bold">{t("feed.filters", "Astral Filters")}</h3>
                 <button onClick={() => setIsFilterModalOpen(false)} className="p-2 bg-white/5 rounded-full"><X className="w-4 h-4" /></button>
              </div>
              
              <div className="space-y-6">
                <div>
-                 <label className="text-xs text-gray-400 uppercase font-semibold">Minimum Compatibility</label>
+                 <label className="text-xs text-gray-400 uppercase font-semibold">{t("feed.minCompatibility", "Minimum Compatibility")}</label>
                  <input type="range" className="w-full accent-mystic-purple mt-2" />
                </div>
                <div>
-                  <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Age Range</label>
+                  <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">{t("feed.ageRange", "Age Range")}</label>
                   <div className="flex gap-4">
                     <select className="w-1/2 p-3 bg-[#1a1a24] text-white border border-white/10 rounded-xl focus:border-mystic-purple appearance-none outline-none">
                       <option value="18">18</option>
@@ -175,9 +175,9 @@ export default function MatchFeedView({ showOnlyLiked = false }: { showOnlyLiked
                   </div>
                </div>
                <div>
-                 <label className="text-xs text-gray-400 uppercase font-semibold">Sun Sign Preference</label>
+                 <label className="text-xs text-gray-400 uppercase font-semibold">{t("feed.sunSign", "Sun Sign Preference")}</label>
                  <select className="w-full mt-2 bg-[#1a1a24] border border-white/10 rounded-xl p-3 text-white appearance-none">
-                   <option>Any Sign</option>
+                   <option>{t("feed.anySign", "Any Sign")}</option>
                    <option>Fire Signs (Aries, Leo, Sag)</option>
                    <option>Water Signs (Cancer, Scorpio, Pisces)</option>
                    <option>Earth Signs (Taurus, Virgo, Capricorn)</option>
@@ -204,29 +204,29 @@ export default function MatchFeedView({ showOnlyLiked = false }: { showOnlyLiked
                 <div className="w-16 h-16 bg-gradient-to-br from-cosmic-gold to-mystic-purple rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg shadow-cosmic-gold/20">
                   <Flame className="w-8 h-8 text-white fill-current" />
                 </div>
-                <h2 className="font-display font-bold text-2xl mb-2 text-transparent bg-clip-text bg-gradient-to-br from-cosmic-gold to-white relative">Astral Premium</h2>
+                <h2 className="font-display font-bold text-2xl mb-2 text-transparent bg-clip-text bg-gradient-to-br from-cosmic-gold to-white relative">{t("premium.title", "Astral Premium")}</h2>
                 <p className="text-gray-300 text-sm mb-6 max-w-[280px] mx-auto">Unlock your secret admirers, get infinite daily tarots, and see advanced planetary transits.</p>
               </div>
 
               <div className="flex flex-col gap-3 px-6 pb-8">
                  {/* Free Tier */}
                  <div className="bg-white/5 border border-white/10 p-4 rounded-2xl relative">
-                    <h3 className="font-display font-bold text-lg">Mortal Tier</h3>
-                    <p className="text-xs text-gray-400 mt-1">Basic cosmic alignments</p>
+                    <h3 className="font-display font-bold text-lg">{t("premium.mortal", "Mortal Tier")}</h3>
+                    <p className="text-xs text-gray-400 mt-1">{t("premium.basic", "Basic cosmic alignments")}</p>
                     <div className="mt-4 space-y-2">
                        <p className="text-xs text-gray-300 flex items-center gap-2"><span className="text-emerald-400">✓</span> 3 Matches per day</p>
                        <p className="text-xs text-gray-300 flex items-center gap-2"><span className="text-emerald-400">✓</span> Daily Horoscopes</p>
                        <p className="text-xs text-gray-500 flex items-center gap-2"><span>✕</span> Hidden Admirers</p>
                     </div>
                     <div className="mt-4 text-right">
-                       <span className="font-bold text-lg">Free</span>
+                       <span className="font-bold text-lg">{t("premium.free", "Free")}</span>
                     </div>
                  </div>
 
                  {/* Premium Tier */}
                  <div className="bg-mystic-purple/10 border border-mystic-purple/50 p-4 rounded-2xl relative shadow-[0_0_20px_rgba(157,78,221,0.15)]">
-                    <div className="absolute top-0 right-0 bg-mystic-purple text-white text-[10px] font-bold px-3 py-1 rounded-bl-xl rounded-tr-xl uppercase tracking-widest">Most Popular</div>
-                    <h3 className="font-display font-bold text-lg text-mystic-purple">Cosmic Tier</h3>
+                    <div className="absolute top-0 right-0 bg-mystic-purple text-white text-[10px] font-bold px-3 py-1 rounded-bl-xl rounded-tr-xl uppercase tracking-widest">{t("premium.popular", "Most Popular")}</div>
+                    <h3 className="font-display font-bold text-lg text-mystic-purple">{t("premium.cosmic", "Cosmic Tier")}</h3>
                     <p className="text-xs text-gray-400 mt-1">Unlock the universe's full potential</p>
                     <div className="mt-4 space-y-2">
                        <p className="text-xs text-gray-200 flex items-center gap-2"><span className="text-cosmic-gold font-bold">✓</span> Infinite Matches</p>

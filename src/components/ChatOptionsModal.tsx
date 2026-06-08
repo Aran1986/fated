@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useLanguage } from '../contexts/LanguageContext';
 import { motion, AnimatePresence } from 'motion/react';
 import { ShieldAlert, Trash2, X, Heart, UserPlus, Gift, AlertTriangle } from 'lucide-react';
 
@@ -9,6 +10,7 @@ interface ChatOptionsModalProps {
 }
 
 export default function ChatOptionsModal({ isOpen, onClose, profileName }: ChatOptionsModalProps) {
+  const { t } = useLanguage();
   const [reportMode, setReportMode] = useState(false);
   const [reportReason, setReportReason] = useState("");
 
@@ -48,17 +50,17 @@ export default function ChatOptionsModal({ isOpen, onClose, profileName }: ChatO
               <AnimatePresence mode="wait">
                 <motion.button initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} className="flex w-full items-center gap-3 p-4 bg-white/5 hover:bg-white/10 transition-colors rounded-xl" onClick={() => { alert(`Followed ${profileName}!`); handleClose(); }}>
                   <UserPlus className="w-5 h-5 text-gray-400" />
-                  <span className="font-medium text-white">Follow User</span>
+                  <span className="font-medium text-white">{t("chat.followUser", "Follow User")}</span>
                 </motion.button>
                 
                 <motion.button initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} className="flex w-full items-center gap-3 p-4 bg-white/5 hover:bg-white/10 transition-colors rounded-xl" onClick={() => { alert(`Liked ${profileName}'s profile!`); handleClose(); }}>
                   <Heart className="w-5 h-5 text-rose-400" />
-                  <span className="font-medium text-white">Like Profile</span>
+                  <span className="font-medium text-white">{t("chat.likeProfile", "Like Profile")}</span>
                 </motion.button>
 
                 <motion.button initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} className="flex w-full items-center gap-3 p-4 bg-white/5 hover:bg-white/10 transition-colors rounded-xl" onClick={() => { alert(`Sent 1 Stardust to ${profileName}!`); handleClose(); }}>
                   <Gift className="w-5 h-5 text-cosmic-gold" />
-                  <span className="font-medium text-white">Send Cosmic Gift</span>
+                  <span className="font-medium text-white">{t("chat.sendGift", "Send Cosmic Gift")}</span>
                 </motion.button>
 
                 <div className="my-2 border-t border-white/5"></div>
@@ -94,13 +96,13 @@ export default function ChatOptionsModal({ isOpen, onClose, profileName }: ChatO
                   <option value="" disabled>Select a reason...</option>
                   <option value="spam">Spam / Bots</option>
                   <option value="harassment">Harassment / Bullying</option>
-                  <option value="inappropriate">Inappropriate Content</option>
+                  <option value="inappropriate">{t("report.inappropriate", "Inappropriate Content")}</option>
                   <option value="scam">Scam / Phishing</option>
-                  <option value="other">Other</option>
+                  <option value="other">{t("report.other", "Other")}</option>
                 </select>
 
                 <div className="flex gap-2 w-full mt-2">
-                   <button onClick={() => setReportMode(false)} className="w-1/2 p-3 rounded-xl bg-white/5 hover:bg-white/10 text-white font-medium text-sm transition-colors">Cancel</button>
+                   <button onClick={() => setReportMode(false)} className="w-1/2 p-3 rounded-xl bg-white/5 hover:bg-white/10 text-white font-medium text-sm transition-colors">{t("report.cancel", "Cancel")}</button>
                    <button 
                     disabled={!reportReason}
                     onClick={() => { alert(`User reported for ${reportReason}`); handleClose(); }} 

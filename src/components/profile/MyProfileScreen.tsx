@@ -46,7 +46,6 @@ export default function MyProfileScreen() {
       <div className="flex justify-between items-center mb-2">
         <h1 className="font-display font-bold text-2xl">{t('profile.title', 'My Profile')}</h1>
         <div className="flex items-center gap-2">
-          <LanguageSelector />
           <button onClick={() => navigate('/settings')} className="p-2 bg-white/5 rounded-full hover:bg-white/10 transition-colors">
             <Settings className="w-5 h-5 text-gray-400" />
           </button>

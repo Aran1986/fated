@@ -44,10 +44,6 @@ export default function SettingsScreen() {
              {t('settings.general', 'General')}
            </h3>
            <div className="space-y-2">
-              <div className="flex justify-between items-center bg-[#1a1a24] border border-white/5 p-4 rounded-2xl group hover:bg-white/5 transition-colors">
-                 <span className="text-sm font-bold text-gray-200">{t('settings.language', 'Language')}</span>
-                 <LanguageSelector />
-               </div>
               <NavItem onClick={() => navigate('/referrals')} label={t('referral.title', 'Cosmic Connections')} icon={Network} />
               <NavItem onClick={() => navigate('/wallet')} label={t('settings.wallet', 'Vessel Wallet')} icon={Wallet} />
               <NavItem label={t('settings.notifications', 'Notifications')} icon={Bell} />

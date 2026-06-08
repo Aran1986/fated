@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLanguage } from '../../contexts/LanguageContext';
 import { motion } from 'motion/react';
 import clsx from 'clsx';
 import { format } from 'date-fns';
@@ -40,6 +41,7 @@ export default function MessageBubble({
   onReply,
   onDelete
 }: MessageBubbleProps) {
+  const { t } = useLanguage();
   return (
     <motion.div 
       initial={{ opacity: 0, y: 10, scale: 0.95 }} 
@@ -52,7 +54,7 @@ export default function MessageBubble({
           className={clsx("absolute -top-12 flex gap-1.5 bg-[#1a1a24] border border-white/10 p-1.5 rounded-xl shadow-2xl z-20", isMe ? "right-0" : "left-0")}
         >
            <button onClick={(e) => { e.stopPropagation(); onLike(msg.id); }} className="px-3 py-1.5 hover:bg-white/5 rounded-lg text-rose-400 text-xs font-semibold whitespace-nowrap">{msg.liked ? 'Unlike' : 'Like'}</button>
-           {!isMe && <button onClick={(e) => { e.stopPropagation(); onReply(msg); }} className="px-3 py-1.5 hover:bg-white/5 rounded-lg text-gray-300 text-xs font-semibold whitespace-nowrap">Reply</button>}
+           {!isMe && <button onClick={(e) => { e.stopPropagation(); onReply(msg); }} className="px-3 py-1.5 hover:bg-white/5 rounded-lg text-gray-300 text-xs font-semibold whitespace-nowrap">{t("chat.reply", "Reply")}</button>}
            <button onClick={(e) => { e.stopPropagation(); onDelete(msg.id); }} className="px-3 py-1.5 hover:bg-white/5 rounded-lg text-gray-300 text-xs font-semibold whitespace-nowrap">{isMe ? "Unsend" : "Delete"}</button>
         </motion.div>
       )}

@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLanguage } from '../../contexts/LanguageContext';
 import { motion } from 'motion/react';
 import { Search } from 'lucide-react';
 import Button from '../ui/Button';
@@ -9,6 +10,7 @@ export interface EmptyDiscoveryStateProps {
 }
 
 export default function EmptyDiscoveryState({ onRefresh, onModifyFilters }: EmptyDiscoveryStateProps) {
+  const { t } = useLanguage();
   return (
     <div className="flex flex-col items-center justify-center text-center p-8 h-full min-h-[400px]">
       <motion.div 
@@ -25,7 +27,7 @@ export default function EmptyDiscoveryState({ onRefresh, onModifyFilters }: Empt
       >
         <Search className="w-10 h-10 text-mystic-purple opacity-70" />
       </motion.div>
-      <h3 className="text-xl font-display font-bold text-white mb-2">No New Stars Found</h3>
+      <h3 className="text-xl font-display font-bold text-white mb-2">{t("feed.noStars", "No New Stars Found")}</h3>
       <p className="text-gray-400 text-sm max-w-xs mx-auto mb-8">
         You've explored all the cosmic alignments in your current orbit.
       </p>

@@ -1,9 +1,12 @@
+import { useLanguage } from '../../contexts/LanguageContext';
 import React, { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { Star, Sparkles, ArrowRight, Target } from 'lucide-react';
 
 export default function CelebrityMatchInvite() {
+  const { t } = useLanguage();
+
   const { code } = useParams();
   const navigate = useNavigate();
   const [step, setStep] = useState(0);
@@ -43,13 +46,13 @@ export default function CelebrityMatchInvite() {
             <div className="w-16 h-16 bg-mystic-purple/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-mystic-purple/50">
               <Star className="w-8 h-8 text-cosmic-gold" />
             </div>
-            <h1 className="text-3xl font-display font-bold mb-2">Cosmic Twin</h1>
+            <h1 className="text-3xl font-display font-bold mb-2">{t("onboard.cosmicTwin", "Cosmic Twin")}</h1>
             <p className="text-gray-400 text-sm">Discover which iconic aura matches yours perfectly. Calculated using ancient placement matrices.</p>
           </div>
 
           <form onSubmit={calculateMatch} className="space-y-4">
              <div>
-                <label className="text-xs text-gray-500 font-bold uppercase tracking-wider mb-1 block">Full Name</label>
+                <label className="text-xs text-gray-500 font-bold uppercase tracking-wider mb-1 block">{t("onboard.fullName", "Full Name")}</label>
                 <input 
                   required 
                   type="text" 
@@ -60,7 +63,7 @@ export default function CelebrityMatchInvite() {
                 />
              </div>
              <div>
-                <label className="text-xs text-gray-500 font-bold uppercase tracking-wider mb-1 block">Birth Date</label>
+                <label className="text-xs text-gray-500 font-bold uppercase tracking-wider mb-1 block">{t("onboard.birthDate", "Birth Date")}</label>
                 <input 
                   required 
                   type="date" 
@@ -85,7 +88,7 @@ export default function CelebrityMatchInvite() {
         </motion.div>
       ) : (
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="w-full text-center">
-            <h2 className="text-sm font-bold text-mystic-purple uppercase tracking-widest mb-6 border border-mystic-purple/30 px-3 py-1 rounded-full inline-block">Analysis Complete</h2>
+            <h2 className="text-sm font-bold text-mystic-purple uppercase tracking-widest mb-6 border border-mystic-purple/30 px-3 py-1 rounded-full inline-block">{t("onboard.analysisComplete", "Analysis Complete")}</h2>
             
             <div className="relative mb-8">
               <div className="absolute inset-0 bg-cosmic-gold/20 blur-[50px] rounded-full" />

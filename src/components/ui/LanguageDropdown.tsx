@@ -13,18 +13,24 @@ export default function LanguageDropdown({ className }: LanguageDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   const languages = [
-    { code: 'en', label: 'EN' },
-    { code: 'es', label: 'ES' },
-    { code: 'fa', label: 'FA' },
-    { code: 'fr', label: 'FR' },
-    { code: 'de', label: 'DE' },
-    { code: 'hi', label: 'HI' },
-    { code: 'ja', label: 'JA' },
-    { code: 'zh', label: 'ZH' },
-    { code: 'ru', label: 'RU' }
+    { code: 'en', label: 'English' },
+    { code: 'es', label: 'Español' },
+    { code: 'fa', label: 'فارسی' },
+    { code: 'fr', label: 'Français' },
+    { code: 'de', label: 'Deutsch' },
+    { code: 'pt', label: 'Português' },
+    { code: 'id', label: 'Bahasa Indonesia' },
+    { code: 'it', label: 'Italiano' },
+    { code: 'hi', label: 'हिन्दी' },
+    { code: 'ja', label: '日本語' },
+    { code: 'zh', label: '中文' },
+    { code: 'ru', label: 'Русский' },
+    { code: 'ar', label: 'العربية' },
+    { code: 'tr', label: 'Türkçe' },
+    { code: 'ko', label: '한국어' }
   ];
 
-  const currentLang = languages.find(l => l.code === locale)?.label || 'EN';
+  const currentLang = languages.find(l => l.code === locale)?.label || 'English';
 
   return (
     <div className={clsx("relative", className)}>
@@ -45,7 +51,7 @@ export default function LanguageDropdown({ className }: LanguageDropdownProps) {
               initial={{ opacity: 0, y: -10, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.95 }}
-              className="absolute top-full left-0 mt-2 bg-[#1a1a24] border border-white/10 rounded-xl shadow-xl overflow-hidden z-50 w-24"
+              className="absolute top-full left-0 mt-2 bg-[#1a1a24] border border-white/10 rounded-xl shadow-xl overflow-hidden z-50 w-36"
             >
               <div className="py-1 max-h-48 overflow-y-auto custom-scrollbar">
                 {languages.map(lang => (

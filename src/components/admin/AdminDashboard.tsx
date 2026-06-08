@@ -1,9 +1,12 @@
+import { useLanguage } from '../../contexts/LanguageContext';
 import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { ShieldAlert, Check, X, Link2, Youtube, Instagram } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 export default function AdminDashboard() {
+  const { t } = useLanguage();
+
   const [bounties, setBounties] = useState<any[]>([]);
   const navigate = useNavigate();
 
@@ -42,11 +45,11 @@ export default function AdminDashboard() {
           <ShieldAlert className="w-6 h-6 text-red-500" />
           Admin Ops Center
         </h1>
-        <button onClick={() => navigate(-1)} className="text-gray-400">Exit</button>
+        <button onClick={() => navigate(-1)} className="text-gray-400">{t("admin.exit", "Exit")}</button>
       </div>
 
       <div className="bg-red-500/10 border border-red-500/20 p-4 rounded-xl mb-8">
-         <h2 className="text-red-400 font-bold mb-1">Manual Verification Queue</h2>
+         <h2 className="text-red-400 font-bold mb-1">{t("admin.manualVerify", "Manual Verification Queue")}</h2>
          <p className="text-xs text-red-300">
            Review social media promotional links submitted by users. Ensure the content meets guidelines before approving.
          </p>
@@ -83,13 +86,13 @@ export default function AdminDashboard() {
          )}
       </div>
 
-      <h3 className="font-bold text-gray-300 mb-4">Recently Processed</h3>
+      <h3 className="font-bold text-gray-300 mb-4">{t("admin.recentlyProcessed", "Recently Processed")}</h3>
       <div className="space-y-2 opacity-50">
          {processedBounties.slice(-10).reverse().map(b => (
            <div key={b.id} className="bg-black/50 border border-white/5 p-3 rounded-xl flex items-center justify-between">
               <div className="text-xs text-gray-400 truncate max-w-[200px]">{b.url}</div>
               <div className="text-[10px] font-bold uppercase">
-                 {b.status === 'approved' ? <span className="text-green-500">Approved</span> : <span className="text-red-500">Rejected</span>}
+                 {b.status === 'approved' ? <span className="text-green-500">{t("admin.approved", "Approved")}</span> : <span className="text-red-500">Rejected</span>}
               </div>
            </div>
          ))}

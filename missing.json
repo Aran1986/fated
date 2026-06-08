@@ -1,0 +1,447 @@
+Found 111 missing keys
+[
+  {
+    "key": "app.title",
+    "defaultText": "Cosmic Hub"
+  },
+  {
+    "key": "app.subtitle",
+    "defaultText": "Your profound celestial alignments."
+  },
+  {
+    "key": "calendar.aligning",
+    "defaultText": "Aligning Timeline..."
+  },
+  {
+    "key": "deep.loading",
+    "defaultText": "Loading Matrix..."
+  },
+  {
+    "key": "deep.identity",
+    "defaultText": "Identity"
+  },
+  {
+    "key": "deep.emotions",
+    "defaultText": "Emotions"
+  },
+  {
+    "key": "deep.intellect",
+    "defaultText": "Intellect"
+  },
+  {
+    "key": "deep.love",
+    "defaultText": "Love"
+  },
+  {
+    "key": "deep.action",
+    "defaultText": "Action"
+  },
+  {
+    "key": "deep.growth",
+    "defaultText": "Growth"
+  },
+  {
+    "key": "deep.structure",
+    "defaultText": "Structure"
+  },
+  {
+    "key": "deep.trine",
+    "defaultText": "Trine"
+  },
+  {
+    "key": "deep.square",
+    "defaultText": "Square"
+  },
+  {
+    "key": "deep.oppose",
+    "defaultText": "Oppose"
+  },
+  {
+    "key": "deep.conjunct",
+    "defaultText": "Conjunct"
+  },
+  {
+    "key": "oracle.welcome",
+    "defaultText": "Welcome, seeker. I have analyzed your planetary transits. What guidance do you seek today regarding love, destiny, or your shadow work?"
+  },
+  {
+    "key": "oracle.disruption",
+    "defaultText": "A cosmic disruption occurred."
+  },
+  {
+    "key": "oracle.placeholder",
+    "defaultText": "Ask the stars..."
+  },
+  {
+    "key": "oracle.cost",
+    "defaultText": "1 Stardust per message"
+  },
+  {
+    "key": "format.name_age",
+    "defaultText": "{name}, {age}"
+  },
+  {
+    "key": "chat.message",
+    "defaultText": "Message"
+  },
+  {
+    "key": "feed.chats",
+    "defaultText": "Chats"
+  },
+  {
+    "key": "feed.discover",
+    "defaultText": "Discover"
+  },
+  {
+    "key": "feed.admirers",
+    "defaultText": "Secret Admirers"
+  },
+  {
+    "key": "feed.new",
+    "defaultText": "New"
+  },
+  {
+    "key": "feed.unlock",
+    "defaultText": "Unlock More"
+  },
+  {
+    "key": "feed.alignments",
+    "defaultText": "Cosmic Alignments"
+  },
+  {
+    "key": "feed.empty",
+    "defaultText": "The cosmos haven't whispered any messages yet. Start a chat from the Discover page."
+  },
+  {
+    "key": "feed.btn",
+    "defaultText": "Discover Matches"
+  },
+  {
+    "key": "nearby.scanning",
+    "defaultText": "Scanning celestial frequencies nearby..."
+  },
+  {
+    "key": "nearby.desc",
+    "defaultText": "Discover energies in your immediate orbit."
+  },
+  {
+    "key": "onboarding.alertMissing",
+    "defaultText": "Please select your complete date and time of birth, and enter your city."
+  },
+  {
+    "key": "profile.bio",
+    "defaultText": "Cosmic Bio"
+  },
+  {
+    "key": "profile.empty",
+    "defaultText": "No bio written yet. Add some mystique."
+  },
+  {
+    "key": "deep.placementsTitle",
+    "defaultText": "Planetary Placements"
+  },
+  {
+    "key": "deep.house",
+    "defaultText": "House"
+  },
+  {
+    "key": "synastry.result.title",
+    "defaultText": "Soul Frequency"
+  },
+  {
+    "key": "crush.try",
+    "defaultText": "Try Another"
+  },
+  {
+    "key": "crush.title",
+    "defaultText": "Crush Synastry Test"
+  },
+  {
+    "key": "crush.subtitle",
+    "defaultText": "Enter the details of a crush or celebrity to calculate your frequency alignment."
+  },
+  {
+    "key": "crush.name",
+    "defaultText": "Entity Name"
+  },
+  {
+    "key": "crush.namePlaceholder",
+    "defaultText": "e.g. Taylor Swift"
+  },
+  {
+    "key": "crush.dob",
+    "defaultText": "Birth Date"
+  },
+  {
+    "key": "crush.calculating",
+    "defaultText": "Calculating Matrix..."
+  },
+  {
+    "key": "crush.btn",
+    "defaultText": "Synthesize Alignment (1 Token)"
+  },
+  {
+    "key": "tarot.reveal",
+    "defaultText": "Reveal"
+  },
+  {
+    "key": "tarot.shuffling",
+    "defaultText": "Shuffling..."
+  },
+  {
+    "key": "tarot.subtitle",
+    "defaultText": "Take a deep breath and select each card to reveal your three-part temporal reading."
+  },
+  {
+    "key": "tarot.interpreting",
+    "defaultText": "The Oracle is interpreting your timeline..."
+  },
+  {
+    "key": "tarot.heading",
+    "defaultText": "Your Cosmic Reading"
+  },
+  {
+    "key": "auth.create",
+    "defaultText": "Discover Your Cosmos"
+  },
+  {
+    "key": "auth.welcome",
+    "defaultText": "Welcome Back"
+  },
+  {
+    "key": "auth.subtitle",
+    "defaultText": "Create an account to align the stars."
+  },
+  {
+    "key": "auth.login_subtitle",
+    "defaultText": "Sign in to check your daily readings."
+  },
+  {
+    "key": "chat.conversation",
+    "defaultText": "Conversation"
+  },
+  {
+    "key": "chat.searchInChat",
+    "defaultText": "Search in Chat"
+  },
+  {
+    "key": "chat.muteNotifications",
+    "defaultText": "Mute Notifications"
+  },
+  {
+    "key": "chat.chatWallpaper",
+    "defaultText": "Chat Wallpaper"
+  },
+  {
+    "key": "chat.actions",
+    "defaultText": "Actions"
+  },
+  {
+    "key": "chat.shareContact",
+    "defaultText": "Share Contact"
+  },
+  {
+    "key": "chat.sendCosmicGift",
+    "defaultText": "Send Cosmic Gift"
+  },
+  {
+    "key": "chat.dangerZone",
+    "defaultText": "Danger Zone"
+  },
+  {
+    "key": "chat.clearHistory",
+    "defaultText": "Clear Chat History"
+  },
+  {
+    "key": "chat.reportUser",
+    "defaultText": "Report User"
+  },
+  {
+    "key": "chat.report.sure",
+    "defaultText": "Are you sure you want to report this user? This action will permanently block them from contacting you and notify our moderation team."
+  },
+  {
+    "key": "chat.report.reason",
+    "defaultText": "Reason for reporting"
+  },
+  {
+    "key": "chat.report.selectReason",
+    "defaultText": "Select a reason..."
+  },
+  {
+    "key": "chat.report.cancel",
+    "defaultText": "Cancel"
+  },
+  {
+    "key": "chat.report.submit",
+    "defaultText": "Submit Report"
+  },
+  {
+    "key": "nav.chart",
+    "defaultText": "Cosmos"
+  },
+  {
+    "key": "nav.discover",
+    "defaultText": "Discover"
+  },
+  {
+    "key": "nav.nearby",
+    "defaultText": "Nearby"
+  },
+  {
+    "key": "nav.chat",
+    "defaultText": "Chats"
+  },
+  {
+    "key": "nav.profile",
+    "defaultText": "Profile"
+  },
+  {
+    "key": "profile.save",
+    "defaultText": "Save"
+  },
+  {
+    "key": "profile.edit",
+    "defaultText": "Edit"
+  },
+  {
+    "key": "profile.placeholder",
+    "defaultText": "Write something about your cosmic journey..."
+  },
+  {
+    "key": "profile.title",
+    "defaultText": "My Profile"
+  },
+  {
+    "key": "profile.sun",
+    "defaultText": "Sun"
+  },
+  {
+    "key": "profile.moon",
+    "defaultText": "Moon"
+  },
+  {
+    "key": "profile.ascendant",
+    "defaultText": "Ascendant"
+  },
+  {
+    "key": "profile.lifepath",
+    "defaultText": "Life Path"
+  },
+  {
+    "key": "settings.wallet",
+    "defaultText": "Vessel Wallet"
+  },
+  {
+    "key": "wallet.get",
+    "defaultText": "Get Stardust"
+  },
+  {
+    "key": "settings.title",
+    "defaultText": "Settings"
+  },
+  {
+    "key": "settings.privacy",
+    "defaultText": "Cloaking & Privacy"
+  },
+  {
+    "key": "profile.photos",
+    "defaultText": "Cosmic Manifestations"
+  },
+  {
+    "key": "profile.allowed",
+    "defaultText": "Allowed"
+  },
+  {
+    "key": "profile.add",
+    "defaultText": "Add Aura"
+  },
+  {
+    "key": "wallet.back",
+    "defaultText": "Back"
+  },
+  {
+    "key": "referral.bountyTitle",
+    "defaultText": "Cosmic Content Bounties"
+  },
+  {
+    "key": "referral.bountyDesc",
+    "defaultText": "Share your review on social platforms to earn immense Stardust!"
+  },
+  {
+    "key": "settings.incognito",
+    "defaultText": "Incognito Mode"
+  },
+  {
+    "key": "settings.incognitoDesc",
+    "defaultText": "Hide your profile from Match Feed"
+  },
+  {
+    "key": "settings.hideDistance",
+    "defaultText": "Hide Distance"
+  },
+  {
+    "key": "settings.distanceDesc",
+    "defaultText": "Do not show how far away you are"
+  },
+  {
+    "key": "settings.hideActive",
+    "defaultText": "Hide Active Status"
+  },
+  {
+    "key": "settings.activeDesc",
+    "defaultText": "Do not show when you are online"
+  },
+  {
+    "key": "settings.subtitle",
+    "defaultText": "Configure your constellation parameters."
+  },
+  {
+    "key": "settings.general",
+    "defaultText": "General"
+  },
+  {
+    "key": "settings.notifications",
+    "defaultText": "Notifications"
+  },
+  {
+    "key": "settings.support",
+    "defaultText": "Support & Legal"
+  },
+  {
+    "key": "settings.help",
+    "defaultText": "Help Center"
+  },
+  {
+    "key": "settings.safety",
+    "defaultText": "Safety Guidelines"
+  },
+  {
+    "key": "settings.logout",
+    "defaultText": "Log Out"
+  },
+  {
+    "key": "wallet.packages",
+    "defaultText": "Acquire Stardust"
+  },
+  {
+    "key": "wallet.popular",
+    "defaultText": "Most Popular"
+  },
+  {
+    "key": "wallet.history",
+    "defaultText": "Cosmic Ledger"
+  },
+  {
+    "key": "wallet.title",
+    "defaultText": "Vessel"
+  },
+  {
+    "key": "wallet.subtitle",
+    "defaultText": "Manage your stardust reserves to empower cosmic interactions."
+  },
+  {
+    "key": "wallet.balance",
+    "defaultText": "Current Balance"
+  }
+]

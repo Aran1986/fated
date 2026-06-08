@@ -1,9 +1,12 @@
+import { useLanguage } from '../../contexts/LanguageContext';
 import React, { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { Sparkles, MessageCircle, ArrowRight } from 'lucide-react';
 
 export default function AIChatInvite() {
+  const { t } = useLanguage();
+
   const { code } = useParams();
   const navigate = useNavigate();
   
@@ -66,8 +69,8 @@ export default function AIChatInvite() {
       
       <div className="p-6 text-center z-10 border-b border-white/5 bg-black/50 backdrop-blur-md pb-4 pt-10">
         <Sparkles className="w-6 h-6 text-cosmic-gold mx-auto mb-2 text-glow" />
-        <h1 className="text-xl font-display font-medium tracking-widest text-mystic-purple">Astral Gateway</h1>
-        <p className="text-xs text-gray-500 tracking-wider">Secure Encrypted Connection</p>
+        <h1 className="text-xl font-display font-medium tracking-widest text-mystic-purple">{t("onboard.gateway", "Astral Gateway")}</h1>
+        <p className="text-xs text-gray-500 tracking-wider">{t("onboard.secureConn", "Secure Encrypted Connection")}</p>
       </div>
 
       <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-4 z-10">
