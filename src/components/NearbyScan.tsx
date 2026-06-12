@@ -32,10 +32,14 @@ export default function NearbyScan() {
       setScanning(false);
       // Mock matches nearby
       fetch('/api/matches').then(res => res.json()).then(data => {
-        setFoundMatches(data.matches.map((m: any) => ({
+        const generated = data.matches.map((m: any) => ({
           ...m,
           distance: (Math.random() * 5 + 0.5).toFixed(1) // random distance 0.5km to 5.5km
-        })));
+        }));
+        setFoundMatches(generated);
+        if (generated.length > 0) {
+          window.dispatchEvent(new CustomEvent('astral-new-match'));
+        }
       });
     }, 3000);
   };

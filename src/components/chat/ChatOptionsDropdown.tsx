@@ -116,10 +116,10 @@ export default function ChatOptionsDropdown({ isOpen, onClose, profileName }: Ch
                     onChange={(e) => setReportReason(e.target.value)}
                   >
                     <option value="" disabled>{t('chat.report.selectReason', "Select a reason...")}</option>
-                    <option value="spam">Spam / Bots / Solicitation</option>
-                    <option value="harassment">Harassment / Bullying / Abuse</option>
-                    <option value="inappropriate">Inappropriate Content / Nudity</option>
-                    <option value="scam">Scam / Phishing / Fraud</option>
+                    <option value="spam">{t('report.spam', "Spam / Bots / Solicitation")}</option>
+                    <option value="harassment">{t('report.harassment', "Harassment / Bullying / Abuse")}</option>
+                    <option value="inappropriate">{t('report.inappropriate', "Inappropriate Content / Nudity")}</option>
+                    <option value="scam">{t('report.scam', "Scam / Phishing / Fraud")}</option>
                     <option value="underage">{t("report.underage", "Underage User")}</option>
                     <option value="other">{t("report.other", "Other")}</option>
                   </select>

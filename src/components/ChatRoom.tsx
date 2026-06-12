@@ -167,7 +167,7 @@ export default function ChatRoom() {
               
               {msg.replyTo && (
                 <div className="bg-white/5 border-l-2 border-mystic-purple rounded-lg p-2 mb-1 text-xs text-gray-400 mr-auto opacity-70 italic line-clamp-1">
-                  Replying to: {msg.replyTo}
+                  {t('chat.replyingTo', 'Replying to')} {msg.replyTo}
                 </div>
               )}
               
@@ -208,7 +208,7 @@ export default function ChatRoom() {
         <AnimatePresence>
            {replyingTo && (
              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }} className="p-2 px-4 bg-white/5 border-b border-white/5 flex justify-between items-center text-xs text-gray-300">
-               <div><span className="font-bold text-mystic-purple">Replying to {profile.full_name}:</span> {replyingTo.text.slice(0,40)}...</div>
+               <div><span className="font-bold text-mystic-purple">{t('chat.replyingTo', 'Replying to')} {profile.full_name}:</span> {replyingTo.text.slice(0,40)}...</div>
                <button onClick={() => setReplyingTo(null)} className="p-1 hover:bg-white/10 rounded-full"><X className="w-3 h-3" /></button>
              </motion.div>
            )}

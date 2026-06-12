@@ -47,7 +47,7 @@ export default function CelebrityMatchInvite() {
               <Star className="w-8 h-8 text-cosmic-gold" />
             </div>
             <h1 className="text-3xl font-display font-bold mb-2">{t("onboard.cosmicTwin", "Cosmic Twin")}</h1>
-            <p className="text-gray-400 text-sm">Discover which iconic aura matches yours perfectly. Calculated using ancient placement matrices.</p>
+            <p className="text-gray-400 text-sm">{t('onboard.celebDesc', 'Discover which iconic aura matches yours perfectly. Calculated using ancient placement matrices.')}</p>
           </div>
 
           <form onSubmit={calculateMatch} className="space-y-4">
@@ -73,7 +73,7 @@ export default function CelebrityMatchInvite() {
                 />
              </div>
              <div>
-                <label className="text-xs text-gray-500 font-bold uppercase tracking-wider mb-1 block">Birth Time (Optional)</label>
+                <label className="text-xs text-gray-500 font-bold uppercase tracking-wider mb-1 block">{t('onboard.birthTimeOpt', 'Birth Time (Optional)')}</label>
                 <input 
                   type="time" 
                   value={userData.time}
@@ -82,7 +82,7 @@ export default function CelebrityMatchInvite() {
                 />
              </div>
              <button type="submit" className="w-full bg-cosmic-gold text-black font-bold py-4 rounded-xl mt-4 flex items-center justify-center gap-2">
-                Calculate Match <Sparkles className="w-4 h-4" />
+                {t('onboard.calcMatch', 'Calculate Match')} <Sparkles className="w-4 h-4" />
              </button>
           </form>
         </motion.div>
@@ -102,15 +102,15 @@ export default function CelebrityMatchInvite() {
 
             <div className="bg-[#1a1a24] border border-white/5 p-4 rounded-2xl mb-6">
                <h3 className="font-bold text-white flex items-center justify-center gap-2 mb-2">
-                 <Target className="w-4 h-4 text-green-400" /> Real People Await
+                 <Target className="w-4 h-4 text-green-400" /> {t('onboard.realPeople', 'Real People Await')}
                </h3>
                <p className="text-xs text-gray-400">
-                 Your friend invited you to see who you match with in real life based on this exact matrix.
+                 {t('onboard.friendInvited', 'Your friend invited you to see who you match with in real life based on this exact matrix.')}
                </p>
             </div>
 
             <button onClick={proceedToSignup} className="w-full bg-white text-black hover:bg-gray-200 font-bold py-4 rounded-xl transition-colors">
-               Unlock My Cosmic Profile
+               {t('onboard.unlockCosmic', 'Unlock My Cosmic Profile')}
             </button>
         </motion.div>
       )}

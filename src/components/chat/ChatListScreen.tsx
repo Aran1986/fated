@@ -89,7 +89,7 @@ export default function ChatListScreen() {
           ))}
           {filteredChats.length === 0 && (
             <div className="text-center text-gray-500 mt-10">
-              <p>No starlit connections found.</p>
+              <p>{t('chat.noConnections', 'No starlit connections found.')}</p>
             </div>
           )}
         </AnimatePresence>

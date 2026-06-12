@@ -69,9 +69,9 @@ export default function SocialBountyDisplay() {
         {t('referral.bountyDesc', 'Share your review on social platforms to earn immense Stardust!')}
         <br/><br/>
         <span className="font-sans">
-        <strong className="text-cosmic-gold">YouTube Review Video:</strong> +100 Stardust<br/>
-        <strong className="text-pink-400">Instagram/TikTok/X Post:</strong> +20 Stardust<br/>
-        <strong className="text-orange-400">Instagram Story / Reddit Post:</strong> +2 Stardust (Max 3 each)
+        <strong className="text-cosmic-gold">{t('bounty.ytReview', 'YouTube Review Video:')}</strong> +100 {t('tx.stardust', 'Stardust')}<br/>
+        <strong className="text-pink-400">{t('bounty.instaX', 'Instagram/TikTok/X Post:')}</strong> +20 {t('tx.stardust', 'Stardust')}<br/>
+        <strong className="text-orange-400">{t('bounty.stroryOut', 'Instagram Story / Reddit Post:')}</strong> +2 {t('tx.stardust', 'Stardust')} {t('bounty.maxEach', '(Max 3 each)')}
         </span>
       </p>
 
@@ -105,7 +105,7 @@ export default function SocialBountyDisplay() {
       <div className="space-y-3">
         <h4 className="text-[10px] uppercase font-bold text-gray-500 tracking-widest mb-2">{t("bounty.yourSubmissions", "Your Submissions")}</h4>
         {bounties.length === 0 ? (
-           <div className="text-xs text-gray-600 font-serif">No submissions yet.</div>
+           <div className="text-xs text-gray-600 font-serif">{t('bounty.noneYet', 'No submissions yet.')}</div>
         ) : (
           bounties.map((b) => (
             <motion.div key={b.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex items-center justify-between bg-black/30 p-3 rounded-xl border border-white/5">
@@ -118,7 +118,7 @@ export default function SocialBountyDisplay() {
               </div>
               <div className="text-[10px] uppercase font-bold tracking-wider px-2 py-1 rounded-md">
                  {b.status === 'pending' && <span className="text-yellow-500 bg-yellow-500/10 px-2 py-1 rounded-lg">{t("bounty.pending", "Pending Review")}</span>}
-                 {b.status === 'approved' && <span className="text-green-500 bg-green-500/10 px-2 py-1 rounded-lg">Approved ✓</span>}
+                 {b.status === 'approved' && <span className="text-green-500 bg-green-500/10 px-2 py-1 rounded-lg">{t('bounty.approvedShort', 'Approved ✓')}</span>}
                  {b.status === 'rejected' && <span className="text-red-500 bg-red-500/10 px-2 py-1 rounded-lg">{t("bounty.rejected", "Rejected")}</span>}
               </div>
             </motion.div>

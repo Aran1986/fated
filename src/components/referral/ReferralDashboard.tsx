@@ -63,12 +63,12 @@ export default function ReferralDashboard() {
           {t('referral.rewardText', 'For every friend that joins your constellation, you receive +5 Stardust, and they receive an extra +2 Stardust starting bonus.')}
         </p>
         <div className="flex justify-center gap-4 text-xs font-bold uppercase tracking-widest text-cosmic-gold bg-black/40 py-2 px-4 rounded-xl inline-flex mb-3">
-          <span>You: +5 SD</span>
+          <span>{t('referral.youGet', 'You: +5 SD')}</span>
           <span className="w-1 h-1 bg-white/20 rounded-full self-center"></span>
-          <span>Friend: +2 SD</span>
+          <span>{t('referral.friendGet', 'Friend: +2 SD')}</span>
         </div>
         <p className="text-[11px] text-gray-500 font-sans mt-2">
-           * Affiliate Bonus: Plus receive an ongoing 5% cosmic commission for any future purchases your referred soul makes.
+           {t('referral.affiliateBonus', '* Affiliate Bonus: Plus receive an ongoing 5% cosmic commission for any future purchases your referred soul makes.')}
         </p>
       </div>
 

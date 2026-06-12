@@ -67,7 +67,7 @@ export default function CosmicRevealStep({ signs, onContinue }: CosmicRevealStep
                 <p className="font-bold capitalize">{signs.rising}</p>
               </div>
             </div>
-            <span className="text-mystic-purple text-xl">Asc</span>
+            <span className="text-mystic-purple text-xl">{t('onboarding.ascendantShort', 'Asc')}</span>
           </div>
         </div>
       </div>

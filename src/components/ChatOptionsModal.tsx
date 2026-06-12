@@ -39,7 +39,7 @@ export default function ChatOptionsModal({ isOpen, onClose, profileName }: ChatO
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex justify-between items-center p-5 border-b border-white/5">
-            <h3 className="font-display font-bold">{reportMode ? "Report User" : "Chat Options"}</h3>
+            <h3 className="font-display font-bold">{reportMode ? t('chat.reportUser', "Report User") : t('chat.options', "Chat Options")}</h3>
             <button onClick={handleClose} className="p-2 bg-white/5 rounded-full hover:bg-white/10">
               <X className="w-4 h-4 text-gray-300" />
             </button>
@@ -70,7 +70,7 @@ export default function ChatOptionsModal({ isOpen, onClose, profileName }: ChatO
                   className="flex w-full items-center gap-3 p-4 bg-white/5 hover:bg-white/10 active:bg-white/20 transition-colors rounded-xl"
                 >
                   <Trash2 className="w-5 h-5 text-gray-400" />
-                  <span className="font-medium text-white">Unmatch {profileName}</span>
+                  <span className="font-medium text-white">{t('chat.unmatch', 'Unmatch')} {profileName}</span>
                 </motion.button>
                 
                 <motion.button initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}
@@ -78,14 +78,14 @@ export default function ChatOptionsModal({ isOpen, onClose, profileName }: ChatO
                   className="flex w-full items-center gap-3 p-4 bg-red-500/10 hover:bg-red-500/20 active:bg-red-500/30 transition-colors border border-red-500/20 rounded-xl"
                 >
                   <ShieldAlert className="w-5 h-5 text-red-400" />
-                  <span className="font-medium text-red-400">Report / Block</span>
+                  <span className="font-medium text-red-400">{t('chat.reportBlock', 'Report / Block')}</span>
                 </motion.button>
               </AnimatePresence>
             ) : (
               <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="flex flex-col gap-4">
                 <div className="flex items-start gap-3 bg-red-500/10 p-4 rounded-xl border border-red-500/20">
                   <AlertTriangle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
-                  <p className="text-sm text-red-100">Are you sure you want to report this user? This action will permanently block them from contacting you and notify our moderators.</p>
+                  <p className="text-sm text-red-100">{t('chat.reportConfirmInfo', 'Are you sure you want to report this user? This action will permanently block them from contacting you and notify our moderators.')}</p>
                 </div>
                 
                 <select 
@@ -93,11 +93,11 @@ export default function ChatOptionsModal({ isOpen, onClose, profileName }: ChatO
                   value={reportReason}
                   onChange={(e) => setReportReason(e.target.value)}
                 >
-                  <option value="" disabled>Select a reason...</option>
-                  <option value="spam">Spam / Bots</option>
-                  <option value="harassment">Harassment / Bullying</option>
+                  <option value="" disabled>{t('report.selectReason', "Select a reason...")}</option>
+                  <option value="spam">{t('report.spamBots', "Spam / Bots")}</option>
+                  <option value="harassment">{t('report.harassmentBullying', "Harassment / Bullying")}</option>
                   <option value="inappropriate">{t("report.inappropriate", "Inappropriate Content")}</option>
-                  <option value="scam">Scam / Phishing</option>
+                  <option value="scam">{t('report.scamPhish', "Scam / Phishing")}</option>
                   <option value="other">{t("report.other", "Other")}</option>
                 </select>
 
@@ -108,7 +108,7 @@ export default function ChatOptionsModal({ isOpen, onClose, profileName }: ChatO
                     onClick={() => { alert(`User reported for ${reportReason}`); handleClose(); }} 
                     className="w-1/2 p-3 rounded-xl bg-red-500 hover:bg-red-600 disabled:opacity-50 disabled:hover:bg-red-500 text-white font-medium text-sm transition-colors"
                    >
-                     Submit Report
+                     {t('report.submit', "Submit Report")}
                    </button>
                 </div>
               </motion.div>

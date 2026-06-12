@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Badge as BadgeIcon, Check, CheckCheck } from 'lucide-react';
 import Avatar from '../ui/Avatar';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 export interface ChatListRowProps {
   id: string;
@@ -26,6 +27,8 @@ export default function ChatListRow({
   isTyping,
   onClick
 }: ChatListRowProps) {
+  const { t } = useLanguage();
+
   return (
     <motion.div
       onClick={() => onClick(id)}
@@ -54,7 +57,7 @@ export default function ChatListRow({
           {status === 'read' && <CheckCheck className="w-3.5 h-3.5 text-mystic-purple" />}
           
           <p className={`truncate ${unreadCount > 0 ? 'text-white font-medium' : 'text-gray-400'}`}>
-            {isTyping ? <span className="text-mystic-purple animate-pulse">Typing...</span> : lastMessage}
+            {isTyping ? <span className="text-mystic-purple animate-pulse">{t('chat.typing', 'Typing...')}</span> : lastMessage}
           </p>
         </div>
       </div>

@@ -1,20 +1,36 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { ArrowLeft, Bell, Wallet, ShieldClose, HelpCircle, LogOut, Network } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../contexts/LanguageContext';
 import PrivacyToggles from './PrivacyToggles';
 import LanguageSelector from '../LanguageSelector';
+import { requestNotificationPermission } from '../../utils/notifications';
 
 export default function SettingsScreen() {
   const { t } = useLanguage();
   const navigate = useNavigate();
+  const [notifState, setNotifState] = useState<string>('');
+
+  useEffect(() => {
+    if ('Notification' in window) {
+      setNotifState(Notification.permission);
+    }
+  }, []);
 
   const handleLogout = () => {
     localStorage.removeItem('astralUserId');
     navigate('/auth');
   };
 
-  const NavItem = ({ label, icon: Icon, onClick, danger = false }: any) => (
+  const handleNotificationRequest = async () => {
+    const granted = await requestNotificationPermission();
+    setNotifState(granted ? 'granted' : 'denied');
+    if (granted) {
+      alert(t('notif.enabled', 'Notifications enabled against the cosmic background.'));
+    }
+  };
+
+  const NavItem = ({ label, icon: Icon, onClick, danger = false, rightText }: any) => (
     <button onClick={onClick} className={`w-full flex items-center justify-between p-4 bg-[#1a1a24] border border-white/5 rounded-2xl transition-colors ${danger ? 'hover:bg-red-500/10 hover:border-red-500/30' : 'hover:bg-white/5'}`}>
       <div className="flex gap-3 items-center">
         <div className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${danger ? 'bg-red-500/10 text-red-500' : 'bg-white/5 text-gray-400'}`}>
@@ -22,7 +38,10 @@ export default function SettingsScreen() {
         </div>
         <span className={`text-sm font-bold ${danger ? 'text-red-400' : 'text-gray-200'}`}>{label}</span>
       </div>
-      <ArrowLeft className={`w-4 h-4 rotate-180 ${danger ? 'text-red-500/50' : 'text-gray-600'}`} />
+      <div className="flex items-center gap-2">
+        {rightText && <span className="text-[10px] uppercase font-bold text-mystic-purple bg-mystic-purple/10 px-2 py-1 rounded-full">{rightText}</span>}
+        <ArrowLeft className={`w-4 h-4 rotate-180 ${danger ? 'text-red-500/50' : 'text-gray-600'}`} />
+      </div>
     </button>
   );
 
@@ -46,7 +65,7 @@ export default function SettingsScreen() {
            <div className="space-y-2">
               <NavItem onClick={() => navigate('/referrals')} label={t('referral.title', 'Cosmic Connections')} icon={Network} />
               <NavItem onClick={() => navigate('/wallet')} label={t('settings.wallet', 'Vessel Wallet')} icon={Wallet} />
-              <NavItem label={t('settings.notifications', 'Notifications')} icon={Bell} />
+              <NavItem onClick={handleNotificationRequest} label={t('settings.notifications', 'Notifications')} icon={Bell} rightText={notifState === 'granted' ? t('settings.on', 'ON') : ''} />
            </div>
         </div>
 

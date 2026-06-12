@@ -48,7 +48,7 @@ export default function PlanetPlacementsList({ placements }: PlanetPlacementsLis
                 <div>
                    <div className="flex items-center gap-1.5">
                      <span className="font-bold text-sm text-gray-200 capitalize">{getPlanetName(p.planet)}</span>
-                     {p.isRetrograde && <span className="text-[10px] text-red-400 font-black" title="Retrograde">Rx</span>}
+                     {p.isRetrograde && <span className="text-[10px] text-red-400 font-black" title={t('deep.retrograde', 'Retrograde')}>Rx</span>}
                    </div>
                    <div className="text-[11px] text-gray-400 uppercase tracking-wider">
                      {p.degree}

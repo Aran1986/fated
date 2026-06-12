@@ -178,15 +178,15 @@ export default function MatchFeedView({ showOnlyLiked = false }: { showOnlyLiked
                  <label className="text-xs text-gray-400 uppercase font-semibold">{t("feed.sunSign", "Sun Sign Preference")}</label>
                  <select className="w-full mt-2 bg-[#1a1a24] border border-white/10 rounded-xl p-3 text-white appearance-none">
                    <option>{t("feed.anySign", "Any Sign")}</option>
-                   <option>Fire Signs (Aries, Leo, Sag)</option>
-                   <option>Water Signs (Cancer, Scorpio, Pisces)</option>
-                   <option>Earth Signs (Taurus, Virgo, Capricorn)</option>
-                   <option>Air Signs (Gemini, Libra, Aquarius)</option>
+                   <option>{t('feed.fireSigns', 'Fire Signs (Aries, Leo, Sag)')}</option>
+                   <option>{t('feed.waterSigns', 'Water Signs (Cancer, Scorpio, Pisces)')}</option>
+                   <option>{t('feed.earthSigns', 'Earth Signs (Taurus, Virgo, Capricorn)')}</option>
+                   <option>{t('feed.airSigns', 'Air Signs (Gemini, Libra, Aquarius)')}</option>
                  </select>
                </div>
              </div>
              <button onClick={() => setIsFilterModalOpen(false)} className="w-full mt-8 bg-mystic-purple text-white font-medium py-3.5 rounded-xl shadow-[0_0_20px_rgba(157,78,221,0.3)]">
-               Apply Cosmic Filter
+               {t('feed.apply', "Apply Cosmic Filter")}
              </button>
            </motion.div>
         </div>
@@ -205,7 +205,7 @@ export default function MatchFeedView({ showOnlyLiked = false }: { showOnlyLiked
                   <Flame className="w-8 h-8 text-white fill-current" />
                 </div>
                 <h2 className="font-display font-bold text-2xl mb-2 text-transparent bg-clip-text bg-gradient-to-br from-cosmic-gold to-white relative">{t("premium.title", "Astral Premium")}</h2>
-                <p className="text-gray-300 text-sm mb-6 max-w-[280px] mx-auto">Unlock your secret admirers, get infinite daily tarots, and see advanced planetary transits.</p>
+                <p className="text-gray-300 text-sm mb-6 max-w-[280px] mx-auto">{t("premium.desc", "Unlock your secret admirers, get infinite daily tarots, and see advanced planetary transits.")}</p>
               </div>
 
               <div className="flex flex-col gap-3 px-6 pb-8">
@@ -214,9 +214,9 @@ export default function MatchFeedView({ showOnlyLiked = false }: { showOnlyLiked
                     <h3 className="font-display font-bold text-lg">{t("premium.mortal", "Mortal Tier")}</h3>
                     <p className="text-xs text-gray-400 mt-1">{t("premium.basic", "Basic cosmic alignments")}</p>
                     <div className="mt-4 space-y-2">
-                       <p className="text-xs text-gray-300 flex items-center gap-2"><span className="text-emerald-400">✓</span> 3 Matches per day</p>
-                       <p className="text-xs text-gray-300 flex items-center gap-2"><span className="text-emerald-400">✓</span> Daily Horoscopes</p>
-                       <p className="text-xs text-gray-500 flex items-center gap-2"><span>✕</span> Hidden Admirers</p>
+                       <p className="text-xs text-gray-300 flex items-center gap-2"><span className="text-emerald-400">✓</span> {t("premium.feat.matches", "3 Matches per day")}</p>
+                       <p className="text-xs text-gray-300 flex items-center gap-2"><span className="text-emerald-400">✓</span> {t("premium.feat.horoscopes", "Daily Horoscopes")}</p>
+                       <p className="text-xs text-gray-500 flex items-center gap-2"><span>✕</span> {t("premium.feat.hidden", "Hidden Admirers")}</p>
                     </div>
                     <div className="mt-4 text-right">
                        <span className="font-bold text-lg">{t("premium.free", "Free")}</span>
@@ -227,16 +227,16 @@ export default function MatchFeedView({ showOnlyLiked = false }: { showOnlyLiked
                  <div className="bg-mystic-purple/10 border border-mystic-purple/50 p-4 rounded-2xl relative shadow-[0_0_20px_rgba(157,78,221,0.15)]">
                     <div className="absolute top-0 right-0 bg-mystic-purple text-white text-[10px] font-bold px-3 py-1 rounded-bl-xl rounded-tr-xl uppercase tracking-widest">{t("premium.popular", "Most Popular")}</div>
                     <h3 className="font-display font-bold text-lg text-mystic-purple">{t("premium.cosmic", "Cosmic Tier")}</h3>
-                    <p className="text-xs text-gray-400 mt-1">Unlock the universe's full potential</p>
+                    <p className="text-xs text-gray-400 mt-1">{t("premium.cosmicDesc", "Unlock the universe's full potential")}</p>
                     <div className="mt-4 space-y-2">
-                       <p className="text-xs text-gray-200 flex items-center gap-2"><span className="text-cosmic-gold font-bold">✓</span> Infinite Matches</p>
-                       <p className="text-xs text-gray-200 flex items-center gap-2"><span className="text-cosmic-gold font-bold">✓</span> See Who Likes You</p>
-                       <p className="text-xs text-gray-200 flex items-center gap-2"><span className="text-cosmic-gold font-bold">✓</span> Advanced Transit Charts</p>
+                       <p className="text-xs text-gray-200 flex items-center gap-2"><span className="text-cosmic-gold font-bold">✓</span> {t("premium.feat.infinite", "Infinite Matches")}</p>
+                       <p className="text-xs text-gray-200 flex items-center gap-2"><span className="text-cosmic-gold font-bold">✓</span> {t("premium.feat.seeLikes", "See Who Likes You")}</p>
+                       <p className="text-xs text-gray-200 flex items-center gap-2"><span className="text-cosmic-gold font-bold">✓</span> {t("premium.feat.advanced", "Advanced Transit Charts")}</p>
                     </div>
                     <div className="mt-4 flex justify-between items-end">
                        <div className="text-left">
-                         <p className="text-[10px] text-gray-400 line-through">$19.99/mo</p>
-                         <p className="font-bold text-2xl text-cosmic-gold">$9.99<span className="text-xs text-gray-400 font-normal">/mo</span></p>
+                         <p className="text-[10px] text-gray-400 line-through">{t("premium.price.old", "$19.99/mo")}</p>
+                         <p className="font-bold text-2xl text-cosmic-gold">{t("premium.price.new", "$9.99")}<span className="text-xs text-gray-400 font-normal">{t("premium.price.mo", "/mo")}</span></p>
                        </div>
                        <button 
                         onClick={() => {
@@ -245,7 +245,7 @@ export default function MatchFeedView({ showOnlyLiked = false }: { showOnlyLiked
                         }}
                         className="bg-gradient-to-r from-cosmic-gold to-mystic-purple text-white font-bold text-xs uppercase tracking-widest py-2 px-4 rounded-xl hover:scale-105 transition-transform"
                        >
-                         Upgrade Now
+                         {t('premium.upgrade', "Upgrade Now")}
                        </button>
                     </div>
                  </div>

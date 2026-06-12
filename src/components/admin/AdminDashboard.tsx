@@ -55,10 +55,10 @@ export default function AdminDashboard() {
          </p>
       </div>
 
-      <h3 className="font-bold text-gray-300 mb-4">Pending Requests ({pendingBounties.length})</h3>
+      <h3 className="font-bold text-gray-300 mb-4">{t('admin.pendingTitle', 'Pending Requests')} ({pendingBounties.length})</h3>
       <div className="space-y-4 mb-8">
          {pendingBounties.length === 0 ? (
-           <div className="text-gray-500 text-sm italic">No pending requests right now.</div>
+           <div className="text-gray-500 text-sm italic">{t('admin.noPending', 'No pending requests right now.')}</div>
          ) : (
            pendingBounties.map(b => (
              <div key={b.id} className="bg-[#1a1a24] border border-white/10 p-4 rounded-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
@@ -70,15 +70,15 @@ export default function AdminDashboard() {
                          Type: <span className="text-white">{b.type.replace('_', ' ')}</span> &nbsp;|&nbsp; 
                          Reward: <span className="text-cosmic-gold">+{b.reward} SD</span>
                       </div>
-                      <div className="text-[9px] text-gray-600 mt-1">User: {b.userId}</div>
+                      <div className="text-[9px] text-gray-600 mt-1">{t('admin.userLabel', 'User:')} {b.userId}</div>
                    </div>
                 </div>
                 <div className="flex gap-2 w-full sm:w-auto">
                    <button onClick={() => processBounty(b.id, 'approve')} className="flex-1 sm:flex-none flex items-center justify-center gap-1 bg-green-500/20 hover:bg-green-500/30 text-green-400 text-xs font-bold py-2 px-4 rounded-xl transition-colors">
-                      <Check className="w-4 h-4"/> Approve
+                      <Check className="w-4 h-4"/> {t('admin.approve', 'Approve')}
                    </button>
                    <button onClick={() => processBounty(b.id, 'reject')} className="flex-1 sm:flex-none flex items-center justify-center gap-1 bg-red-500/20 hover:bg-red-500/30 text-red-400 text-xs font-bold py-2 px-4 rounded-xl transition-colors">
-                      <X className="w-4 h-4"/> Reject
+                      <X className="w-4 h-4"/> {t('admin.reject', 'Reject')}
                    </button>
                 </div>
              </div>
