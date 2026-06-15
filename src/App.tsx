@@ -21,7 +21,6 @@ import AdminDashboard from './components/admin/AdminDashboard';
 import AIChatInvite from './components/onboarding/AIChatInvite';
 import CelebrityInvite from './components/onboarding/CelebrityInvite';
 import { LanguageProvider } from './contexts/LanguageContext';
-import GlobalLanguageSwitch from './components/GlobalLanguageSwitch';
 import NotificationManager from './components/NotificationManager';
 
 function AppContent() {
@@ -32,7 +31,6 @@ function AppContent() {
   return (
     <MainLayout showTopHeader={!hideNavs} showBottomTabs={!hideNavs}>
       <NotificationManager />
-      <GlobalLanguageSwitch />
       <Routes>
         <Route path="/" element={<Navigate to="/auth" replace />} />
         <Route path="/auth" element={<AuthScreen />} />

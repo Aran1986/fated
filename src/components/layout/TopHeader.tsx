@@ -5,7 +5,7 @@ import LanguageDropdown from '../ui/LanguageDropdown';
 
 export default function TopHeader() {
   return (
-    <div className="fixed top-0 inset-x-0 h-16 z-50 bg-[#1a1a24]/80 backdrop-blur-md border-b border-white/5 grid grid-cols-3 items-center px-4 max-w-md mx-auto">
+    <div className="fixed top-0 inset-x-0 h-16 z-50 bg-[#1a1a24]/80 backdrop-blur-md border-b border-white/5 grid grid-cols-3 items-center px-4 max-w-md mx-auto" style={{ direction: 'ltr' }}>
       <div className="flex items-center justify-start">
         <LanguageDropdown />
       </div>

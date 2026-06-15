@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../contexts/LanguageContext';
 import StardustPackages from './StardustPackages';
 import TransactionHistory from './TransactionHistory';
+import LanguageDropdown from '../ui/LanguageDropdown';
 
 export default function WalletDashboard() {
   const { t } = useLanguage();
@@ -23,9 +24,12 @@ export default function WalletDashboard() {
       <div className="absolute top-0 right-0 w-64 h-64 bg-cosmic-gold/10 blur-[100px] pointer-events-none rounded-full" />
       
       <div className="relative z-10 w-full max-w-2xl mx-auto">
-        <button onClick={() => navigate(-1)} className="mb-4 w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors">
-          <ArrowLeft className="w-5 h-5" />
-        </button>
+        <div className="w-full mb-4" style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', direction: 'ltr' }}>
+          <LanguageDropdown />
+          <button onClick={() => navigate(-1)} className="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors">
+            <ArrowLeft className="w-5 h-5 text-gray-400" />
+          </button>
+        </div>
 
         <h1 className="font-display font-bold text-2xl mb-1">{t('wallet.title', 'Vessel')}</h1>
         <p className="text-xs text-gray-400 mb-6 font-serif">{t('wallet.subtitle', 'Manage your stardust reserves to empower cosmic interactions.')}</p>

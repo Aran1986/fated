@@ -30,6 +30,7 @@ export default function MatchFeedView({ showOnlyLiked = false }: { showOnlyLiked
   const [isFilterModalOpen, setIsFilterModalOpen] = useState(false);
   const [isPremiumModalOpen, setIsPremiumModalOpen] = useState(false);
   const [hasPremium, setHasPremium] = useState(false);
+  const [feedType, setFeedType] = useState<'social' | 'matches'>('social');
 
   useEffect(() => {
     fetch('/api/matches').then(res => res.json()).then(data => {
@@ -83,7 +84,37 @@ export default function MatchFeedView({ showOnlyLiked = false }: { showOnlyLiked
 
       {!showOnlyLiked && (
         <section className="px-4">
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center justify-between mb-2">
+            <h2 className="font-display font-bold text-sm uppercase tracking-widest text-gray-400">{t('feed.stories', 'Cosmic Stories')}</h2>
+          </div>
+          
+          <div className="flex gap-4 overflow-x-auto pb-4 snap-x hide-scrollbar">
+            {/* Self Add Story */}
+            <motion.div 
+              className="relative w-16 h-16 flex-shrink-0 snap-center rounded-full overflow-hidden border-2 border-dashed border-white/20 flex flex-col items-center justify-center cursor-pointer hover:bg-white/5 transition-colors"
+              onClick={() => alert("Add story feature coming soon!")}
+            >
+              <span className="text-2xl font-light text-gray-400">+</span>
+            </motion.div>
+            
+            {[1, 2, 3, 4, 5].map((i) => (
+              <motion.div 
+                key={i} 
+                className="relative w-16 h-16 flex-shrink-0 snap-center rounded-full overflow-hidden border-[3px] border-mystic-purple/80 cursor-pointer p-[2px]"
+                onClick={() => alert("Viewing story...")}
+              >
+                <div className="w-full h-full rounded-full overflow-hidden">
+                  <img src={`https://images.unsplash.com/photo-${1500000000000 + i}?w=150&h=150&fit=crop&q=60`} alt="Story" className="w-full h-full object-cover" loading="lazy" />
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {!showOnlyLiked && (
+        <section className="px-4">
+          <div className="flex items-center justify-between mb-4 mt-2">
             <h2 className="font-display font-bold text-sm uppercase tracking-widest text-gray-400">{t('feed.admirers', 'Secret Admirers')}</h2>
             <span className="text-xs bg-mystic-purple/20 text-mystic-purple px-2 py-1 rounded-full font-bold">{likes.length} {t('feed.new', 'New')}</span>
           </div>
@@ -93,20 +124,20 @@ export default function MatchFeedView({ showOnlyLiked = false }: { showOnlyLiked
               <motion.div 
                 initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: i * 0.1 }}
                 key={like.id} 
-                className="relative w-20 h-20 flex-shrink-0 snap-center rounded-full overflow-hidden border-2 border-mystic-purple/30 group cursor-pointer"
+                className="relative w-16 h-16 flex-shrink-0 snap-center rounded-full overflow-hidden border-2 border-mystic-purple/30 group cursor-pointer"
                 onClick={() => handleSecretAdmirerClick(like.id)}
               >
-                <img src={like.blurred_url} alt="Blurred admirer" className={`w-full h-full object-cover transition-transform duration-700 ${like.locked ? 'opacity-80 blur-[4px]' : 'opacity-100 group-hover:scale-110'}`} />
+                <img src={like.blurred_url} alt="Blurred admirer" className={`w-full h-full object-cover transition-transform duration-700 ${like.locked ? 'opacity-80 blur-[4px]' : 'opacity-100 group-hover:scale-110'}`} loading="lazy" />
                 {like.locked && (
                   <div className="absolute inset-0 bg-astral-dark/40 flex items-center justify-center">
-                    <Lock className="w-4 h-4 text-white drop-shadow-md" />
+                    <Lock className="w-3 h-3 text-white drop-shadow-md" />
                   </div>
                 )}
               </motion.div>
             ))}
             {!hasPremium && (
-              <div onClick={() => setIsPremiumModalOpen(true)} className="w-20 h-20 flex-shrink-0 flex items-center justify-center rounded-full border border-dashed border-white/20 text-[10px] uppercase text-center text-gray-500 font-medium cursor-pointer hover:bg-white/5 transition-colors">
-                {t('feed.unlock', 'Unlock More')}
+              <div onClick={() => setIsPremiumModalOpen(true)} className="w-16 h-16 flex-shrink-0 flex items-center justify-center rounded-full border border-dashed border-white/20 text-[9px] uppercase text-center text-gray-500 font-medium cursor-pointer hover:bg-white/5 transition-colors">
+                {t('feed.unlock', 'Unlock')}
               </div>
             )}
           </div>
@@ -114,7 +145,12 @@ export default function MatchFeedView({ showOnlyLiked = false }: { showOnlyLiked
       )}
 
       <section className="px-4">
-        {!showOnlyLiked && <h2 className="font-display font-bold text-2xl mb-6">{t('feed.alignments', 'Cosmic Alignments')}</h2>}
+        {!showOnlyLiked && (
+          <div className="flex gap-2 p-1 bg-white/5 rounded-full mb-6 w-full mt-4">
+            <button onClick={() => setFeedType('social')} className={`flex-1 text-sm font-medium py-2 rounded-full transition-all ${feedType === 'social' ? 'bg-mystic-purple text-white shadow-md' : 'text-gray-400 hover:text-white'}`}>{t('feed.social', 'Social')}</button>
+            <button onClick={() => setFeedType('matches')} className={`flex-1 text-sm font-medium py-2 rounded-full transition-all ${feedType === 'matches' ? 'bg-mystic-purple text-white shadow-md' : 'text-gray-400 hover:text-white'}`}>{t('feed.matches_tab', 'Matches')}</button>
+          </div>
+        )}
         
         {showOnlyLiked && matches.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 text-center px-4">
@@ -128,7 +164,44 @@ export default function MatchFeedView({ showOnlyLiked = false }: { showOnlyLiked
         ) : (
         <div className="space-y-6">
           <AnimatePresence>
-            {matches.map((match, i) => (
+            {!showOnlyLiked && feedType === 'social' && (
+              <>
+                <motion.div className="bg-[#1a1a24] rounded-2xl p-4 border border-white/5 shadow-md mb-6">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-10 h-10 rounded-full bg-mystic-purple/20 flex items-center justify-center font-bold text-mystic-purple border border-mystic-purple/30">M</div>
+                    <div>
+                      <h4 className="font-bold text-sm">Mystic Luna</h4>
+                      <p className="text-[10px] text-gray-400">12 mins ago • California</p>
+                    </div>
+                  </div>
+                  <p className="text-sm text-gray-300 mb-3">The lunar eclipse tonight is going to heavily influence our communication sectors. Make sure to ground yourself today! 🌕✨</p>
+                  <div className="rounded-xl overflow-hidden h-40 bg-black mb-3">
+                    <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=500&q=70" alt="Post" className="w-full h-full object-cover opacity-80" loading="lazy" />
+                  </div>
+                  <div className="flex gap-4 text-gray-400 text-xs font-semibold">
+                    <button className="flex items-center gap-1.5 hover:text-mystic-purple transition-colors"><Flame className="w-4 h-4" /> 142</button>
+                    <button className="flex items-center gap-1.5 hover:text-mystic-purple transition-colors"><MessageCircle className="w-4 h-4" /> 28</button>
+                  </div>
+                </motion.div>
+                
+                <motion.div className="bg-[#1a1a24] rounded-2xl p-4 border border-white/5 shadow-md mt-6">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-10 h-10 rounded-full bg-cosmic-gold/20 flex items-center justify-center font-bold text-cosmic-gold border border-cosmic-gold/30">K</div>
+                    <div>
+                      <h4 className="font-bold text-sm">Kai</h4>
+                      <p className="text-[10px] text-gray-400">1 hour ago • New York</p>
+                    </div>
+                  </div>
+                  <p className="text-sm text-gray-300 mb-3">Anyone else feeling the retrograde deeply or is it just me? Could use some matcha and good vibes. 🍵</p>
+                  <div className="flex gap-4 text-gray-400 text-xs font-semibold">
+                    <button className="flex items-center gap-1.5 hover:text-cosmic-gold transition-colors"><Flame className="w-4 h-4" /> 55</button>
+                    <button className="flex items-center gap-1.5 hover:text-cosmic-gold transition-colors"><MessageCircle className="w-4 h-4" /> 12</button>
+                  </div>
+                </motion.div>
+              </>
+            )}
+
+            {(showOnlyLiked || feedType === 'matches') && matches.map((match, i) => (
               <MatchCard 
                 key={match.id}
                 match={match}

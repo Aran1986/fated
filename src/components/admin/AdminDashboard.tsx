@@ -1,8 +1,9 @@
 import { useLanguage } from '../../contexts/LanguageContext';
 import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
-import { ShieldAlert, Check, X, Link2, Youtube, Instagram } from 'lucide-react';
+import { ShieldAlert, Check, X, Link2, Youtube, Instagram, ArrowLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import LanguageDropdown from '../ui/LanguageDropdown';
 
 export default function AdminDashboard() {
   const { t } = useLanguage();
@@ -40,12 +41,17 @@ export default function AdminDashboard() {
 
   return (
     <div className="flex flex-col h-full bg-black text-white p-6 overflow-y-auto w-full max-w-2xl mx-auto">
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex flex-col mb-8">
+        <div className="w-full mb-2" style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', direction: 'ltr' }}>
+          <LanguageDropdown />
+          <button onClick={() => navigate(-1)} className="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors">
+            <ArrowLeft className="w-5 h-5 text-gray-400" />
+          </button>
+        </div>
         <h1 className="text-2xl font-display font-bold flex items-center gap-2">
           <ShieldAlert className="w-6 h-6 text-red-500" />
           Admin Ops Center
         </h1>
-        <button onClick={() => navigate(-1)} className="text-gray-400">{t("admin.exit", "Exit")}</button>
       </div>
 
       <div className="bg-red-500/10 border border-red-500/20 p-4 rounded-xl mb-8">

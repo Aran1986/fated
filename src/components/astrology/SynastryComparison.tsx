@@ -14,20 +14,30 @@ export default function SynastryComparison() {
 
   // Debounced Search
   useEffect(() => {
+    const controller = new AbortController();
     const timer = setTimeout(() => {
-      if (partnerName.length > 1 && !partnerImage) {
-        fetch('/api/cosmos/crush/search', {
+      if (partnerName.length >= 2 && !partnerImage) {
+        fetch('/api/autocomplete/celebrity', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ query: partnerName })
+          body: JSON.stringify({ query: partnerName }),
+          signal: controller.signal
         }).then(res => res.json()).then(data => {
             if (data.results) setSuggestions(data.results);
+        }).catch(err => {
+            if (err.name !== 'AbortError') {
+                console.error("Search error", err);
+                setSuggestions([]);
+            }
         });
       } else {
         setSuggestions([]);
       }
     }, 400);
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
   }, [partnerName, partnerImage]);
 
   const selectSuggestion = (sug: any) => {
@@ -40,19 +50,6 @@ export default function SynastryComparison() {
   const handleDobChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newDob = e.target.value;
     setPartnerDob(newDob);
-    
-    // Auto query by dob
-    if (newDob && !partnerImage) {
-       fetch('/api/cosmos/crush/search', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ dob: newDob })
-       }).then(res => res.json()).then(data => {
-           if (data.results && data.results.length > 0) {
-               setSuggestions(data.results);
-           }
-       });
-    }
   };
 
   const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {

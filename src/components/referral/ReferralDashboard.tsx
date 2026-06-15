@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { Sparkles, Copy, CheckCircle, Share2, Globe } from 'lucide-react';
+import { Sparkles, Copy, CheckCircle, Share2, Globe, ArrowLeft } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import SocialBountyDisplay from './SocialBountyDisplay';
+import LanguageDropdown from '../ui/LanguageDropdown';
 
 export default function ReferralDashboard() {
   const { t } = useLanguage();
@@ -45,13 +46,16 @@ export default function ReferralDashboard() {
 
   return (
     <div className="flex flex-col h-full bg-black text-white p-6 overflow-y-auto">
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex flex-col mb-8">
+        <div className="w-full mb-2" style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', direction: 'ltr' }}>
+          <LanguageDropdown />
+          <button onClick={() => navigate(-1)} className="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors">
+            <ArrowLeft className="w-5 h-5 text-gray-400" />
+          </button>
+        </div>
         <h1 className="text-2xl font-display font-bold">
           {t('referral.title', 'Cosmic Connections')}
         </h1>
-        <button onClick={() => navigate(-1)} className="text-gray-400">
-          {t('wallet.back', 'Back')}
-        </button>
       </div>
 
       <div className="bg-mystic-purple/10 border border-mystic-purple/20 rounded-2xl p-6 mb-8 text-center">

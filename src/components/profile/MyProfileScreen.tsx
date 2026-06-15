@@ -5,10 +5,9 @@ import { useLanguage } from '../../contexts/LanguageContext';
 import ProfileGalleryEditor from './ProfileGalleryEditor';
 import BioEditForm from './BioEditForm';
 import ProfileStatistics from './ProfileStatistics';
-import LanguageSelector from '../LanguageSelector';
 
 export default function MyProfileScreen() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const navigate = useNavigate();
   
   const getZodiac = (sign: string) => sign ? t(`zodiac.${sign.toLowerCase()}`, sign) : '';
@@ -43,8 +42,8 @@ export default function MyProfileScreen() {
 
   return (
     <div className="min-h-screen flex flex-col p-6 space-y-6 pb-24 overflow-y-auto relative">
-      <div className="flex justify-between items-center mb-2">
-        <h1 className="font-display font-bold text-2xl">{t('profile.title', 'My Profile')}</h1>
+      <div className="flex justify-between items-center mb-2" style={{ direction: 'ltr' }}>
+        <h1 className="font-display font-bold text-2xl" style={{ direction: locale === 'fa' || locale === 'ar' ? 'rtl' : 'ltr' }}>{t('profile.title', 'My Profile')}</h1>
         <div className="flex items-center gap-2">
           <button onClick={() => navigate('/settings')} className="p-2 bg-white/5 rounded-full hover:bg-white/10 transition-colors">
             <Settings className="w-5 h-5 text-gray-400" />

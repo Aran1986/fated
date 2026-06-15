@@ -59,7 +59,7 @@ function CalendarTab() {
     fetch('/api/chart/calendar', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userId, locale })
+      body: JSON.stringify({ userId, locale, dateOfBirth: localStorage.getItem('astralDOB') || undefined })
     }).then(res => res.json()).then(data => setCalendarData(data.data));
   }, [locale]);
 
@@ -116,8 +116,9 @@ function DeepChartTab() {
   ];
 
   const samplePlacements: Placement[] = [
-    { planet: 'Sun', sign: 'Taurus', house: 1, degree: '12° 44\'' },
-    { planet: 'Moon', sign: 'Cancer', house: 3, degree: '04° 11\'' },
+    { planet: 'Sun', sign: (localStorage.getItem('astralSunSign') || 'Taurus').replace(/^\w/, c => c.toUpperCase()), house: 1, degree: '12° 44\'' },
+    { planet: 'Moon', sign: (localStorage.getItem('astralMoonSign') || 'Cancer').replace(/^\w/, c => c.toUpperCase()), house: 3, degree: '04° 11\'' },
+    { planet: 'Ascendant', sign: (localStorage.getItem('astralRisingSign') || 'Leo').replace(/^\w/, c => c.toUpperCase()), house: 1, degree: '00° 00\'' },
     { planet: 'Mercury', sign: 'Gemini', house: 2, degree: '29° 52\'' },
     { planet: 'Venus', sign: 'Aries', house: 12, degree: '18° 03\'', isRetrograde: true },
     { planet: 'Mars', sign: 'Leo', house: 4, degree: '01° 22\'' },
@@ -272,24 +273,12 @@ function OracleTab() {
         return;
       }
       
-      const reader = res.body?.getReader();
-      const decoder = new TextDecoder("utf-8");
-      
-      if (reader) {
-         let done = false;
-         while (!done) {
-            const { value, done: doneReading } = await reader.read();
-            done = doneReading;
-            if (value) {
-               const chunkValue = decoder.decode(value, { stream: true });
-               setMessages(p => {
-                  const newM = [...p];
-                  newM[newM.length - 1].text += chunkValue;
-                  return newM;
-               });
-            }
-         }
-      }
+      const data = await res.json();
+      setMessages(p => {
+         const newM = [...p];
+         newM[newM.length - 1].text = data.response || "No response";
+         return newM;
+      });
     } catch {}
     setIsTyping(false);
   };

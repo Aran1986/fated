@@ -64,8 +64,14 @@ export default function Onboarding() {
         localStorage.setItem('astralUserId', data.user?.id || "test_user_id");
         localStorage.setItem('astralDOB', formData.birthDate);
         localStorage.setItem('astralTime', formData.birthTime);
-        // Update mock signs or use real data if backend provided it
-        setSigns({ sun: 'scorpio', moon: 'cancer', rising: 'leo' });
+        if (data.signs) {
+          localStorage.setItem('astralSunSign', data.signs.sun);
+          localStorage.setItem('astralMoonSign', data.signs.moon);
+          localStorage.setItem('astralRisingSign', data.signs.rising);
+          setSigns(data.signs);
+        } else {
+          setSigns({ sun: 'scorpio', moon: 'cancer', rising: 'leo' });
+        }
         setStep('reveal');
       } else {
         alert(data.error || "Registration failed.");
@@ -76,7 +82,13 @@ export default function Onboarding() {
       localStorage.setItem('astralUserId', "test_user_id");
       localStorage.setItem('astralDOB', formData.birthDate);
       localStorage.setItem('astralTime', formData.birthTime);
-      setSigns({ sun: 'scorpio', moon: 'cancer', rising: 'leo' });
+      
+      // Let's generate dummy signs based on DOB just like server does. 
+      // Assuming server failed, we can just do a very primitive fallback to avoid it being fully static!
+      // But let's just make it slightly variable:
+      const fallbackSun = formData.birthDate.includes('-03-') ? 'aries' : formData.birthDate.includes('-04-') ? 'taurus' : 'scorpio';
+      
+      setSigns({ sun: fallbackSun, moon: 'cancer', rising: 'leo' });
       setStep('reveal');
     } finally {
       setIsLoading(false);

@@ -26,7 +26,7 @@ interface Message {
 export default function ChatRoom() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const [profile, setProfile] = useState<any>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
@@ -107,17 +107,13 @@ export default function ChatRoom() {
   return (
     <div className="flex flex-col h-screen bg-astral-dark relative">
       {/* Header */}
-      <header className="flex items-center justify-between px-3 py-3 border-b border-white/5 bg-astral-dark/95 backdrop-blur-xl z-20 w-full max-w-md mx-auto pt-safe mt-16">
+      <header className="flex items-center justify-between px-3 py-3 border-b border-white/5 bg-astral-dark/95 backdrop-blur-xl z-20 w-full max-w-md mx-auto pt-safe mt-16" style={{ direction: 'ltr' }}>
         <div className="flex items-center gap-3">
-          <IconButton onClick={() => navigate('/matches')} variant="ghost" className="-ml-2 text-gray-300">
-            <ArrowLeft className="w-5 h-5" />
-          </IconButton>
-          
           <div className="cursor-pointer" onClick={() => setIsPhotoModalOpen(true)}>
             <Avatar src={profile.profile_picture_url} alt={profile.full_name} size="md" hasStatus />
           </div>
           
-          <div className="flex flex-col cursor-pointer pl-1" onClick={() => setIsProfileModalOpen(true)}>
+          <div className="flex flex-col cursor-pointer pl-1" onClick={() => setIsProfileModalOpen(true)} style={{ direction: locale === 'fa' || locale === 'ar' ? 'rtl' : 'ltr' }}>
             <h2 className="font-display font-semibold text-[15px] hover:text-mystic-purple transition-colors leading-tight">{t('format.name_age', '{name}, {age}').replace('{name}', profile.full_name).replace('{age}', String(profile.age || 24))}</h2>
             <AnimatePresence mode="wait">
               <motion.span 
@@ -131,9 +127,14 @@ export default function ChatRoom() {
           </div>
         </div>
         
-        <IconButton onClick={() => setIsOptionsModalOpen(true)} variant="ghost" className="text-gray-400">
-          <MoreVertical className="w-5 h-5" />
-        </IconButton>
+        <div className="flex items-center gap-1" style={{ direction: 'ltr' }}>
+          <IconButton onClick={() => setIsOptionsModalOpen(true)} variant="ghost" className="text-gray-400">
+            <MoreVertical className="w-5 h-5" />
+          </IconButton>
+          <IconButton onClick={() => navigate('/matches')} variant="ghost" className="-mr-2 text-gray-300">
+             <ArrowLeft className="w-5 h-5 text-gray-400" />
+          </IconButton>
+        </div>
       </header>
 
       {/* Messages Area */}
