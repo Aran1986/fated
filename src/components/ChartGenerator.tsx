@@ -234,19 +234,108 @@ function deduplicateClientResponse(text: string): string {
 
 function OracleTab() {
   const { locale, t } = useLanguage();
-  const [messages, setMessages] = useState<{role: 'user'|'oracle', text: string}[]>([
-    { role: 'oracle', text: "Welcome, seeker. I have analyzed your planetary transits. What guidance do you seek today regarding love, destiny, or your shadow work?" }
-  ]);
+  const [messages, setMessages] = useState<{role: 'user'|'oracle', text: string, type?: 'question' | 'normal', payload?: any}[]>([]);
   const [input, setInput] = useState("");
-  const [isTyping, setIsTyping] = useState(false);
+  const [isTyping, setIsTyping] = useState(true);
   const endRef = useRef<HTMLDivElement>(null);
+  
+  useEffect(() => {
+    // Initial connect sequence
+    const initConnect = async () => {
+      try {
+        const userId = localStorage.getItem('astralUserId') || 'anonymous';
+        const res = await fetch(`/api/oracle/connect?lang=${locale}&userId=${userId}`);
+        const data = await res.json();
+        
+        setIsTyping(false);
+        if (data.question) {
+           setMessages([{
+             role: 'oracle', 
+             text: data.message, 
+             type: 'question', 
+             payload: data.question 
+           }]);
+        } else {
+           setMessages([{
+             role: 'oracle', 
+             text: data.message || "Welcome, seeker. I have analyzed your planetary transits. What guidance do you seek today?", 
+             type: 'normal' 
+           }]);
+        }
+      } catch (err) {
+        setIsTyping(false);
+        setMessages([{
+          role: 'oracle', 
+          text: "The stars are silent right now. Try again later.", 
+          type: 'normal' 
+        }]);
+      }
+    };
+    initConnect();
+  }, [locale]);
 
-  const initialWelcome = t('oracle.welcome', "Welcome, seeker. I have analyzed your planetary transits. What guidance do you seek today regarding love, destiny, or your shadow work?");
+  const sendQuestionAnswer = async (score: number, question: any) => {
+    // Optimistic UI update
+    setMessages(p => {
+       const newM = [...p];
+       const opt = question.options.find((o:any) => o.score === score);
+       newM.push({ role: 'user', text: opt?.label || String(score), type: 'normal' });
+       newM.push({ role: 'oracle', text: '', type: 'normal' });
+       return newM;
+    });
+    setIsTyping(true);
+    
+    // In actual implementation, we might submit this answer to a separate endpoint
+    // specifically for oracle chat. We can reuse /api/crush/personality-match kinda,
+    // or just let the AI acknowledge it. 
+    // Here we'll just send it as text back to /api/oracle/chat with hidden context.
+    try {
+      const res = await fetch('/api/oracle/chat', {
+        method: 'POST',
+        headers: { 
+           'Content-Type': 'application/json',
+           'user_locale': locale
+        },
+        body: JSON.stringify({ 
+          message: `I answered the cosmic attunement question. (Score: ${score}, Core: ${question.question_core_id}, Variant: ${question.variant_id}) Now, let's begin my reading.`, 
+          userId: localStorage.getItem('astralUserId'), 
+          userLocale: locale 
+        })
+      });
+      // Record directly to Oracle's answer endpoint
+      fetch('/api/oracle/answer', {
+         method: 'POST',
+         headers: { 'Content-Type': 'application/json' },
+         body: JSON.stringify({
+            userId: localStorage.getItem('astralUserId'),
+            question_core_id: question.question_core_id,
+            variant_id: question.variant_id,
+            selected_score: score,
+            response_latency_ms: 1000,
+            device_battery_pct: 100
+         })
+      });
+
+      const data = await res.json();
+      setMessages(p => {
+         const newM = [...p];
+         newM[newM.length - 1].text = data.response || "Vibrations aligned. Ask me anything.";
+         return newM;
+      });
+    } catch {
+       setMessages(p => {
+         const newM = [...p];
+         newM[newM.length - 1].text = "A cosmic disruption occurred.";
+         return newM;
+      });
+    }
+    setIsTyping(false);
+  };
 
   const sendMessage = async () => {
     if (!input.trim()) return;
     const userMessage = input.trim();
-    setMessages(p => [...p, { role: 'user', text: userMessage }, { role: 'oracle', text: '' }]);
+    setMessages(p => [...p, { role: 'user', text: userMessage, type: 'normal' }, { role: 'oracle', text: '', type: 'normal' }]);
     setInput("");
     setIsTyping(true);
 
@@ -292,12 +381,29 @@ function OracleTab() {
        <div className="flex-1 overflow-y-auto mb-4 space-y-4 pr-2">
          {messages.map((m, i) => {
            const isLastMessage = i === messages.length - 1;
-           const rawText = (i === 0 && m.role === 'oracle') ? initialWelcome : m.text;
-           const textToShow = (m.role === 'oracle' && (!isTyping || !isLastMessage)) ? deduplicateClientResponse(rawText) : rawText;
+           const textToShow = (m.role === 'oracle' && (!isTyping || !isLastMessage)) ? deduplicateClientResponse(m.text) : m.text;
            return (
              <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                <div className={`p-3 rounded-2xl max-w-[85%] text-sm ${m.role === 'user' ? 'bg-mystic-purple text-white shadow-md rounded-br-sm' : 'bg-white/10 text-gray-200 border border-white/5 shadow-sm rounded-bl-sm font-serif'}`}>
-                   {textToShow}
+                <div className="flex flex-col gap-2 max-w-[85%]">
+                  <div className={`p-3 rounded-2xl text-sm ${m.role === 'user' ? 'bg-mystic-purple text-white shadow-md rounded-br-sm' : 'bg-white/10 text-gray-200 border border-white/5 shadow-sm rounded-bl-sm font-serif'} ${!textToShow ? 'hidden' : ''}`}>
+                     {textToShow}
+                  </div>
+                  {m.type === 'question' && m.payload && isLastMessage && !isTyping && (
+                     <div className="bg-white/5 p-4 rounded-xl border border-white/10 space-y-3 mt-1">
+                       <p className="text-sm font-medium text-cosmic-gold italic">{m.payload.text}</p>
+                       <div className="flex flex-col gap-2">
+                         {m.payload.options.map((opt:any, idx:number) => (
+                           <button 
+                             key={idx} 
+                             onClick={() => sendQuestionAnswer(opt.score, m.payload)}
+                             className="py-2 px-3 bg-black/30 hover:bg-mystic-purple/30 border border-white/5 hover:border-mystic-purple/50 rounded-lg text-xs font-semibold uppercase tracking-wider text-white transition-colors"
+                           >
+                             {opt.label}
+                           </button>
+                         ))}
+                       </div>
+                     </div>
+                  )}
                 </div>
              </div>
            );

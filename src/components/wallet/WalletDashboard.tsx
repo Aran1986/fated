@@ -1,23 +1,38 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
-import { Sparkles, ArrowLeft } from 'lucide-react';
+import { Sparkles, ArrowLeft, Target } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../contexts/LanguageContext';
 import StardustPackages from './StardustPackages';
 import TransactionHistory from './TransactionHistory';
 import LanguageDropdown from '../ui/LanguageDropdown';
+import WinWinModal from './WinWinModal';
 
 export default function WalletDashboard() {
   const { t } = useLanguage();
   const navigate = useNavigate();
   const [balance, setBalance] = useState(0);
+  const [showWinWin, setShowWinWin] = useState(false);
 
   useEffect(() => {
-    // In a real app, load this from API
-    // For now, load from localStorage or set a default
-    const saved = localStorage.getItem('astralStardustToken');
-    setBalance(saved ? parseInt(saved, 10) : 150);
-  }, []);
+    const fetchBalance = async () => {
+       const userId = localStorage.getItem('astralUserId');
+       if (!userId) return;
+       try {
+          const res = await fetch(`/api/tokens/balance`, { headers: {'x-user-id': userId} });
+          if (res.ok) {
+             const data = await res.json();
+             setBalance(data.balance);
+          }
+       } catch {}
+    };
+    fetchBalance();
+  }, [showWinWin]); // refresh balance when they return from win-win modal
+
+  const handleTokenGained = (amount: number) => {
+     // Trigger global update for StardustBalance
+     window.dispatchEvent(new Event('stardust-update'));
+  };
 
   return (
     <div className="min-h-screen flex flex-col p-6 space-y-6 pb-24 relative overflow-y-auto w-full">
@@ -31,7 +46,7 @@ export default function WalletDashboard() {
           </button>
         </div>
 
-        <h1 className="font-display font-bold text-2xl mb-1">{t('wallet.title', 'Vessel')}</h1>
+        <h1 className="font-display font-bold text-2xl mb-1">{t('wallet.title', 'Wallet')}</h1>
         <p className="text-xs text-gray-400 mb-6 font-serif">{t('wallet.subtitle', 'Manage your stardust reserves to empower cosmic interactions.')}</p>
 
         {/* Balance Card */}
@@ -45,6 +60,24 @@ export default function WalletDashboard() {
              </div>
           </div>
         </motion.div>
+
+        {/* Daily Energy Quest Banner */}
+        <button 
+           onClick={() => setShowWinWin(true)}
+           className="w-full bg-gradient-to-r from-cosmic-gold/10 to-transparent border border-cosmic-gold/20 text-white rounded-2xl p-4 flex items-center justify-between mb-4 hover:border-cosmic-gold/40 transition-all group relative overflow-hidden"
+        >
+           <div className="absolute top-0 right-0 w-32 h-32 bg-cosmic-gold/5 blur-3xl rounded-full" />
+           <div className="text-left relative z-10">
+              <div className="font-bold text-sm tracking-wide mb-1 text-cosmic-gold flex items-center gap-2">
+                <Target className="w-4 h-4" />
+                {t('wallet.dailyQuest', 'Daily Aura Calibration')}
+              </div>
+              <div className="text-[10px] text-gray-400 font-serif">{t('wallet.dailyQuestDesc', 'Answer up to 3 questions to earn micro-tokens.')}</div>
+           </div>
+           <div className="w-8 h-8 rounded-full bg-cosmic-gold/10 flex items-center justify-center relative z-10">
+             <span className="text-xs font-bold text-white group-hover:scale-110 transition-transform">{t('wallet.goBtn', 'GO')}</span>
+           </div>
+        </button>
 
         {/* Promotions link */}
         <button 
@@ -68,6 +101,12 @@ export default function WalletDashboard() {
         {/* Transaction History */}
         <TransactionHistory />
       </div>
+
+      <WinWinModal 
+        isOpen={showWinWin}
+        onClose={() => setShowWinWin(false)}
+        onTokenGained={handleTokenGained}
+      />
     </div>
   );
 }

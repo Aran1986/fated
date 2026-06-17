@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { Star, Sparkles, ArrowRight, Target } from 'lucide-react';
+import LanguageDropdown from '../ui/LanguageDropdown';
 
 export default function CelebrityMatchInvite() {
   const { t } = useLanguage();
@@ -29,7 +30,7 @@ export default function CelebrityMatchInvite() {
     setMatchData({
       name: celeb.name,
       score: 85 + (userData.name.length % 15),
-      desc: `Your elemental balances align perfectly with ${celeb.name}'s cosmic placements. Your chart reveals shared karmic themes of creativity and hidden determination.`
+      desc: t('invite.celebMatchDesc', `Your elemental balances align perfectly with {name}'s cosmic placements. Your chart reveals shared karmic themes of creativity and hidden determination.`).replace('{name}', celeb.name)
     });
     setStep(1);
   };
@@ -39,10 +40,13 @@ export default function CelebrityMatchInvite() {
   };
 
   return (
-    <div className="flex flex-col h-full bg-black text-white p-6 justify-center max-w-md mx-auto">
+    <div className="flex flex-col h-full bg-black text-white p-6 justify-center max-w-md mx-auto relative relative">
+      <div className="absolute top-4 right-4 z-50">
+        <LanguageDropdown />
+      </div>
       {step === 0 ? (
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full">
-          <div className="text-center mb-8">
+          <div className="text-center mb-8 pt-10">
             <div className="w-16 h-16 bg-mystic-purple/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-mystic-purple/50">
               <Star className="w-8 h-8 text-cosmic-gold" />
             </div>
@@ -66,7 +70,10 @@ export default function CelebrityMatchInvite() {
                 <label className="text-xs text-gray-500 font-bold uppercase tracking-wider mb-1 block">{t("onboard.birthDate", "Birth Date")}</label>
                 <input 
                   required 
-                  type="date" 
+                  type="text" 
+                  onFocus={(e) => { e.target.type = 'date'; }}
+                  onBlur={(e) => { if (!e.target.value) e.target.type = 'text'; }}
+                  placeholder={t('crush.dateFormatPlaceholder', 'MM/DD/YYYY')}
                   value={userData.birthDate}
                   onChange={e => setUserData({...userData, birthDate: e.target.value})}
                   className="w-full bg-[#1a1a24] border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-mystic-purple/50"

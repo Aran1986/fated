@@ -4,6 +4,7 @@ import { ArrowLeft, MoreVertical } from 'lucide-react';
 import clsx from 'clsx';
 import Avatar from '../ui/Avatar';
 import IconButton from '../ui/IconButton';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 export interface ChatHeaderProps {
   name: string;
@@ -26,6 +27,8 @@ export default function ChatHeader({
   onNameClick,
   onOptionsClick
 }: ChatHeaderProps) {
+  const { t } = useLanguage();
+
   return (
     <header className="flex items-center justify-between px-3 py-3 border-b border-white/5 bg-astral-dark/95 backdrop-blur-xl z-20 w-full max-w-md mx-auto pt-safe mt-16">
       <div className="flex items-center gap-3">
@@ -52,7 +55,7 @@ export default function ChatHeader({
                 status === 'typing...' ? 'text-mystic-purple animate-pulse font-medium' : 'text-gray-500'
               )}
             >
-              {status}
+              {status === 'typing...' ? t('chat.typing', 'typing...') : status === 'online' ? t('chat.online', 'Online') : status === 'Online' ? t('chat.online', 'Online') : status}
             </motion.span>
           </AnimatePresence>
         </div>

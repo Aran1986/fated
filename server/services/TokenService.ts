@@ -13,7 +13,7 @@ export class TokenService {
     private static balances: Record<string, number> = {};
 
     static getBalance(userId: string): number {
-        return this.balances[userId] || 0;
+        return this.balances[userId] ?? 150;
     }
 
     static getLedger(userId: string): TokenTransaction[] {
@@ -30,7 +30,7 @@ export class TokenService {
             createdAt: Date.now()
         };
         this.ledger.push(tx);
-        this.balances[userId] = (this.balances[userId] || 0) + amount;
+        this.balances[userId] = this.getBalance(userId) + amount;
         return tx;
     }
 

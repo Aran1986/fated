@@ -18,14 +18,29 @@ export default function MyProfileScreen() {
   const [photos, setPhotos] = useState<string[]>([]);
 
   useEffect(() => {
-    const userId = localStorage.getItem('astralUserId');
-    if (userId) {
-      fetch(`/api/me?userId=${userId}`).then(res => res.json()).then(data => {
-        setProfile(data.user);
-        setBio(data.user.bio || '');
-        setPhotos(data.user.photos || (data.user.profile_picture_url ? [data.user.profile_picture_url] : []));
+    const storedId = localStorage.getItem('astralUserId');
+    const userId = storedId || 'mock-user-id';
+    
+    fetch(`/api/me?userId=${userId}`)
+      .then(res => res.json())
+      .then(data => {
+        const userObj = data.user || data;
+        setProfile(userObj);
+        setBio(userObj?.bio || '');
+        setPhotos(userObj?.photos || (userObj?.profile_picture_url ? [userObj.profile_picture_url] : []));
+      })
+      .catch(err => {
+        console.error("Failed to load profile", err);
+        // Fallback profile on error
+        setProfile({
+          id: userId,
+          sun_sign: 'Aries',
+          moon_sign: 'Taurus',
+          ascendant_sign: 'Gemini',
+          life_path_number: 1,
+          bio: ''
+        });
       });
-    }
   }, []);
 
   const handleSave = async () => {

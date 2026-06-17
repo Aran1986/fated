@@ -23,9 +23,11 @@ import CelebrityInvite from './components/onboarding/CelebrityInvite';
 import { LanguageProvider } from './contexts/LanguageContext';
 import NotificationManager from './components/NotificationManager';
 
+import NotificationsScreen from './components/notifications/NotificationsScreen';
+
 function AppContent() {
   const location = useLocation();
-  const hiddenRoutes = ['/auth', '/onboarding', '/chat', '/wallet', '/settings', '/referrals', '/invite', '/admin'];
+  const hiddenRoutes = ['/auth', '/onboarding', '/chat', '/wallet', '/settings', '/referrals', '/invite', '/admin', '/notifications'];
   const hideNavs = hiddenRoutes.some(route => location.pathname.startsWith(route));
 
   return (
@@ -48,6 +50,7 @@ function AppContent() {
         <Route path="/messages" element={<ChatListScreen />} />
         <Route path="/wallet" element={<WalletDashboard />} />
         <Route path="/settings" element={<SettingsScreen />} />
+        <Route path="/notifications" element={<NotificationsScreen />} />
       </Routes>
     </MainLayout>
   );

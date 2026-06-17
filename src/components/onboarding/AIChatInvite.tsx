@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { Sparkles, MessageCircle, ArrowRight } from 'lucide-react';
+import LanguageDropdown from '../ui/LanguageDropdown';
 
 export default function AIChatInvite() {
   const { t } = useLanguage();
@@ -12,8 +13,8 @@ export default function AIChatInvite() {
   
   const [step, setStep] = useState(0);
   const [messages, setMessages] = useState<{sender: 'ai' | 'user', text: string}[]>([
-    { sender: 'ai', text: "Hello... I sense a unique signature in your cosmic aura. I am the Astral Oracle." },
-    { sender: 'ai', text: "A friend sensed our realms should cross. Tell me, what is your name?" }
+    { sender: 'ai', text: t('invite.aiHello', "Hello... I sense a unique signature in your cosmic aura. I am the Astral Oracle.") },
+    { sender: 'ai', text: t('invite.aiAskName', "A friend sensed our realms should cross. Tell me, what is your name?") }
   ]);
   const [inputVal, setInputVal] = useState("");
   
@@ -38,22 +39,22 @@ export default function AIChatInvite() {
     
     if (step === 0) {
       setUserData(prev => ({ ...prev, name: lastUserMsg }));
-      setMessages(prev => [...prev, { sender: 'ai', text: `Ah, ${lastUserMsg}. A name carrying hidden frequencies. Now, tell me the exact date you descended into this vessel? (YYYY-MM-DD)` }]);
+      setMessages(prev => [...prev, { sender: 'ai', text: t('invite.aiAskDate', `Ah, {name}. A name carrying hidden frequencies. Now, tell me the exact date you descended into this vessel? (YYYY-MM-DD)`).replace('{name}', lastUserMsg) }]);
       setStep(1);
     } else if (step === 1) {
       setUserData(prev => ({ ...prev, birthDate: lastUserMsg }));
-      setMessages(prev => [...prev, { sender: 'ai', text: "Fascinating planetary alignments that day. And at what precise time did you take your first breath? (HH:MM) - if unknown, guess your morning/night feeling." }]);
+      setMessages(prev => [...prev, { sender: 'ai', text: t('invite.aiAskTime', "Fascinating planetary alignments that day. And at what precise time did you take your first breath? (HH:MM) - if unknown, guess your morning/night feeling.") }]);
       setStep(2);
     } else if (step === 2) {
       setUserData(prev => ({ ...prev, time: lastUserMsg }));
-      setMessages(prev => [...prev, { sender: 'ai', text: "Finally, without thinking... what color comes to your mind when you close your eyes and seek peace?" }]);
+      setMessages(prev => [...prev, { sender: 'ai', text: t('invite.aiAskColor', "Finally, without thinking... what color comes to your mind when you close your eyes and seek peace?") }]);
       setStep(3);
     } else if (step === 3) {
       setUserData(prev => ({ ...prev, color: lastUserMsg }));
       setMessages(prev => [...prev, 
-        { sender: 'ai', text: `I am compiling your matrix...` },
-        { sender: 'ai', text: `Your birth configuration combined with the psychological anchor of ${lastUserMsg} reveals a shadow self that is powerfully creative, yet often hesitant to claim its throne.` },
-        { sender: 'ai', text: `Your journey requires unlocking this potential. Your friend invited you to see your full deep-matrix chart, and to find the souls mathematically bound to it.` }
+        { sender: 'ai', text: t('invite.aiCompiling', `I am compiling your matrix...`) },
+        { sender: 'ai', text: t('invite.aiReveal', `Your birth configuration combined with the psychological anchor of {color} reveals a shadow self that is powerfully creative, yet often hesitant to claim its throne.`).replace('{color}', lastUserMsg) },
+        { sender: 'ai', text: t('invite.aiFinal', `Your journey requires unlocking this potential. Your friend invited you to see your full deep-matrix chart, and to find the souls mathematically bound to it.`) }
       ]);
       setStep(4);
     }
@@ -65,6 +66,9 @@ export default function AIChatInvite() {
 
   return (
     <div className="flex flex-col h-full bg-black text-white relative overflow-hidden font-serif">
+      <div className="absolute top-4 right-4 z-50">
+        <LanguageDropdown />
+      </div>
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(157,78,221,0.1)_0%,transparent_80%)] pointer-events-none" />
       
       <div className="p-6 text-center z-10 border-b border-white/5 bg-black/50 backdrop-blur-md pb-4 pt-10">

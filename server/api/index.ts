@@ -7,6 +7,9 @@ import { authRouter } from './auth';
 import { socialRouter } from './social';
 import { autocompleteRouter } from './autocomplete';
 import { tokenRouter } from './tokens';
+import { winWinRouter } from './win-win';
+import { chatRouter } from './chat';
+import { notificationsRouter } from './notifications';
 
 export const apiRouter = Router();
 
@@ -16,5 +19,8 @@ apiRouter.use("/oracle", oracleRouter);
 apiRouter.use("/cosmos/crush", crushRouter);
 apiRouter.use("/autocomplete", autocompleteRouter);
 apiRouter.use("/tokens", tokenRouter);
+apiRouter.use("/win-win", winWinRouter);
+apiRouter.use("/chat", chatRouter);
+apiRouter.use("/notifications", notificationsRouter);
 apiRouter.use("/", authRouter); // maps /api/register and /api/profile
 apiRouter.use("/", socialRouter); // maps /api/matches, /api/me, etc

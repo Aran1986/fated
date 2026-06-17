@@ -7,6 +7,7 @@ import CosmicRevealStep from './onboarding/CosmicRevealStep';
 import PhotoUploadStep from './onboarding/PhotoUploadStep';
 import InitialBioStep from './onboarding/InitialBioStep';
 import { useLanguage } from '../contexts/LanguageContext';
+import LanguageDropdown from './ui/LanguageDropdown';
 
 export default function Onboarding() {
   const { t } = useLanguage();
@@ -97,10 +98,13 @@ export default function Onboarding() {
 
   return (
     <div className="flex flex-col min-h-screen p-6 relative pb-[80px]">
+      <div className="absolute top-4 right-4 z-50">
+        <LanguageDropdown />
+      </div>
       <div className="absolute top-0 inset-x-0 h-64 bg-mystic-purple/10 blur-[100px] pointer-events-none rounded-full" />
       
       <div className="flex-1 flex flex-col justify-center max-w-sm mx-auto w-full z-10">
-        <AnimatePresence mode="wait">
+        <AnimatePresence>
           {step === 'photo' && (
             <PhotoUploadStep 
               key="photo-step"

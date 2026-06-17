@@ -21,6 +21,7 @@ interface Message {
   hasVoiceNote?: true;
   liked?: boolean;
   replyTo?: string;
+  injectedQuestion?: any;
 }
 
 export default function ChatRoom() {
@@ -57,42 +58,111 @@ export default function ChatRoom() {
       }
     });
 
-    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const ws = new WebSocket(`${protocol}//${window.location.host}/ws`);
-    wsRef.current = ws;
-
-    ws.onmessage = (event) => {
-      const data = JSON.parse(event.data);
-      if (data.type === 'message') {
-        setMessages(prev => [...prev, data.message]);
-        setTimeout(() => scrollToBottom(), 100);
-      } else if (data.type === 'status') {
-        setStatus(data.status);
-      }
-    };
-
-    return () => ws.close();
+    // We emulate a fake connection sequence
+    setStatus('online');
   }, [id]);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const sendMessage = (e: React.FormEvent) => {
+  const handleCattellAnswer = async (score: number, question: any) => {
+    setStatus('typing...');
+    try {
+        await fetch('/api/oracle/answer', {
+           method: 'POST',
+           headers: { 'Content-Type': 'application/json' },
+           body: JSON.stringify({
+              userId: localStorage.getItem('astralUserId'),
+              question_core_id: question.question_core_id,
+              variant_id: question.variant_id,
+              selected_score: score,
+              response_latency_ms: 1500,
+              device_battery_pct: 100,
+              interaction_context: "Chat_Injection"
+           })
+        });
+
+        // Hide the question and add a mock response from the user
+        const opt = question.options.find((o:any) => o.score === score);
+        setMessages(prev => {
+            const newMsgs = [...prev];
+            // Clear the injected question from the last AI message
+            const lastMsg = newMsgs[newMsgs.length - 1];
+            if (lastMsg && lastMsg.sender === id && lastMsg.injectedQuestion) {
+               lastMsg.injectedQuestion = undefined;
+            }
+            return [
+               ...newMsgs,
+               {
+                 id: Date.now().toString(),
+                 sender: 'user',
+                 text: opt ? (opt.labelKey ? t(opt.labelKey, opt.label) : opt.label) : String(score),
+                 timestamp: new Date().toISOString()
+               }
+            ];
+        });
+
+        setTimeout(() => {
+           setMessages(prev => [
+             ...prev,
+             {
+               id: Date.now().toString() + 'ai',
+               sender: id!,
+               text: locale === 'fa' ? "ممنون، جواب جالبی بود." : "Thanks, that's interesting.",
+               timestamp: new Date().toISOString()
+             }
+           ]);
+           setStatus('online');
+           setTimeout(scrollToBottom, 100);
+        }, 1000);
+    } catch {}
+  };
+
+  const sendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!input.trim() || !wsRef.current) return;
+    if (!input.trim()) return;
     
-    wsRef.current.send(JSON.stringify({
-      type: 'message',
-      conversationId: `conv_${id}`,
-      targetAiId: id,
+    const newMsg: Message = {
+      id: Date.now().toString(),
+      sender: 'user',
       text: input,
-      userId: localStorage.getItem('astralUserId'),
+      timestamp: new Date().toISOString(),
       replyTo: replyingTo?.text
-    }));
+    };
+
+    setMessages(prev => [...prev, newMsg]);
+    const userInputText = input;
     setInput('');
     setReplyingTo(null);
     setShowEmojiPicker(false);
+    setStatus('typing...');
+    setTimeout(scrollToBottom, 100);
+
+    try {
+      const res = await fetch('/api/chat/message', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          userId: localStorage.getItem('astralUserId'),
+          message: userInputText,
+          lang: locale
+        })
+      });
+      const data = await res.json();
+      
+      setMessages(prev => [...prev, {
+        id: Date.now().toString() + 'ai',
+        sender: id!,
+        text: data.response,
+        timestamp: new Date().toISOString(),
+        injectedQuestion: data.question
+      }]);
+      setStatus('online');
+      setTimeout(scrollToBottom, 100);
+    } catch {
+      setStatus('online');
+    }
   };
 
   const toggleLike = (msgId: string) => {
@@ -121,7 +191,7 @@ export default function ChatRoom() {
                 initial={{ opacity: 0, y: 2 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -2 }}
                 className={clsx("text-xs transition-colors block leading-tight mt-0.5", status === 'typing...' ? 'text-mystic-purple animate-pulse font-medium' : 'text-gray-500')}
               >
-                {status}
+                {status === 'typing...' ? t('chat.typing', 'typing...') : status === 'online' ? t('chat.online', 'Online') : status === 'Online' ? t('chat.online', 'Online') : status}
               </motion.span>
             </AnimatePresence>
           </div>
@@ -180,6 +250,22 @@ export default function ChatRoom() {
                 )}
               >
                 <p>{msg.text}</p>
+                {msg.injectedQuestion && (
+                   <div className="mt-3 bg-black/30 p-4 rounded-xl border border-white/10 space-y-3">
+                     <p className="text-sm font-medium text-cosmic-gold italic">{msg.injectedQuestion.text}</p>
+                     <div className="flex flex-col gap-2">
+                       {msg.injectedQuestion.options.map((opt:any, idx:number) => (
+                         <button 
+                           key={idx} 
+                           onClick={(e) => { e.stopPropagation(); handleCattellAnswer(opt.score, msg.injectedQuestion); }}
+                           className="py-2 px-3 bg-white/5 hover:bg-mystic-purple/30 border border-white/5 hover:border-mystic-purple/50 rounded-lg text-xs font-semibold uppercase tracking-wider text-white transition-colors"
+                         >
+                           {opt.labelKey ? t(opt.labelKey, opt.label) : opt.label}
+                         </button>
+                       ))}
+                     </div>
+                   </div>
+                )}
                 {msg.liked && (
                   <div className="absolute -bottom-2 -right-2 bg-[#1a1a24] border border-white/10 rounded-full p-1 shadow-sm">
                     ❤️

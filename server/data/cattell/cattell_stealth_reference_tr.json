@@ -1,0 +1,1637 @@
+{
+  "Question_1": {
+    "Factor": "Warmth",
+    "Type": "Positive",
+    "Baseline_Question": "Know how to comfort others.",
+    "Variations": {
+      "1-1": "Bir arkadaşın zor bir dönemden geçerken, onu daha iyi hissettirmek için ne söyleyeceğini doğal olarak bilir misin?",
+      "1-2": "Çevrende birinin duygusal desteğe ihtiyacı olduğunda akla ilk gelen ve güvenilen kişi sen misindir?",
+      "1-3": "İnsanlar gözle görülür şekilde bunaldığında veya stresli olduğunda onları sakinleştirmeyi kolay bulur musun?"
+    }
+  },
+  "Question_2": {
+    "Factor": "Warmth",
+    "Type": "Positive",
+    "Baseline_Question": "Enjoy bringing people together.",
+    "Variations": {
+      "2-1": "Arkadaşların arasında grup buluşmaları veya organizasyonlar öneren ve bunları planlayan kişi genellikle sen misindir?",
+      "2-2": "Bir etkinliğe ev sahipliği yapmak ve farklı arkadaş çevrelerini bir araya getirmek fikri seni heyecanlandırır mı?",
+      "2-3": "Birbirini iyi tanımayan insanları birleştiren bir köprü olmayı gerçekten sever misin?"
+    }
+  },
+  "Question_3": {
+    "Factor": "Warmth",
+    "Type": "Positive",
+    "Baseline_Question": "Feel others' emotions.",
+    "Variations": {
+      "3-1": "Sırf bulunduğun ortamın enerjisini emdiğin için kendi modunun da hızla değiştiğini sık sık fark eder misin?",
+      "3-2": "Birinin odaya girdiği an, üstündeki dile getirilmemiş gerginliği veya üzüntüyü hemen hissedebilir misin?",
+      "3-3": "Yakın olduğun biri derinden yaralandığında, bu acıyı neredeyse kendinmiş gibi hisseder misin?"
+    }
+  },
+  "Question_4": {
+    "Factor": "Warmth",
+    "Type": "Positive",
+    "Baseline_Question": "Take an interest in other people's lives.",
+    "Variations": {
+      "4-1": "Biriyle sohbet ederken, onun kişisel gelişmelerini ve hayat hikayelerini gerçekten merak eder misin?",
+      "4-2": "İnsanlarla çok kısa süre tanışmış olsan bile, onların kişisel hayatlarıyla ilgili küçük detayları doğal olarak hatırlar mısın?",
+      "4-3": "İlişkilerinde, yüzeysel günlük konuşmalar yerine insanların yaşadıkları hakkında derin ve kişisel sohbetleri mi tercih edersin?"
+    }
+  },
+  "Question_5": {
+    "Factor": "Warmth",
+    "Type": "Positive",
+    "Baseline_Question": "Cheer people up.",
+    "Variations": {
+      "5-1": "Bir gruptaki enerjinin düştüğünü fark ettiğinde içgüdüsel tepkin havayı yumuşatmaya çalışmak mı olur?",
+      "5-2": "Birini mevcut endişelerinden uzaklaştırmak için mizah veya pozitif enerji kullanmayı sever misin?",
+      "5-3": "Biri kötü bir günden şikayet ederken, konuşacak olumlu bir yön veya umut ışığı bulmakta iyi misindir?"
+    }
+  },
+  "Question_6": {
+    "Factor": "Warmth",
+    "Type": "Positive",
+    "Baseline_Question": "Make people feel at ease.",
+    "Variations": {
+      "6-1": "Seninle yeni tanışan insanlar genellikle çok cana yakın ve konuşması kolay biri olduğunu söyler mi?",
+      "6-2": "Eski bir gruba yeni biri katıldığında, yabancılık çekmesin ve rahat hissetsin diye aktif olarak çabalar mısın?",
+      "6-3": "Sadece varlığının bile sosyal etkileşimlerdeki gerginliği veya çekingenliği doğal olarak azalttığını söyler misin?"
+    }
+  },
+  "Question_7": {
+    "Factor": "Warmth",
+    "Type": "Positive",
+    "Baseline_Question": "Take time out for others.",
+    "Variations": {
+      "7-1": "Bir arkadaşın acil yardıma veya uzun bir sohbete ihtiyaç duyarak ararsa, kendi yoğun programını isteyerek erteler misin?",
+      "7-2": "Birine işlerinde veya projelerinde yardımcı olmak için kişisel boş zamanından sık sık fedakarlık eder misin?",
+      "7-3": "Sırf sana ihtiyacı olan birinin yanında olmak için acil işlerini bir kenara bırakmak senin için normal midir?"
+    }
+  },
+  "Question_8": {
+    "Factor": "Warmth",
+    "Type": "Negative",
+    "Baseline_Question": "Don't like to get involved in other people's problems.",
+    "Variations": {
+      "8-1": "İnsanların kendi kişisel dramalarını başkalarını dahil etmeden çözmeleri gerektiğine kesinlikle inanır mısın?",
+      "8-2": "Biri karmaşık hayat sorunları hakkında içini dökmeye başladığında, ilk içgüdün konuyu kibarca değiştirmek mi olur?",
+      "8-3": "Çevrendeki insanların kişisel çatışmalarının içine çekildiğinde kendini bunalmış ve enerjisi tükenmiş hisseder misin?"
+    }
+  },
+  "Question_9": {
+    "Factor": "Warmth",
+    "Type": "Negative",
+    "Baseline_Question": "Am not really interested in others.",
+    "Variations": {
+      "9-1": "Sıradan tanıdıkların günlük durumları, ilişkileri veya hayat hikayeleri karşısında çoğunlukla kayıtsız kaldığını fark eder misin?",
+      "9-2": "Tamamen dürüst olmak gerekirse, başkalarının ne yaptığı yerine tamamen kendi hayat hedeflerine odaklanmayı mı tercih edersin?",
+      "9-3": "Sosyal etkileşimleri gerçekten dört gözle beklediğin bir şeyden ziyade, yapılması gereken zorunlu bir görev olarak mı görürsün?"
+    }
+  },
+  "Question_10": {
+    "Factor": "Warmth",
+    "Type": "Negative",
+    "Baseline_Question": "Try not to think about the needy.",
+    "Variations": {
+      "10-1": "İç karartıcı haberleri veya yardım çağrılarını, senin sorumluluğun olmadığını düşündüğün için kasıtlı olarak okumaktan kaçınır mısın?",
+      "10-2": "Toplumsal sorunlara veya yardıma muhtaç gruplara çok fazla odaklanmanın sadece kendi konsantrasyonunu bozduğunu düşünüyor musun?",
+      "10-3": "Sokakta yardım isteyen insanların yanından geçerken, başka yöne bakıp yürümeye devam etmenin daha iyi olduğunu mu düşünürsün?"
+    }
+  },
+"Question_11": {
+  "Factor": "Reasoning",
+  "Type": "Positive",
+  "Baseline_Question": "Make insightful remarks.",
+  "Variations": {
+    "11-1": "Karmaşık tartışmalar sırasında, kendinizi sık sık başkalarının tamamen gözden kaçırdığı gizli bir noktaya işaret ederken bulur musunuz?",
+    "11-2": "İnsanlar sık sık gözlemlerinizin ne kadar derin veya düşündürücü olduğunu belirtir mi?",
+    "11-3": "Bir durumu analiz ederken, vardığınız sonuçlar doğruluğuyla insanları genellikle şaşırtır mı?"
+  }
+},
+"Question_12": {
+  "Factor": "Reasoning",
+  "Type": "Positive",
+  "Baseline_Question": "Know the answers to many questions.",
+  "Variations": {
+    "12-1": "Şüpheler ortaya çıktığında, arkadaşlarınız sık sık güvenilir bir bilgi veya genel kültür kaynağı olarak size başvurur mu?",
+    "12-2": "Çok çeşitli konulardaki sohbetlere güvenle katkıda bulunabildiğinizi görüyor musunuz?",
+    "12-3": "Tarihi bir olay veya olgusal bir detay hakkındaki tartışmayı çözen kişi genellikle siz mi olursunuz?"
+  }
+},
+"Question_13": {
+  "Factor": "Reasoning",
+  "Type": "Positive",
+  "Baseline_Question": "Tend to analyze things.",
+  "Variations": {
+    "13-1": "Beklenmedik bir şey olduğunda, ilk içgüdünüz bunun neden meydana geldiğinin mekanizmasını çözmek midir?",
+    "13-2": "Şeyleri sadece göründüğü gibi kabul etmek yerine, kalıpları ve arkasındaki sistemleri yakından incelemekten hoşlanır mısınız?",
+    "13-3": "Zihninizin, etrafınızdaki olayları ve kararları sürekli olarak tersine mühendislikle incelediğini söyler miydiniz?"
+  }
+},
+"Question_14": {
+  "Factor": "Reasoning",
+  "Type": "Positive",
+  "Baseline_Question": "Use my brain.",
+  "Variations": {
+    "14-1": "Sizi derinlemesine düşünmeye ve strateji kurmaya zorlayan entelektüel zorlukları aktif olarak arar mısınız?",
+    "14-2": "Bir sorunu çözerken içgüdülerinizden ziyade mantıksal hesaplamalara çok daha fazla güvendiğinizi söyler miydiniz?",
+    "14-3": "Tekrarlayan, zihin gerektirmeyen rutinler yerine titiz bir zihinsel çaba gerektiren görevleri mi tercih edersiniz?"
+  }
+},
+"Question_15": {
+  "Factor": "Reasoning",
+  "Type": "Positive",
+  "Baseline_Question": "Learn quickly.",
+  "Variations": {
+    "15-1": "Karmaşık bir yazılım aracı veya mantık sistemiyle tanıştığınızda, çekirdek mekanizmasını genellikle birkaç dakika içinde kavrar mısınız?",
+    "15-2": "Yeni ve yabancı kavramları ortalama bir insandan çok daha hızlı sentezleyebildiğinizi görüyor musunuz?",
+    "15-3": "Geçmişte, kapsamlı ve tekrarlayan eğitimlere ihtiyaç duymadan karmaşık becerileri hızla edinebildiniz mi?"
+  }
+},
+"Question_16": {
+  "Factor": "Reasoning",
+  "Type": "Positive",
+  "Baseline_Question": "Counter others' arguments.",
+  "Variations": {
+    "16-1": "Biri hatalı bir teori sunduğunda, mantıksal boşlukları anında fark edip karşı bir bakış açısı geliştirebilir misiniz?",
+    "16-2": "Zayıf bir bakış açısını çürütmek ve tartışmakla ilgili entelektüel düellolardan keyif alır mısınız?",
+    "16-3": "Rakibin kendi önermelerini kullanarak vardığı sonuçtaki kusurları gösterme konusunda yetenekli misiniz?"
+  }
+},
+"Question_17": {
+  "Factor": "Reasoning",
+  "Type": "Positive",
+  "Baseline_Question": "Reflect on things before acting.",
+  "Variations": {
+    "17-1": "Büyük bir adım atmadan önce olası tüm senaryoları ve uzun vadeli etkileri planlamayı mı tercih edersiniz?",
+    "17-2": "Büyük bir karardan önce her zaman üzerinde düşünecek zaman bıraktığınız için dürtüsellik nadiren teslim olduğunuz bir şey midir?",
+    "17-3": "Ani bir fırsat ortaya çıktığında, hemen balıklama atlamak yerine onu değerlendirmek için yavaşlar mısınız?"
+  }
+},
+"Question_18": {
+  "Factor": "Reasoning",
+  "Type": "Positive",
+  "Baseline_Question": "Weigh the pros against the cons.",
+  "Variations": {
+    "18-1": "Bir seçimi kesinleştirmeden önce avantajlarını ve risklerini rutin olarak yazar mısınız veya zihninizde yapılandırır mısınız?",
+    "18-2": "Karar verme sürecinizi, ödünleşimlerin ve getirilerin soğukkanlı bir değerlendirmesi olarak tanımlar mısınız?",
+    "18-3": "Duygularınızı bir projenin içerdiği risklerden arındırarak objektif kalmayı kolay buluyor musunuz?"
+  }
+},
+"Question_19": {
+  "Factor": "Reasoning",
+  "Type": "Negative",
+  "Baseline_Question": "Consider myself an average person.",
+  "Variations": {
+    "19-1": "Bilişsel yaklaşımınızın ve sorun çözme alışkanlıklarınızın çoğunlukla ana akım halkla uyumlu olduğunu hissediyor musunuz?",
+    "19-2": "Ham entelektüel kapasite söz konusu olduğunda, kendinizi çok standart bir orta yolda mı görüyorsunuz?",
+    "19-3": "Düşünce kalıplarınızın genel nüfusunkileri yansıttığını bilmek size rahatlık veriyor mu?"
+  }
+},
+"Question_20": {
+  "Factor": "Reasoning",
+  "Type": "Negative",
+  "Baseline_Question": "Get confused easily.",
+  "Variations": {
+    "20-1": "Ani bir çelişkili veri yağmuruna tutulduğunuzda, odaklanmanızın hızla dağıldığını hisseder misiniz?",
+    "20-2": "Son derece soyut ve kötü yapılandırılmış açıklamalar sizde sık sık tamamen yönünü kaybetmişlik hissi bırakır mı?",
+    "20-3": "Dinamik bir durum uyarı olmaksızın değiştiğinde düşünce zincirinizi sabit tutmakta zorlanır mısınız?"
+  }
+},
+"Question_21": {
+  "Factor": "Reasoning",
+  "Type": "Negative",
+  "Baseline_Question": "Know that I am not a special person.",
+  "Variations": {
+    "21-1": "Kendinize has bakış açılarının başkalarından çok da farklı olmadığı varsayımıyla mi hareket edersiniz?",
+    "21-2": "Birinin nadir bir zekaya sahip olduğunu düşünmesinin genellikle sadece bir illüzyon olduğunu hisseder misiniz?",
+    "21-3": "Büyük resme bakıldığında zihinsel yeteneklerinizin oldukça standart olduğu gerçeği sizin için tamamen sorunsuz mudur?"
+  }
+},
+"Question_22": {
+  "Factor": "Reasoning",
+  "Type": "Negative",
+  "Baseline_Question": "Have a poor vocabulary.",
+  "Variations": {
+    "22-1": "İç kelime hazneniz biraz kısıtlı hissettirdiği için sık sık doğru kelimeleri ararken bulur musunuz kendinizi?",
+    "22-2": "Düşüncelerinizi karmaşık terminoloji yerine basit, günlük ifadelerle belirtmeyi mi tercih edersiniz?",
+    "22-3": "Bazen çok nüanslı fikirleri yazılı olarak ifade etme yeteneğinizde bir sınırlılık hisseder misiniz?"
+  }
+},
+"Question_23": {
+  "Factor": "Reasoning",
+  "Type": "Negative",
+  "Baseline_Question": "Skip difficult words while reading.",
+  "Variations": {
+    "23-1": "Yoğun bir teknik makaleye veya kitaba göz gezdirirken, okuma hızınızı kaybetmemek için bilmediğiniz terimleri atlama eğiliminde misiniz?",
+    "23-2": "Cümlenin ortasında kelime anlamlarına bakmayı sıkıcı bulup, anlamı genel bağlamdan çıkarmayı mı tercih edersiniz?",
+    "23-3": "Bilgi edinme amacıyla okuma yaparken, eski veya aşırı uzmanlık gerektiren terimleri görmezden gelmek sizin için normal midir?"
+  }
+},
+"Question_24": {
+  "Factor": "Emotional Stability",
+  "Type": "Positive",
+  "Baseline_Question": "Seldom feel blue.",
+  "Variations": {
+    "24-1": "Temel duygusal durumunuzun, durağan dönemlerde bile tutarlı bir şekilde istikrarlı ve dirençli kaldığını söyler miydiniz?",
+    "24-2": "Günlük hayatınızda sebepsiz yere ortaya çıkan üzüntü veya melankoli hislerinin son derece nadir olduğunu görüyor musunuz?",
+    "24-3": "Ani ruh hali değişimlerine kapılmadan dengeli ve üretken bir zihin yapısını korumak sizin için kolay mıdır?"
+  }
+},
+"Question_25": {
+  "Factor": "Emotional Stability",
+  "Type": "Positive",
+  "Baseline_Question": "Feel comfortable with myself.",
+  "Variations": {
+    "25-1": "Kimin olduğunuza dair derinlemesine düşündüğünüzde, kusurlarınız ve kendinize has tuhaflıklarınızla gerçekten barışık hissediyor musunuz?",
+    "25-2": "Öz saygınız büyük ölçüde dış onaylardan veya başkalarının eleştirilerinden bağımsız mıdır?",
+    "25-3": "Düşüncelerinizle baş başa kaldığınızda, derin bir içsel huzur ve istikrar hissediyor musunuz?"
+  }
+},
+"Question_26": {
+  "Factor": "Emotional Stability",
+  "Type": "Positive",
+  "Baseline_Question": "Readily overcome setbacks.",
+  "Variations": {
+    "26-1": "Büyük bir plan suya düştüğünde, başarısızlığa takılıp kalmadan hızlıca vites değiştirip çözüme odaklanabilir misiniz?",
+    "26-2": "Mesleki veya kişisel engelleri, belirleyici krizler yerine geçici zorluklar olarak mı görüyorsunuz?",
+    "26-3": "Yüksek stresli bir hayal kırıklığının ardından kendinizi toparlama süreniz dikkat çekici derecede kısa mıdır?"
+  }
+},
+"Question_27": {
+  "Factor": "Emotional Stability",
+  "Type": "Positive",
+  "Baseline_Question": "Am relaxed most of the time.",
+  "Variations": {
+    "27-1": "Yüksek riskli ortamları, etrafınızdakileri rahatlatan sakin ve telaşsız bir tavırla mı yönetirsiniz?",
+    "27-2": "Kronik endişe veya fiziksel gerginlik, tipik bir günde nadiren yaşadığınız bir şey midir?",
+    "27-3": "İş günü sona erdiğinde zihninizi kapatmak ve derinlemesine dinlenmek sizin için kolay mıdır?"
+  }
+},
+"Question_28": {
+  "Factor": "Emotional Stability",
+  "Type": "Positive",
+  "Baseline_Question": "Am not easily frustrated.",
+  "Variations": {
+    "28-1": "Tekrarlayan sistem hataları veya bürokratik gecikmelerle karşılaştığınızda, sabrınızı kaybetmeden soğukkanlılığınızı korur musunuz?",
+    "28-2": "Sizi gerçekten sinirli veya rahatsız hissettirmek için çok büyük miktarda sürtüşme ve aksilik mi gerekir?",
+    "28-3": "Etrafınızdaki yetersiz ve beceriksiz iş yürütme süreçlerini, iç huzurunuzu bozmasına izin vermeden idare edebilir misiniz?"
+  }
+},
+"Question_29": {
+  "Factor": "Emotional Stability",
+  "Type": "Negative",
+  "Baseline_Question": "Have frequent mood swings.",
+  "Variations": {
+    "29-1": "İçsel enerjinizin ve duygusal durumunuzun sabahtan akşama öngörülemeyen bir şekilde değiştiğini fark ediyor musunuz?",
+    "29-2": "Küçük, önemsiz bir olay zihniyetinizi çok motive bir halden tamamen tükenmiş bir hale büyük ölçüde dönüştürebilir mi?",
+    "29-3": "Yakınınızdaki insanlar belirli bir günde duygusal olarak nasıl tepki vereceğinizi tahmin etmekte bazen zorlanıyor mu?"
+  }
+},
+"Question_30": {
+  "Factor": "Emotional Stability",
+  "Type": "Negative",
+  "Baseline_Question": "Often feel blue.",
+  "Variations": {
+    "30-1": "Düşüncelerinizin üzerinde asılı duran ağır ve açıklanamaz bir melankoli bulutunu sık sık deneyimliyor musunuz?",
+    "30-2": "Her şey yolunda giderken bile derin bir memnuniyetsizlik veya duygusal çöküntü hissetmek sizin için yaygın bir durum mudur?",
+    "30-3": "Karamsar bir zihniyet bir kez kontrolü ele geçirdiğinde kendinizi bundan sıyırmakta zorlanıyor musunuz?"
+  }
+},
+"Question_31": {
+  "Factor": "Emotional Stability",
+  "Type": "Negative",
+  "Baseline_Question": "Dislike myself.",
+  "Variations": {
+    "31-1": "Hayatınızı değerlendirirken, kendinizi sık sık tamamen eksiklerinize ve hatalarınıza odaklanmış bir halde bulur musunuz?",
+    "31-2": "Dönüştüğünüz kişiye karşı içinizde kalıcı bir hayal kırıklığı ve huzursuzluk hissi besliyor musunuz?",
+    "31-3": "İçsel bir öz eleştiri nedeniyle başarılarınızdan dolayı gerçek bir gurur duymakta zorlanıyor musunuz?"
+  }
+},
+"Question_32": {
+  "Factor": "Emotional Stability",
+  "Type": "Negative",
+  "Baseline_Question": "Feel desperate.",
+  "Variations": {
+    "32-1": "Sorunlar üst üste yığıldığında, kendinizi bazen sanki uygulanabilir hiçbir çıkış yolu yokmuş gibi tamamen kapana kısılmış hissediyor musunuz?",
+    "32-2": "Geleceğin sizin için çok az umut barındırdığına dair ani ve ezici bir hisse kapıldığınız olur mu?",
+    "32-3": "Mevcut sorumluluklarınızın ağırlığı size bazen her şeyin kontrolden çıktığı hissini veriyor mu?"
+  }
+},
+"Question_33": {
+  "Factor": "Emotional Stability",
+  "Type": "Negative",
+  "Baseline_Question": "Am easily discouraged.",
+  "Variations": {
+    "33-1": "Bir projedeki ilk girişiminiz eleştiriyle karşılaşırsa, ilk içgüdünüz fikirden tamamen vazgeçmek mi olur?",
+    "33-2": "Anında onay görmemek, daha önce heyecan duyduğunuz bir hedefe olan ilginizi kaybettirir mi?",
+    "33-3": "Başkalarının küçük, olumsuz yorumları kendinize olan güveninizi tamamen sarsma gücüne sahip midir?"
+  }
+},
+"Question_34": {
+  "Factor": "Dominance",
+  "Type": "Positive",
+  "Baseline_Question": "Take charge.",
+  "Variations": {
+    "34-1": "Bir grup projesi kaosa sürüklendiğinde veya yönsüz kaldığında, rolleri atamak ve iş akışını yönlendirmek için doğal olarak devreye girer misiniz?",
+    "34-2": "Bir kriz anında acil eylem gerektiğinde insanlar son karar için içgüdüsel olarak size mi bakar?",
+    "34-3": "Tüm bir ekip adına, kendinizden şüphe duymadan yüksek riskli kararlar alırken rahat mısınız?"
+  }
+},
+"Question_35": {
+  "Factor": "Dominance",
+  "Type": "Positive",
+  "Baseline_Question": "Want to be in charge.",
+  "Variations": {
+    "35-1": "Yeni bir girişime veya komiteye katılırken, içsel hedefiniz en nihayetinde kendinizi dümene geçirmek midir?",
+    "35-2": "Bir projenin gidişatı üzerinde nihai yetkiye sahip olduğunuzda derin bir mesleki tatmin duyar mısınız?",
+    "35-3": "Başkasının stratejisini uygulamaktansa, liderliğin tüm sorumluluğunu tek başınıza üstlenmeyi mi tercih edersiniz?"
+  }
+},
+"Question_36": {
+  "Factor": "Dominance",
+  "Type": "Positive",
+  "Baseline_Question": "Say what I think.",
+  "Variations": {
+    "36-1": "Fikriniz odadaki genel mutabakatla çeliştiğinde, bunu yine de lafı dolandırmadan açıkça dile getirir misiniz?",
+    "36-2": "İnsanlar sizi kibar onaylamalar yerine yalın gerçeğe ve doğrudan şeffaflığa değer veren biri olarak mı tanır?",
+    "36-3": "Dürüst bakış açınızı beyan ettiğinizde ortaya çıkabilecek sosyal sürtüşmeleri tamamen normal karşılıyor musunuz?"
+  }
+},
+"Question_37": {
+  "Factor": "Dominance",
+  "Type": "Positive",
+  "Baseline_Question": "Am not afraid of providing criticism.",
+  "Variations": {
+    "37-1": "Bir meslektaşınız veya ortağınız yetersiz bir iş çıkardığında, belirli kusurları doğrudan yüzüne söylemekte rahat mısınız?",
+    "37-2": "Yapısal optimizasyonu ve ürün kalitesini, sahte bir uyum duygusunu sürdürmeye tercih eder misiniz?",
+    "37-3": "Bir stratejinin temelden hatalı olduğunu düşündüğünüzde, onu ortaya koyan kişilere tereddüt etmeden meydan okur musunuz?"
+  }
+},
+"Question_38": {
+  "Factor": "Dominance",
+  "Type": "Positive",
+  "Baseline_Question": "Take control of things.",
+  "Variations": {
+    "38-1": "Çevrenizi ve operasyonlarınızı, çok az değişken saf tesadüfe kalacak şekilde aktif olarak yapılandırır mısınız?",
+    "38-2": "Bir durum orijinal yol haritasından sapmaya başladığında, onu geri döndürmek için hızla müdahale eder misiniz?",
+    "38-3": "Bir projenin hayata geçirilme sürecini yönetirken operasyonel tarzınızı son derece işin içinde (hands-on) ve kararlı olarak tanımlar mısınız?"
+  }
+},
+"Question_39": {
+  "Factor": "Dominance",
+  "Type": "Positive",
+  "Baseline_Question": "Can take strong measures.",
+  "Variations": {
+    "39-1": "Bir proje başarısız oluyorsa, ana operasyonu kurtarmak için soğukkanlı ve acımasız yönetimsel kesintiler yapabilir misiniz?",
+    "39-2": "Uzun vadede hayatta kalmak için hayati önem taşıdığını biliyorsanız, katı ve popüler olmayan politikaları uygulamaya istekli misiniz?",
+    "39-3": "Dinamik zorluklar agresif pivot (eksen değiştirme) kararları gerektirdiğinde, bunları duygusal bir tereddüt yaşamadan yürütür müsünüz?"
+  }
+},
+"Question_40": {
+  "Factor": "Dominance",
+  "Type": "Negative",
+  "Baseline_Question": "Wait for others to lead the way.",
+  "Variations": {
+    "40-1": "Yeni bir ortamda, katkıda bulunmadan önce geri çekilip mevcut hiyerarşiyi gözlemlemeyi mi tercih edersiniz?",
+    "40-2": "Başka biri tarafından tasarlanmış, iyi tanımlanmış bir operasyonel kılavuzu takip etmeyi daha rahat bulur musunuz?",
+    "40-3": "Grup ortamında ilk içgüdünüz, daha ses getiren birinin koordinatör rolünü üstlenmesine izin vermek mi olur?"
+  }
+},
+"Question_41": {
+  "Factor": "Dominance",
+  "Type": "Negative",
+  "Baseline_Question": "Never challenge things.",
+  "Variations": {
+    "41-1": "Mevcut kurumsal protokolleri veya sosyal normları, onlarla savaşmayı verimsiz bulduğunuz için genellikle kabul eder misiniz?",
+    "41-2": "Yetkili bir figür şüpheli bir talepte bulunduğunda, tipik yolunuz sadece boyun eğip yola devam etmek mi olur?",
+    "41-3": "Huzuru korumanın genellikle eski bir sistemin yanlışlığını kanıtlamaktan daha değerli olduğunu düşünüyor musunuz?"
+  }
+},
+"Question_42": {
+  "Factor": "Dominance",
+  "Type": "Negative",
+  "Baseline_Question": "Let others make the decisions.",
+  "Variations": {
+    "42-1": "Ortak girişimler veya grup seyahatleri planlarken, kararları başkalarının vermesinden tamamen memnun olur musunuz?",
+    "42-2": "Nihai onayları meslektaşlarınıza devrederek süreçte aktif olarak bir darboğaz (bottleneck) olmaktan kaçınır mısınız?",
+    "42-3": "Büyük bir insan grubu adına seçim yapma fikri size güç vermekten ziyade yorucu geliyor mu?"
+  }
+},
+"Question_43": {
+  "Factor": "Dominance",
+  "Type": "Negative",
+  "Baseline_Question": "Let myself be pushed around.",
+  "Variations": {
+    "43-1": "Sırf gergin bir çatışmadan kaçınmak için kendinizi bazen ek iş yüklerini veya elverişsiz şartları kabul ederken buluyor musunuz?",
+    "43-2": "Son derece agresif karakterlerle uğraşırken, etkileşimi kısa tutmak için alanınızdan ödün verme eğiliminde misiniz?",
+    "43-3": "Geçmişte, daha baskın insanların ortak projelerinizin şartlarını dikte etmesine göz yumduğunuz oldu mu?"
+  }
+},
+"Question_44": {
+  "Factor": "Liveliness",
+  "Type": "Positive",
+  "Baseline_Question": "Am the life of the party.",
+  "Variations": {
+    "44-1": "Sosyal bir etkinliğe adım attığınızda, odanın genel enerjisi ve ses seviyesi gözle görülür şekilde yükseliyor gibi görünür mu?",
+    "44-2": "Bir dinleyici kitlesine ilgi çekici hikayeler anlatırken kendinizi doğal olarak ilgi odağında bulur musunuz?",
+    "44-3": "Arkadaşlarınız sizi sıradan bir geceyi unutulmaz bir ana dönüştüren dinamik bir katalizör olarak tanımlar mı?"
+  }
+},
+"Question_45": {
+  "Factor": "Liveliness",
+  "Type": "Positive",
+  "Baseline_Question": "Love large parties.",
+  "Variations": {
+    "45-1": "Büyük, yüksek enerjili bir festivalin veya topluluğun içine girdiğinizde kendinizi tamamen yenilenmiş ve ilham almış hisseder misiniz?",
+    "45-2": "Kaotik, tıklım tıklım dolu sosyal bir mekan fikri hafta sonunuzu geçirmek için mükemmel bir yol gibi geliyor mu?",
+    "45-3": "Büyük kalabalıkların getirdiği yoğun, filtrelenmemiş duyusal uyarımlardan beslenir misiniz?"
+  }
+},
+"Question_46": {
+  "Factor": "Liveliness",
+  "Type": "Positive",
+  "Baseline_Question": "Joke around a lot.",
+  "Variations": {
+    "46-1": "Varsayılan iletişim tarzınız esprili atışmalar, sarkazm ve şakacı takılmalarla mı doludur?",
+    "46-2": "Araya mizahi bir yorum katmadan uzun süre tamamen ciddi kalmakta zorlanıyor musunuz?",
+    "46-3": "Konuşmalarınızda sürekli olarak keskin ve komik bir laf gediği (punchline) oturtma fırsatları mı kollarsınız?"
+  }
+},
+"Question_47": {
+  "Factor": "Liveliness",
+  "Type": "Positive",
+  "Baseline_Question": "Enjoy being part of a loud crowd.",
+  "Variations": {
+    "47-1": "Bir stadyumun uğultusu ya da gürleyen bir müzik mekanı size yoğun bir adrenalin patlaması yaşatır mı?",
+    "47-2": "Sesini yükselten, heyecanlı bir insan denizinin içinde kendinizi kaybederek rahatlık ve anonimlik bulur musunuz?",
+    "47-3": "Kolektif enerjinin neredeyse fiziksel olarak hissedildiği yüksek desbelli ortamlara çekilir misiniz?"
+  }
+},
+"Question_48": {
+  "Factor": "Liveliness",
+  "Type": "Positive",
+  "Baseline_Question": "Amuse my friends.",
+  "Variations": {
+    "48-1": "Grup sohbetleriniz veya buluşmalarınız, herkesi eğlendirmek ve güldürmek için büyük ölçüde size mi güvenir?",
+    "48-2": "Zamanlaması harika bir tespit veya taklitle kasvetli bir havayı dağıtma yeteneğinizle gurur duyar mısınız?",
+    "48-3": "Temel sosyal ağlarınızda sık sık grubun neşesi veya komik unsuru olarak mı hatırlanırsınız?"
+  }
+},
+"Question_49": {
+  "Factor": "Liveliness",
+  "Type": "Positive",
+  "Baseline_Question": "Act wild and crazy.",
+  "Variations": {
+    "49-1": "Dışarıda geçirilen bir gecede, tüm çekincelerinizi tamamen bir kenara bırakıp son derece spontane bir şey yapmaya meyilli misiniz?",
+    "49-2": "İnsanlar kutlamalardaki davranışlarınızı hiç biraz öngörülemez veya filtresiz olarak tanımladı mı?",
+    "49-3": "Sırf onun getirdiği heyecan için bazen geleneksel sosyal nezaket kurallarını çiğnemekten keyif alır mısınız?"
+  }
+},
+"Question_50": {
+  "Factor": "Liveliness",
+  "Type": "Negative",
+  "Baseline_Question": "Seldom joke around.",
+  "Variations": {
+    "50-1": "Profesyonel ve kişisel etkileşimlerinizin kesinlikle ayakları yere basan, ağırbaşlı ve amaca yönelik kalmasını mı tercih edersiniz?",
+    "50-2": "Bir şeyleri halletmeye çalışırken sulu şakaları veya sürekli espri yapılmasını biraz kafa dağıtıcı buluyor musunuz?",
+    "50-3": "Doğal tavrınız şakacı olmaktan ziyade daha ciddi, mesafeli ve analitik midir?"
+  }
+},
+"Question_51": {
+  "Factor": "Liveliness",
+  "Type": "Negative",
+  "Baseline_Question": "Don't like crowded events.",
+  "Variations": {
+    "51-1": "Tanımadığınız insanlardan oluşan devasa bir duvarla çevrili olmak, sizi sosyal olarak tükenmiş veya klostrofobik hissettirir mi?",
+    "51-2": "Tıklım tıklım dolu bir kulüp veya geçit töreni davetini, sessiz bir oda adına aktif olarak reddeder misiniz?",
+    "51-3": "İnsan trafiğinin yoğun olduğu sosyal ortamların zihin huzurunuzu sistemli bir şekilde baltaladığını düşünüyor musunuz?"
+  }
+},
+"Question_52": {
+  "Factor": "Liveliness",
+  "Type": "Negative",
+  "Baseline_Question": "Am the last to laugh at a joke.",
+  "Variations": {
+    "52-1": "Biri popüler bir şaka yaptığında, hemen tepki vermek yerine kendinizi şakanın mantığını analiz ederken buluyor musunuz?",
+    "52-2": "Genelgeçer komedi kalıplarının veya memlerin (meme) mizah anlayışınızla uyuşmadığını sık sık fark eder misiniz?",
+    "52-3": "Bir grupta kahkahalara boğulmak yerine genellikle kibar bir gülümsemeyle yetinen kişi siz misinizdir?"
+  }
+},
+"Question_53": {
+  "Factor": "Liveliness",
+  "Type": "Negative",
+  "Baseline_Question": "Dislike loud music.",
+  "Variations": {
+    "53-1": "Yüksek sesli basları veya son ses açılmış ses sistemlerini enerji verici olmaktan ziyade gerçekten rahatsız edici buluyor musunuz?",
+    "53-2": "Müziğin gürlediği bir mekana girdiğinizde, ilk içgüdünüz konuşmak için daha sessiz bir köşe bulmak mı olur?",
+    "53-3": "Ağır ve duvar gibi çöken kulüp müzikleri yerine akustik netliği ve kontrollü ses düzenlerini mi tercih edersiniz?"
+  }
+},
+"Question_54": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Positive",
+  "Baseline_Question": "Believe laws should be strictly enforced.",
+  "Variations": {
+    "54-1": "Yasal protokoller ve düzenlemeler katı bir şekilde uygulanmadığında bir sistemin veya toplumun hızla çökeceğini hissediyor musunuz?",
+    "54-2": "Küçük uyum ihlallerine gösterilen hoşgörünün sonunda yaygın bir sistemik başarısızlığa yol açacağı görüşünde misiniz?",
+    "54-3": "Kural uygulamasının öngörülebilir, katı ve tavizsiz olduğu bir ortamda yaşamayı mı tercih edersiniz?"
+  }
+},
+"Question_55": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Positive",
+  "Baseline_Question": "Try to follow the rules.",
+  "Variations": {
+    "55-1": "Bir dizi idari kılavuz verildiğinde, varsayılan hareketiniz iş akışınızı bunlara tam olarak uyarlamak mıdır?",
+    "55-2": "Kendinizi standart operasyon prosedürlerinin (SOP) dışına çıkmış bulduğunuzda içsel bir rahatsızlık veya sürtüşme hisseder misiniz?",
+    "55-3": "Kendinizi, bir projeyi başlatmadan önce uyumluluk (compliance) gerekliliklerini sistemli bir şekilde kontrol eden biri olarak tanımlar mısınız?"
+  }
+},
+"Question_56": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Positive",
+  "Baseline_Question": "Believe in one true religion.",
+  "Variations": {
+    "56-1": "Tüm insan felsefesinin altında yalnızca tek ve mutlak bir manevi gerçeğin yattığına dair bir inanca sahip misiniz?",
+    "56-2": "Ahlaki ve manevi görelilik (relativizm) fikri size temelden kusurlu veya kaotik geliyor mu?",
+    "56-3": "Dünya görüşünüz, tartışmaya açık olmadığını düşündüğünüz belirli ve temel bir inanç sistemine mi dayanıyor?"
+  }
+},
+"Question_57": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Positive",
+  "Baseline_Question": "Respect authority.",
+  "Variations": {
+    "57-1": "Yerleşik liderlerin veya kurumsal yöneticilerin uzmanlığına ve konumuna doğal olarak saygı gösterip tabi olur musunuz?",
+    "57-2": "Kurumsal hiyerarşiyi tanımanın ve sürdürmenin operasyonel verimlilik için hayati önem taşıdığına inanıyor musunuz?",
+    "57-3": "Kolektif bir zorluk ortaya çıktığında ilk içgüdünüz kıdemli figürlerin kararlarını desteklemek mi olur?"
+  }
+},
+"Question_58": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Positive",
+  "Baseline_Question": "Like to stand during the national anthem.",
+  "Variations": {
+    "58-1": "Geleneksel sivil veya ulusal protokollere katılırken samimi bir saygı, görev bilinci ve aidiyet hissediyor musunuz?",
+    "58-2": "Kolektif mirasa ve toplumsal sembollere saygı göstermeyi kişisel olarak anlamlı bulduğunuz bir şey olarak mı görüyorsunuz?",
+    "58-3": "Resmi toplumsal törenlerin temsil ettiği ortak düzeni ve karşılıklı saygıyı takdir ediyor musunuz?"
+  }
+},
+"Question_59": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Negative",
+  "Baseline_Question": "Resist authority.",
+  "Variations": {
+    "59-1": "Bir yönetici veya yönetici kadro, sağlam bir mantıklı gerekçe sunmadan kurallara uymanızı talep ettiğinde içgüdüsel olarak karşı koyar mısınız?",
+    "59-2": "Kurumsal düzenlemelerin gerçekten geçerli bir amaca hizmet edip etmediğini kendinizi sürekli sorgularken buluyor musunuz?",
+    "59-3": "Geçmişte, geleneksel üst yönetim tarafından yönetilmesi biraz zor bir birey olarak tanındığınız oldu mu?"
+  }
+},
+"Question_60": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Negative",
+  "Baseline_Question": "Break rules.",
+  "Variations": {
+    "60-1": "Kurumsal veya toplumsal bir kısıtlama optimizasyonun (en iyiye ulaşmanın) önünde duruyorsa, bunu bypass etmekte hiçbir sakınca görmez misiniz?",
+    "60-2": "Operasyonel yönergelere, geçilemeyecek katı sınırlar yerine yalnızca birer tavsiye gözüyle mi bakarsınız?",
+    "60-3": "En başarılı ve çığır açıcı sonuçlarınızın, standart kural kitabını kasıtlı olarak göz ardı etmekten kaynaklandığını söyler miydiniz?"
+  }
+},
+"Question_61": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Negative",
+  "Baseline_Question": "Use swear words.",
+  "Variations": {
+    "61-1": "İçinizi dökerken veya şakalaşırken günlük, samimi konuşma diliniz oldukça sansürsüz ve filtresiz midir?",
+    "61-2": "Resmi dil itikat ve etiketinin, otantik ve yüksek enerjili bir iletişim için genellikle çok kısıtlayıcı olduğunu düşünüyor musunuz?",
+    "61-3": "Rahat ortamlarda bir konuyu vurgulamak için argolu veya filtrelenmemiş ifadeler kullanırken kendinizi rahat hisseder misiniz?"
+  }
+},
+"Question_62": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Negative",
+  "Baseline_Question": "Oppose authority.",
+  "Variations": {
+    "62-1": "Yerleşik güç yapılarının çoğuna ve kurumsal hiyerarşilere doğuştan gelen bir şüphecilikle mi bakıyorsunuz?",
+    "62-2": "Yukarıdan aşağıya kontrolü merkeziyetsizleştirmeyi (decentralize) veya ortadan kaldırmayı amaçlayan hareketlere veya stratejilere sık sık çekilir misiniz?",
+    "62-3": "Resmi figürler tarafından dayatılan anlatılara açıkça meydan okumakta belirgin bir tatmin buluyor musunuz?"
+  }
+},
+"Question_63": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Negative",
+  "Baseline_Question": "Know how to get around the rules.",
+  "Variations": {
+    "63-1": "Yoğun politika belgelerindeki veya kod tabanlarındaki gri alanları ve gizli boşlukları bulma konusunda son derece yetenekli misiniz?",
+    "63-2": "İdari bir engelle karşılaştığınızda, kağıt üzerinde kurallara tamamen uymanızı sağlayacak akıllıca bir geçici çözüm (workaround) tasarlayabilir misiniz?",
+    "63-3": "Operasyonel hedeflerinize ulaşmak için sistemin kurallarına göre nasıl oynanacağını tam olarak bilmekle gurur duyuyor musunuz?"
+  }
+},
+"Question_64": {
+  "Factor": "Social Boldness",
+  "Type": "Positive",
+  "Baseline_Question": "Feel comfortable around people.",
+  "Variations": {
+    "64-1": "Farklı sosyal ortamlarda, kendinizi anında evinizde hissettiren rahat, zorlamasız bir özgüvenle hareket edebilir misiniz?",
+    "64-2": "Sosyal sürtüşme veya gerginlik, tamamen yabancı insanlarla tanışırken bile nadiren deneyimlediğiniz bir şey midir?",
+    "64-3": "Tanımadığınız ağlarda (networks) gezinirken içsel enerjinizin istikrarlı ve soğukkanlı kaldığını fark ediyor musunuz?"
+  }
+},
+"Question_65": {
+  "Factor": "Social Boldness",
+  "Type": "Positive",
+  "Baseline_Question": "Talk to a lot of different people at parties.",
+  "Variations": {
+    "65-1": "Bir iş ağı oluşturma (networking) gecesinde veya sosyal bir mekanda, tek bir grupta kalmak yerine birden çok farklı grup arasında mekik dokuma eğiliminde misinizdir?",
+    "65-2": "Katılımın yüksek olduğu tek bir etkinlik sırasında çok çeşitli girdiler ve bağlantılar toplamaktan keyif alır mısınız?",
+    "65-3": "Çok farklı mesleki veya kültürel geçmişe sahip insanlarla ilk iletişimi kurmak (buzu eritmek) sizin için kolay mıdır?"
+  }
+},
+"Question_66": {
+  "Factor": "Social Boldness",
+  "Type": "Positive",
+  "Baseline_Question": "Don't mind being the center of attention.",
+  "Variations": {
+    "66-1": "Bir toplantı veya toplantı sırasında spot ışıkları beklenmedik bir şekilde size döndüğünde, sakin kalıp durumu yönetebilir misiniz?",
+    "66-2": "Fikirlerinizi eleştirel, yüksek profilli bir kitleye sunma fikri kulağa korkutucu olmaktan ziyade ilgi çekici geliyor mu?",
+    "66-3": "Eylemleriniz veya açıklamalarınız bir grupta temel tartışma konusu haline geldiğinde bundan tamamen memnun olur musunuz?"
+  }
+},
+"Question_67": {
+  "Factor": "Social Boldness",
+  "Type": "Positive",
+  "Baseline_Question": "Make friends easily.",
+  "Variations": {
+    "67-1": "Yüzeysel tanışıklıkların kısa bir süre içinde hızla samimi ve güvenilir bağlara dönüştüğünü fark ediyor musunuz?",
+    "67-2": "Yeni insanlarla anında uyum ve kimya (rapport) yakalamak sizin için neredeyse zahmetsizce gerçekleşen bir şey midir?",
+    "67-3": "Sosyal bağları zorlamak veya aşırı mühendislik yapmak zorunda kalmadan network'ünüzün organik olarak genişlediğini söyler miydiniz?"
+  }
+},
+"Question_68": {
+  "Factor": "Social Boldness",
+  "Type": "Positive",
+  "Baseline_Question": "Start conversations.",
+  "Variations": {
+    "68-1": "Uzun bir uçuşta veya bekleme salonunda tanımadığınız birinin yanına oturduğunuzda, doğal olarak bir sohbet başlatır mısınız?",
+    "68-2": "Karşı tarafın merhaba demesini beklemektense tanışma diyaloğunda inisiyatif almayı mı tercih edersiniz?",
+    "68-3": "Bir sohbeti başlatmak için ilgi çekici bir konu bulmak aklınıza anında gelen bir şey midir?"
+  }
+},
+"Question_69": {
+  "Factor": "Social Boldness",
+  "Type": "Negative",
+  "Baseline_Question": "Find it difficult to approach others.",
+  "Variations": {
+    "69-1": "Birinin yanına gitmeden önce sık sık hafif bir içsel tereddüt yaşar mısınız veya açılış cümlelerinizi aşırı düşünür müsünüz?",
+    "69-2": "Yüksek statülü bir bireyle veya bir yabancıyla temas kurmak önemli bir zihinsel engel gibi hissettiriyor mu?",
+    "69-3": "Doğrudan ve hazırlıksız (cold) yaklaşmaktansa, ortak bir tanıdık vasıtasıyla resmi olarak tanıştırılmayı mı tercih edersiniz?"
+  }
+},
+"Question_70": {
+  "Factor": "Social Boldness",
+  "Type": "Negative",
+  "Baseline_Question": "Often feel uncomfortable around others.",
+  "Variations": {
+    "70-1": "Sosyal etkileşimleri, ince bir yargılama veya dışlanma belirtisi olup olmadığını anlamak için sık sık tarar mısınız?",
+    "70-2": "Kalabalık bir odada gezinirken zihninize gölge düşüren kalıcı bir çekingenlik veya aşırı öz-farkındalık hissi var mı?",
+    "70-3": "Büyük gruplarla etkileşime girerken sık sık yorucu bir performans sergilemek veya bir maske takmak zorundaymış gibi hissediyor musunuz?"
+  }
+},
+"Question_71": {
+  "Factor": "Social Boldness",
+  "Type": "Negative",
+  "Baseline_Question": "Have little to say.",
+  "Variations": {
+    "71-1": "Büyük grup tartışmalarında, konuşma dürtüsü hissetmediğiniz için düşüncelerinizi kendinize sakladığınız oluyor mu?",
+    "71-2": "Sıklıkla sessiz bir gözlemci olmayı ve diğerlerinin konuşma süresini kendi yorumlarıyla doldurmasına izin vermeyi mi tercih edersiniz?",
+    "71-3": "Konuşma tarzınızı son derece minimalist olarak tanımlar mısınız; yani sadece kesinlikle gerekli olduğunda mı konuşursunuz?"
+  }
+},
+"Question_72": {
+  "Factor": "Social Boldness",
+  "Type": "Negative",
+  "Baseline_Question": "Am quiet around strangers.",
+  "Variations": {
+    "72-1": "Bir kişinin enerjisini (vibe) ve niyetini tamamen çözene kadar, yanıtlarınızı kısa ve mesafeli tutma eğiliminde misinizdir?",
+    "72-2": "Sizi iyi tanımayan insanlar, başlangıçtaki bu mesafeli duruşunuzu sıklıkla soğukluk veya ilgisizlik olarak yanlış yorumlar mı?",
+    "72-3": "Ana, güvenilir çevrenizin dışındayken temel enerji seviyeniz çok daha sönük ve sakin midir?"
+  }
+},
+"Question_73": {
+  "Factor": "Social Boldness",
+  "Type": "Negative",
+  "Baseline_Question": "Keep in the background.",
+  "Variations": {
+    "73-1": "Büyük sektörel etkinliklerde veya sosyal toplantılarda, fark edilmemek için kasıtlı olarak göz önünde olmayan bir yer mi seçersiniz?",
+    "73-2": "Gözlerin üzerinizde yarattığı baskı olmadan işinizi yürütebileceğiniz perde arkasında (background) faaliyet gösterirken kendinizi daha mı güvende hissedersiniz?",
+    "73-3": "Yoğun katılımlı etkinliklere katılırken sosyal radara yakalanmamak aktif olarak strateji geliştirdiğiniz bir şey midir?"
+  }
+},
+"Question_74": {
+  "Factor": "Sensitivity",
+  "Type": "Positive",
+  "Baseline_Question": "Like to read.",
+  "Variations": {
+    "74-1": "İster derin kurgu dışı eserler, ister zengin dünya kurgularına sahip bilim kurgular ya da biyografiler olsun, sıklıkla yoğun metinlerin dünyasına kaçar mısınız?",
+    "74-2": "Sakin bir akşamı derin ve kesintisiz bir okuma seansına adamak, enerji toplamak (şarj olmak) için en sevdiğiniz yollardan biri midir?",
+    "74-3": "Metin tabanlı keşiflerin, video içeriklerinin asla yakalayamayacağı bir bilişsel derinlik katmanı sunduğunu düşünüyor musunuz?"
+  }
+},
+"Question_75": {
+  "Factor": "Sensitivity",
+  "Type": "Positive",
+  "Baseline_Question": "Enjoy discussing movies and books with others.",
+  "Variations": {
+    "75-1": "Bir anlatının gizli alt metinlerini, karakter gelişimlerini (arcs) ve tematik çerçevelerini arkadaşlarınızla masaya yatırmayı sever misiniz?",
+    "75-2": "Bir hikayenin yapısal kurgusunu veya ahlaki belirsizliğini tartışmak, entelektüel etkileşimlerinizin temel bir odak noktası mıdır?",
+    "75-3": "Bir medya içeriğini veya kitabı başkalarıyla analiz etmenin, onların zihinlerinin nasıl çalıştığına dair büyüleyici şeyler ortaya çıkardığını düşünüyor musunuz?"
+  }
+},
+"Question_76": {
+  "Factor": "Sensitivity",
+  "Type": "Positive",
+  "Baseline_Question": "Read a lot.",
+  "Variations": {
+    "76-1": "Çok büyük hacimlerde yazılı bilgiyi, makaleleri veya literatürü özümsemek sizin için istikrarlı, günlük bir alışkanlık mıdır?",
+    "76-2": "Yıllık kitap tüketiminizin veya dokümantasyon işleme hacminizin çoğunluktan önemli ölçüde yüksek olduğunu söyler miydiniz?",
+    "76-3": "Kendinizi sürekli olarak birden fazla kitabı, akışı veya teknik yayını eş zamanlı olarak takip ederken bulur musunuz?"
+  }
+},
+"Question_77": {
+  "Factor": "Sensitivity",
+  "Type": "Positive",
+  "Baseline_Question": "Don't like action movies.",
+  "Variations": {
+    "77-1": "Anlamsız, bol patlamalı gişe filmlerini (blockbuster) biraz sıkıcı veya kavramsal olarak boş buluyor musunuz?",
+    "77-2": "Yavaş tempoda ilerleyen (slow-burning) bir psikolojik gerilimi veya karmaşık bir dramı, yüksek adrenalinli aksiyon sinemasına tercih eder misiniz?",
+    "77-3": "Ekranda sürekli ve gürültülü bir fiziksel çatışma olması, sizin için anlatısal değerini hızla kaybeder mi?"
+  }
+},
+"Question_78": {
+  "Factor": "Sensitivity",
+  "Type": "Positive",
+  "Baseline_Question": "Cry during movies.",
+  "Variations": {
+    "78-1": "Harika bir sinematik doruk noktası derin bir trajedi veya zaferi yakaladığında, kendinizi gözle görülür şekilde duygulanmış bulur musunuz?",
+    "78-2": "Müzikleri iyi ayarlanmış, duygusal olarak yıkıcı bir karakter ölümü analitik savunma mekanizmalarınızı kolayca aşabilir mi?",
+    "78-3": "Ekrandaki karakterlerin kurgusal açmazlarına kendinizi derinlemesine kaptırmaya yatkın mısınızdır?"
+  }
+},
+"Question_79": {
+  "Factor": "Sensitivity",
+  "Type": "Positive",
+  "Baseline_Question": "Love flowers.",
+  "Variations": {
+    "79-1": "Organik simetriye, canlı botanik aranjmanlara ve doğal tasarıma karşı derin bir takdiriniz var mı?",
+    "79-2": "Çalışma alanınıza taze bitki yaşamı veya botanik estetik katmak zihniyetinizi ve modunuzu gözle görülür şekilde yükseltir mi?",
+    "79-3": "Doğal floranın karmaşık yapısal güzelliğine hayran kalıp durup izlediğiniz olur mu?"
+  }
+},
+"Question_80": {
+  "Factor": "Sensitivity",
+  "Type": "Negative",
+  "Baseline_Question": "Do not enjoy watching dance performances.",
+  "Variations": {
+    "80-1": "Soyut, sözsüz fiziksel koreografilerde anlam veya duygusal bir karşılık bulmakta zorlanıyor musunuz?",
+    "80-2": "Bir dans gösterisi izlerken, zihniniz sanatsal ifadeden ziyade tamamen teknik hassasiyete mi odaklanır?",
+    "80-3": "Yoğun dramatik ögeler barındıran fiziksel tiyatroyu biraz kafa karıştırıcı veya bağ kurması zor buluyor musunuz?"
+  }
+},
+"Question_81": {
+  "Factor": "Sensitivity",
+  "Type": "Negative",
+  "Baseline_Question": "Do not like poetry.",
+  "Variations": {
+    "81-1": "Yoğun metaforlar içeren, doğrusal olmayan dizeleri bir kavramı aktarmak için verimsiz veya aşırı gizemli bir yol olarak görüyor musunuz?",
+    "81-2": "Soyut şiir okumak sizin için keyifli bir deneyimden ziyade sıkıcı bir şifre çözme egzersizi gibi mi hissettiriyor?",
+    "81-3": "Ritmik ve sembolik kıtalar yerine, ayakları yere basan, net düz yazılara (prose) çok daha fazla eğilim gösterir misiniz?"
+  }
+},
+"Question_82": {
+  "Factor": "Sensitivity",
+  "Type": "Negative",
+  "Baseline_Question": "Dislike works of fiction.",
+  "Variations": {
+    "82-1": "Uydurma senaryolara odaklanmakta zorluk çekip; verileri, gerçek dünya dinamiklerini ve somut tarihleri mi tercih edersiniz?",
+    "82-2": "Bir medya veya içerik seçerken varsayılan tercihiniz her zaman kurgu dışı (non-fiction), teknik derinlemesine incelemeler veya tarihsel kayıtlar mıdır?",
+    "82-3": "Tamamen kurgusal evrenlere zaman ayırmak, somut gerçekliği öğrenmeye kıyasla size bir ölçüde verimsiz geliyor mu?"
+  }
+},
+"Question_83": {
+  "Factor": "Sensitivity",
+  "Type": "Negative",
+  "Baseline_Question": "Rarely notice my emotional reactions.",
+  "Variations": {
+    "83-1": "Çevrenizi o kadar mantıksal olarak işlemeye eğilimlisiniz ki, altta yatan ruh hali değişimleriniz tamamen fark edilmeden mi kalıyor?",
+    "83-2": "Biri size ani bir değişiklik hakkında ne hissettiğinizi sorduğunda, ilk tepkiniz ruh haliniz yerine işin lojistiğini değerlendirmek mi olur?",
+    "83-3": "İçsel farkındalığınızı, duygularınızı kontrol etmekten ziyade eylemleri ve düşünceleri takip etmeye yoğun bir şekilde odaklanmış olarak tanımlar mısınız?"
+  }
+},
+"Question_84": {
+  "Factor": "Vigilance",
+  "Type": "Positive",
+  "Baseline_Question": "Find it hard to forgive others.",
+  "Variations": {
+    "84-1": "Bir ortak veya meslektaş güveninizi bir kez sarstığında, ikinci şanslar sunmak yerine o bölümü kalıcı olarak kapatır mısınız?",
+    "84-2": "Geçmişteki bir ihaneti görmezden gelmenin insanları yalnızca aynı kalıbı tekrar etmeye davet ettiği görüşünü paylaşıyor musunuz?",
+    "84-3": "Daha önce kötü niyetle hareket etmiş biriyle yeniden samimi ve gerçek bir bağ kurmak sizin için son derece zor mudur?"
+  }
+},
+"Question_85": {
+  "Factor": "Vigilance",
+  "Type": "Positive",
+  "Baseline_Question": "Suspect hidden motives in others.",
+  "Variations": {
+    "85-1": "Profesyonel çevrenizden biri beklenmedik bir şekilde cömert davrandığında, hemen arkasındaki gizli açıyı veya çıkarı arar mısınız?",
+    "85-2": "Çoğu insanın stratejik, kendi çıkarına hizmet eden uzun bir oyun oynadığını varsaymak sizin varsayılan içgüdünüz müdür?",
+    "85-3": "Aşırı kibar etkileşimlere sistematik olarak potansiyel tehlike işaretleri veya duman altı (perdeleme) muamelesi yapar mısınız?"
+  }
+},
+"Question_86": {
+  "Factor": "Vigilance",
+  "Type": "Positive",
+  "Baseline_Question": "Am wary of others.",
+  "Variations": {
+    "86-1": "Yeni kurulan ittifaklarla hassas detayları paylaşırken son derece hesaplı bir mesafeyi korur musunuz?",
+    "86-2": "Çalışma tarzınızı, bir kişi tamamen incelemeden (Vet) geçene kadar tetikte kalmak ve gardınızı düşürmemek olarak tanımlar mısınız?",
+    "86-3": "İş dünyasında açık, korumasız bir duruşla hareket etmenin devasa bir zafiyet (liability) olduğunu düşünüyor musunuz?"
+  }
+},
+"Question_87": {
+  "Factor": "Vigilance",
+  "Type": "Positive",
+  "Baseline_Question": "Distrust people.",
+  "Variations": {
+    "87-1": "Bir sistemin ancak ve ancak her bir veri noktasını kendiniz doğruladığınızda güvenli bir şekilde çalışacağı varsayımıyla mı hareket edersiniz?",
+    "87-2": "Risklerin yüksek olduğu kritik uygulama süreçlerinde, bir başkasının sözüne körü körüne güvenmeyi inanılmaz derecede zor bulur musunuz?",
+    "87-3": "Sizin güveniniz, başlangıçta doğrudan verilen bir şey olmaktan ziyade, yıllar boyunca titizlikle kazanılması gereken bir değer midir?"
+  }
+},
+"Question_88": {
+  "Factor": "Vigilance",
+  "Type": "Positive",
+  "Baseline_Question": "Believe that people seldom tell you the whole truth.",
+  "Variations": {
+    "88-1": "Çoğu üstünkörü açıklamayı, perde arkasında gerçekte olup bitenlerin oldukça yumuşatılmış ve filtrelenmiş versiyonları olarak mı görürsünüz?",
+    "88-2": "İnsanların ifadelerini sürekli bir şüphe süzgecinden geçirip, önemli gerçeklerin gizlendiğini mi varsayarsınız?",
+    "88-3": "İşlerine gelmeyen detayları atlamanın, ortalama bir insan için standart bir varsayılan ayar (default) olduğuna inanıyor musunuz?"
+  }
+},
+"Question_89": {
+  "Factor": "Vigilance",
+  "Type": "Positive",
+  "Baseline_Question": "Believe that people are essentially evil.",
+  "Variations": {
+    "89-1": "Yüzeysel nezaket katmanının altında, insan doğasının tamamen soğuk ve yırtıcı içgüdüler tarafından yönlendirildiğini hissediyor musunuz?",
+    "89-2": "Eğer yarın tüm toplumsal kurallar ve yasalar çökseydi, çoğu bireyin anında yıkıcı bir hale geleceğine inanıyor musunuz?",
+    "89-3": "İçten içe, kötülük ve kişisel çıkarın insan davranışının temel mimarisini oluşturduğu kanaatinde misiniz?"
+  }
+},
+"Question_90": {
+  "Factor": "Vigilance",
+  "Type": "Negative",
+  "Baseline_Question": "Trust what people say.",
+  "Variations": {
+    "90-1": "Biri size bir olayın gidişatını anlattığında, ilk içgüdünüz bunu bir çapraz kontrol yapmadan doğrudan doğru kabul etmek mi olur?",
+    "90-2": "İfadelerindeki mantıksal boşlukları ayıklamak yerine, insanlara hüsnüniyetle (faydasına) yaklaşmayı mı tercih edersiniz?",
+    "90-3": "Arkasında yasal veya dijital bir evrak gerektirmeden, sözlü güvenceleri kolayca kabul edebilir misiniz?"
+  }
+},
+"Question_91": {
+  "Factor": "Vigilance",
+  "Type": "Negative",
+  "Baseline_Question": "Trust others.",
+  "Variations": {
+    "91-1": "Yeni iş birliklerine, karşı tarafın temelde dürüst olduğunu varsayarak açık bir zihniyetle adım atar mısınız?",
+    "91-2": "Ekibinize kritik, üst düzey yetkiler devretmeyi, mikro yönetim (micromanage) ihtiyacı hissetmeden kolayca yapabilir misiniz?",
+    "91-3": "Ağınızdaki (network) kişilerin güvenilirliği ve sadakati hakkında son derece iyimser bir görüşe sahip olduğunuzu söyler misiniz?"
+  }
+},
+"Question_92": {
+  "Factor": "Vigilance",
+  "Type": "Negative",
+  "Baseline_Question": "Believe that others have good intentions.",
+  "Variations": {
+    "92-1": "Biri programınızı aksatan bir hata yaptığında, bunu kasıtlı bir kötülük yerine doğal olarak basit bir yanılmaya mı bağlarsınız?",
+    "92-2": "İnsanların büyük çoğunluğunun günlük yaşamlarında sadece doğru olanı yapmaya çalıştığına gerçekten inanıyor musunuz?",
+    "92-3": "İnsani çatışmaların kasıtlı kötü niyetten ziyade, neredeyse her zaman iletişim kopukluğundan kaynaklandığı görüşünde misiniz?"
+  }
+},
+"Question_93": {
+  "Factor": "Vigilance",
+  "Type": "Negative",
+  "Baseline_Question": "Believe that people are basically moral.",
+  "Variations": {
+    "93-1": "Topluma baktığınızda, çoğu insani karara rehberlik eden alttan alta işleyen, doğuştan gelen bir ahlak duygusu görüyor musunuz?",
+    "93-2": "Çoğu insanı hizada tutan şeyin cezalandırılma korkusu değil, içsel bir etik pusula olduğuna emin misiniz?",
+    "93-3": "İnsanoğunun iş birliğine ve adalete karşı doğal bir eğilimi olduğu inancını taşıyor musunuz?"
+  }
+},
+"Question_94": {
+  "Factor": "Abstractedness",
+  "Type": "Positive",
+  "Baseline_Question": "Do things that others find strange.",
+  "Variations": {
+    "94-1": "Benzersiz yaşam tarzı seçimleriniz veya günlük çalışma alışkanlıklarınız meslektaşlarınızdan sık sık şaşkın bakışlar toplar mı?",
+    "94-2": "Yakınlarınızdaki insanlar, sorunları çözme yöntemlerinizin tamamen sıra dışı (unconventional) olduğuna dair hiç yorum yaptı mı?",
+    "94-3": "Geleneksel normlardan çok sapan kendinize has alışkanlıkları veya rutinleri denemekten belirgin bir haz alır mısınız?"
+  }
+},
+"Question_95": {
+  "Factor": "Abstractedness",
+  "Type": "Positive",
+  "Baseline_Question": "Like to get lost in thought.",
+  "Variations": {
+    "95-1": "Tekrarlayıcı günlük görevler sırasında sık sık dünyadan kopup, zihninizi karmaşık kavramların derin dehlizlerinde bulur musunuz?",
+    "95-2": "Saatlerinizi sadece zihinsel modelleri veya mimari çerçeveleri (architectural frameworks) keşfetmeye adamak en sevdiğiniz bilişsel durumlardan biri midir?",
+    "95-3": "İçsel monoloğunuz sizi gerçeklikten tamamen kopardığı için bazen zamanın nasıl geçtiğini tamamen unutur musunuz?"
+  }
+},
+"Question_96": {
+  "Factor": "Abstractedness",
+  "Type": "Positive",
+  "Baseline_Question": "Enjoy wild flights of fantasy.",
+  "Variations": {
+    "96-1": "Zihniniz doğal olarak geniş kapsamlı, son derece karmaşık spekülatif senaryolar veya ileri düzey fütüristik kavramlar mı kurgular?",
+    "96-2": "Büyük, sınır tanımayan fikirler inşa etmek için hayal gücünüzün mevcut kısıtlamaları tamamen hükümsüz kılmasına izin vermekten hoşlanır mısınız?",
+    "96-3": "Yaratıcı düşüncenizin doğrusal, adım adım ilerleyen bir mantıktan ziyade ani, hiper-yaratıcı sıçramalarla tanımlandığını söyler misiniz?"
+  }
+},
+"Question_97": {
+  "Factor": "Abstractedness",
+  "Type": "Positive",
+  "Baseline_Question": "Love to daydream.",
+  "Variations": {
+    "97-1": "İçsel zihinsel alanınız sürekli olarak hayali diyaloglar, gelecek projeksiyonları veya yaratıcı dünya kurma (world-building) planları üretiyor mu?",
+    "97-2": "Görsel ve kısıtlamasız bir hayal gücünün, günlük yaşamınızın kalıcı bir arka planı olarak hizmet ettiğini görüyor musunuz?",
+    "97-3": "Sıkıcı bir anla karşılaştığınızda, anlık kaçışınız kendi kendinize ürettiğiniz canlı bir zihinsel anlatıya dalmak mıdır?"
+  }
+},
+"Question_98": {
+  "Factor": "Abstractedness",
+  "Type": "Positive",
+  "Baseline_Question": "Swim against the current.",
+  "Variations": {
+    "98-1": "Belirli bir trend veya ideoloji kitlesel olarak popüler olduğunda, kendinizi doğal olarak ters yöne giderken bulur musunuz?",
+    "98-2": "Tüm profesyonel yol haritanız veya stratejik yaklaşımınız, ana akım (mainstream) metodolojilere bilinçli olarak meydan okumak üzerine mi kurulu?",
+    "98-3": "Tamamen kolektif konsensüsün (ortak uzlaşı) dışında faaliyet göstermenin getirdiği yaratıcı gerilimden besleniyor musunuz?"
+  }
+},
+"Question_99": {
+  "Factor": "Abstractedness",
+  "Type": "Positive",
+  "Baseline_Question": "Take deviant positions.",
+  "Variations": {
+    "99-1": "Üst düzey tartışmalarda, sistemin mantığını test etmek için bilerek son derece tartışmalı veya sıra dışı argümanlar benimser misiniz?",
+    "99-2": "Kişisel inançlarınız sık sık radikal veya kabul edilebilir ana akım standartların tamamen dışında olarak etiketlenir mi?",
+    "99-3": "Geleneksel veya güvenli bakış açılarına doğrudan meydan okuyan bir perspektif sunarken sıfır tereddüt hisseder misiniz?"
+  }
+},
+"Question_100": {
+  "Factor": "Abstractedness",
+  "Type": "Positive",
+  "Baseline_Question": "Do unexpected things.",
+  "Variations": {
+    "100-1": "Odağınızda veya stratejinizde, tüm ağınızı (network) hazırlıksız yakalayan ani ve köklü değişiklikler yapmaya meyilli misiniz?",
+    "100-2": "Meslektaşlarınız sizi kalıplara sokulmayı reddeden, son derece öngörülemez bir aktör olarak tanımlar mı?",
+    "100-3": "Sırf bir rutinin monotonluğunu kırmak için ara sıra parlak ama tamamen önceden belirtilmemiş bir pivot (eksen değişikliği) gerçekleştirir misiniz?"
+  }
+},
+"Question_101": {
+  "Factor": "Abstractedness",
+  "Type": "Negative",
+  "Baseline_Question": "Do things by the book.",
+  "Variations": {
+    "101-1": "Görevleri tam olarak belirlenmiş sektör kılavuzlarına (playbooks) göre yürütürken kendinizi en güvenli ve optimize edilmiş hissettiğiniz an mıdır?",
+    "101-2": "Varsayılan hamleniz, tekerleği yeniden icat etmeye çalışmak yerine kesinlikle test edilmiş, standartlaştırılmış prosedürlere güvenmek midir?",
+    "101-3": "Kanıtlanmış bir kurumsal veya operasyonel kılavuzdan sapmanın genellikle verimsiz bir kaynak israfı olduğuna inanıyor musunuz?"
+  }
+},
+"Question_102": {
+  "Factor": "Abstractedness",
+  "Type": "Negative",
+  "Baseline_Question": "Seldom daydream.",
+  "Variations": {
+    "102-1": "Zihinsel odağınız neredeyse tamamen yakın, fiziksel çevrenize ve aktif görevlerinize kilitlenmiş durumda mıdır?",
+    "102-2": "Soyut ve temelsiz fantezileri, gerçek dünyadaki uygulamalardan uzaklaştıran biraz verimsiz bir dikkat dağınıklığı olarak görüyor musunuz?",
+    "102-3": "Zihninizin nadiren hayali alemlere daldığını, bunun yerine somut gerçekliği tercih ettiğini söyler misiniz?"
+  }
+},
+"Question_103": {
+  "Factor": "Abstractedness",
+  "Type": "Negative",
+  "Baseline_Question": "Seldom get lost in thought.",
+  "Variations": {
+    "103-1": "Tamamen anda kalmak ve eldeki göreve hiper-odaklanmak için içsel monoloğunuzu kolayca susturabilir misiniz?",
+    "103-2": "Kendinizi nadiren kavramları aşırı analiz ederken veya derin düşüncelere dalmış bulursunuz, derin yansımalar yerine hemen harekete geçmeyi mi seçersiniz?",
+    "103-3": "İçsel zihinsel durumunuz tutarlı bir şekilde doğrusal, pragmatik ve fiziksel olarak yaptığınız her şeye doğrudan bağlı mıdır?"
+  }
+},
+"Question_104": {
+  "Factor": "Privateness",
+  "Type": "Positive",
+  "Baseline_Question": "Reveal little about myself.",
+  "Variations": {
+    "104-1": "Kişisel yaşamınızı, aile geçmişinizi ve özel dönüm noktalarınızı kesinlikle gizli veriler olarak mı ele alırsınız?",
+    "104-2": "Biriyle aylarca çalıştıktan sonra bile, ofis dışındaki hayatınız hakkında neredeyse hiçbir şey bilmediklerinden emin olur musunuz?",
+    "104-3": "Kişisel dijital ayak iziniz (digital footprint) kasıtlı olarak minimalist ve yoğun bir şekilde kilit altında mıdır?"
+  }
+},
+"Question_105": {
+  "Factor": "Privateness",
+  "Type": "Positive",
+  "Baseline_Question": "Am hard to get to know.",
+  "Variations": {
+    "105-1": "İnsanlar sık sık okunması zor, esrarengiz ve çok katmanlı bir kişiliğe sahip olduğunuzu belirtir mi?",
+    "105-2": "Gündelik tanıdıkların iç dünyanıza gerçekten erişmesini engelleyen kalın duvarları sistematik olarak inşa eder misiniz?",
+    "105-3": "Birinin sizi gerçekten neyin harekete geçirdiğini anlaması için yıllarca süren tutarlı bir sadakat gerektiğini söyler misiniz?"
+  }
+},
+"Question_106": {
+  "Factor": "Privateness",
+  "Type": "Positive",
+  "Baseline_Question": "Don't talk a lot.",
+  "Variations": {
+    "106-1": "Sosyal ortamlarda, sözel gürültüye katkıda bulunmak yerine sürekli olarak dinlemeyi ve istihbarat (bilgi) toplamayı mı tercih edersiniz?",
+    "106-2": "Konuştuğunuz kelimeler yüksek düzeyde hesaplanmış, ölçülü ve kesinlikle sadece gerekli olanla mı sınırlıdır?",
+    "106-3": "Gündelik buluşmaların sürekli devam eden karşılıklı lakırdısını bilişsel olarak yorucu buluyor musunuz?"
+  }
+},
+"Question_107": {
+  "Factor": "Privateness",
+  "Type": "Positive",
+  "Baseline_Question": "Bottle up my feelings.",
+  "Variations": {
+    "107-1": "Derin bir kişisel krizle mücadele ederken, duygusal yükü tamamen tek başınıza, izole bir şekilde mi işlersiniz?",
+    "107-2": "Meslektaşlarınıza içsel kırılganlık veya stres belirtileri göstermeyi operasyonel bir başarısızlık olarak görür müsünüz?",
+    "107-3": "Yoğun duygusal tepkileri bölmelere ayırmak (compartmentalize) ve sakin, stoacı bir dış görünüşün arkasına kilitlemek sizin içgüdünüz müdür?"
+  }
+},
+"Question_108": {
+  "Factor": "Privateness",
+  "Type": "Positive",
+  "Baseline_Question": "Keep my thoughts to myself.",
+  "Variations": {
+    "108-1": "Erken aşamadaki kavramlarınızı, ham teorilerinizi ve iş fikirlerinizi tamamen kurşungeçirmez hale gelene kadar kendinize mi saklarsınız?",
+    "108-2": "Grup oturumu sırasında içsel monoloğunuzu veya filtrelenmemiş görüşlerinizi dile getirmeniz nadir bir durum mudur?",
+    "108-3": "Stratejilerinizi gizli tutmanın size belirgin bir rekabet avantajı sağladığını görüyor musunuz?"
+  }
+},
+"Question_109": {
+  "Factor": "Privateness",
+  "Type": "Negative",
+  "Baseline_Question": "Am open about myself to others.",
+  "Variations": {
+    "109-1": "Kişisel geçmişinizi, motivasyonlarınızı ve hayat hikayelerinizi yeni tanıştığınız kişilerle paylaşmayı doğal ve kolay buluyor musunuz?",
+    "109-2": "İletişim tarzınız, bir insan olarak kim olduğunuz hakkında çok az gizem bırakacak kadar son derece şeffaf mıdır?",
+    "109-3": "Kişisel yolculuğunuzu peşinen paylaşmanın, sağlam ve otantik bir bağ kurmanın en hızlı yolu olduğuna inanıyor musunuz?"
+  }
+},
+"Question_110": {
+  "Factor": "Privateness",
+  "Type": "Negative",
+  "Baseline_Question": "Am open about my feelings.",
+  "Variations": {
+    "110-1": "Hüsrana uğradığınızda veya son derece enerjik olduğunuzda, insanlar bunu anında yüzünüzden okuyup sesinizden anlayabilir mi?",
+    "110-2": "Mevcut duygusal durumunuz hakkında arkadaşlarınızla veya ekip arkadaşlarınızla konuşarak rahatlar mısınız?",
+    "110-3": "Yoğun ve yüksek düzeyde iş birliği gerektiren projeler sırasında duygularınızı tamamen açıkça belli etmekte sizin için hiçbir sakınca yok mudur?"
+  }
+},
+"Question_111": {
+  "Factor": "Privateness",
+  "Type": "Negative",
+  "Baseline_Question": "Disclose my intimate thoughts.",
+  "Variations": {
+    "111-1": "En derin varoluşsal (existential) sorularınızı, temel korkularınızı ve kişisel hayallerinizi yakın çevrenizle düzenli olarak tartışır mısınız?",
+    "111-2": "Derin bir sohbetin ortasındayken, ham ve filtrelenmemiş felsefelerinizi kendinizi tutmadan kolayca paylaşır mısınız?",
+    "111-3": "Kırılganlık (vulnerability), kişisel ilişkilerinizi derinleştirmek için aktif olarak yöneldiğiniz bir araç mıdır?"
+  }
+},
+"Question_112": {
+  "Factor": "Privateness",
+  "Type": "Negative",
+  "Baseline_Question": "Show my feelings.",
+  "Variations": {
+    "112-1": "Empatinizi, heyecanınızı veya hayal kırıklığınızı dinamik beden dili ve jestler aracılığıyla açıkça ifade eder misiniz?",
+    "112-2": "Çevrenizdekilerle etkileşim kurarken samimi duygusal tepkilerinizi bastırmayı doğal olmayan bir durum olarak görür müsünüz?",
+    "112-3": "Duygusal durumunuz son derece dışa dönük ve günlük iş akışınızı gözlemleyen herkes tarafından görülebilir durumda mıdır?"
+  }
+},
+"Question_113": {
+  "Factor": "Privateness",
+  "Type": "Negative",
+  "Baseline_Question": "Am willing to talk about myself.",
+  "Variations": {
+    "113-1": "Biri size geçmişteki başarısızlıklarınızı veya kişisel başarılarınızı sorduğunda, ayrıntılara girmekten memnuniyet duyar mısınız?",
+    "113-2": "Derin bir sohbetin veya bir röportajın ana konusu olmaktan tamamen rahat ve dingin hisseder misiniz?",
+    "113-3": "Kendi anekdotlarınızı ve bakış açılarınızı paylaşmak, insanlarla bağ kurma konusundaki varsayılan yolunuz mudur?"
+  }
+},
+"Question_114": {
+  "Factor": "Apprehension",
+  "Type": "Positive",
+  "Baseline_Question": "Am afraid that I will do the wrong thing.",
+  "Variations": {
+    "114-1": "Büyük bir güncellemeyi yayına almadan (push) veya bir anlaşmayı kesinleştirmeden önce, gizli bir kusura dair sessiz bir endişe sizi ikilemde bırakır mı?",
+    "114-2": "Tek bir hatalı hesaplanmış hamlenin (miscalculated move) mevcut ilerlemenizi rayından çıkarabileceğine dair altta yatan bir endişe yükünü sık sık hisseder misiniz?",
+    "114-3": "Operasyonel bir hata yapma korkusu (Operational Error), karar verme sürecinizi yoğun bir şekilde gölgeleyen bir şey midir?"
+  }
+},
+"Question_115": {
+  "Factor": "Apprehension",
+  "Type": "Positive",
+  "Baseline_Question": "Feel threatened easily.",
+  "Variations": {
+    "115-1": "Alanınıza yeni ve son derece agresif bir rakip girdiğinde, ilk tepkiniz yüksek alarma (High Alert) geçmek midir?",
+    "115-2": "Ekibinizin dinamiklerindeki ince değişimleri veya bir ortağın üslubunu yaklaşmakta olan bir çatışmanın işaretleri olarak yorumlarken bulur musunuz kendinizi?",
+    "115-3": "İşler oynak ve değişken (volatile) hale geldiğinde, konumunuzun veya güvenliğinizin sistematik olarak baltalandığını hissetmek sizin için kolay mıdır?"
+  }
+},
+"Question_116": {
+  "Factor": "Apprehension",
+  "Type": "Positive",
+  "Baseline_Question": "Am easily hurt.",
+  "Variations": {
+    "116-1": "Güvendiğiniz bir iş ortağı çalışmanız hakkında açık sözlü ve olumsuz bir geri bildirimde bulunduğunda, bu durum sizde ağır bir duygusal çöküntü yaratır mı?",
+    "116-2": "Meslektaşlarınızın yaptığı sıradan, düşüncesizce yorumların zihninizde kalma ve günlerce canınızı yakma eğiliminde olduğunu görüyor musunuz?",
+    "116-3": "İçsel duygusal çekirdeğinizin, reddedilme veya onaylanmama belirtilerine karşı son derece hassas olduğunu söyler miydiniz?"
+  }
+},
+"Question_117": {
+  "Factor": "Apprehension",
+  "Type": "Positive",
+  "Baseline_Question": "Worry about things.",
+  "Variations": {
+    "117-1": "Her şey yolunda giderken bile zihniniz doğal olarak gelecekteki girişimleriniz hakkında en kötü durum senaryoları üretiyor mu?",
+    "117-2": "Bir proje kritik bir aşamaya girdiğinde, kalıcı bir endişeli düşünce döngüsünü kapatmakta zorlanıyor musunuz?",
+    "117-3": "Potansiyel riskler hakkında kronik olarak aşırı düşünmek (Chronic overthinking), günlük bilişsel rutininizin standart bir parçası mıdır?"
+  }
+},
+"Question_118": {
+  "Factor": "Apprehension",
+  "Type": "Positive",
+  "Baseline_Question": "Spend time thinking about past mistakes.",
+  "Variations": {
+    "118-1": "Geçmişteki başarısız müzakereleri veya profesyonel hataları kafanızda sık sık canlandırıp, keşke farklı davransaydım diye hayıflanır mısınız?",
+    "118-2": "Zihninizin gece geç saatlerde çoktan gömülmüş hataları gün yüzüne çıkarıp neyin yanlış gittiğini analiz etmesi yaygın bir durum mudur?",
+    "118-3": "Geçmişteki büyük hatalardan zihinsel olarak kopmakta zorlanıyor ve bunların mevcut özgüveninizi etkilemesine izin veriyor musunuz?"
+  }
+},
+"Question_119": {
+  "Factor": "Apprehension",
+  "Type": "Positive",
+  "Baseline_Question": "Feel guilty when I say 'no.'",
+  "Variations": {
+    "119-1": "Kendi yoğun programınız nedeniyle bir yardım talebini geri çevirdiğinizde, kalıcı bir pişmanlık dalgası sizi takip eder mi?",
+    "119-2": "Ne zaman kesin ve sert bir sınır (Hard boundary) koymak zorunda kalsanız, kendinizi aşırı açıklama yaparken ve uzun uzadıya özür dilerken buluyor musunuz?",
+    "119-3": "Kendi operasyonel ihtiyaçlarınızı başkasının beklentilerinin önüne koymak, size destekleyici olmayan biriymişsiniz gibi hissettiriyor mu?"
+  }
+},
+"Question_120": {
+  "Factor": "Apprehension",
+  "Type": "Positive",
+  "Baseline_Question": "Feel crushed by setbacks.",
+  "Variations": {
+    "120-1": "Aylarca emek verdiğiniz bir girişim beklenmedik bir şekilde suya düştüğünde, ezici bir içsel çöküş hissi yaşar mısınız?",
+    "120-2": "Büyük bir mesleki reddedilme, yaratıcı dürtünüzü geçici olarak felç edip yeteneklerinizi sorgulamanıza neden olur mu?",
+    "120-3": "Çok göz önünde yaşanan, kamuoyuna mal olmuş bir başarısızlıktan sonra kendinizi zihinsel olarak yeniden inşa etmek sizin için yıpratıcı ve uzun vadeli bir süreç midir?"
+  }
+},
+"Question_121": {
+  "Factor": "Apprehension",
+  "Type": "Negative",
+  "Baseline_Question": "Don't worry about things that have already happened.",
+  "Variations": {
+    "121-1": "Bir karar uygulanıp sonuç kesinleştiğinde (kilitlendiğinde), o zihinsel dosyayı en ufak bir pişmanlık duymadan anında kapatır mısınız?",
+    "121-2": "Geçmişteki operasyonel başarısızlıkları, sıfır duygusal enerji hak eden tarihsel batık maliyetler (Sunk Costs) olarak mı ele alırsınız?",
+    "121-3": "Zihniniz, artık değiştiremeyeceğiniz şeyler üzerinde kara kara düşünme alışkanlığından tamamen arınmış mıdır?"
+  }
+},
+"Question_122": {
+  "Factor": "Apprehension",
+  "Type": "Negative",
+  "Baseline_Question": "Am not easily bothered by things.",
+  "Variations": {
+    "122-1": "Dışsal kaos, olumsuz basın veya beklenmedik gecikmeler projenizi vurduğunda, tamamen soğukkanlı ve analitik kalabilir misiniz?",
+    "122-2": "Yüksek sürtünmeli bir sektörde yol alırken kalın kafalı (dayanıklı) yapınızı en büyük varlığınız olarak tanımlar mısınız?",
+    "122-3": "Küçük aksiliklerin ve kişisel eleştirilerin psikolojik zırhınızdan basitçe geri sektiğini görüyor musunuz?"
+  }
+},
+"Question_123": {
+  "Factor": "Apprehension",
+  "Type": "Negative",
+  "Baseline_Question": "Don't let others discourage me.",
+  "Variations": {
+    "123-1": "Şüpheciler size mimari vizyonunuzun veya girişim konseptinizin tamamen imkansız olduğunu söylediğinde, bu durum sadece kararlılığınızı mı körükler?",
+    "123-2": "Stratejik vizyonunuza olan inancınız o kadar mutlak mıdır ki olumsuz dış görüşlerin sizin için sıfır ağırlığı vardır?",
+    "123-3": "Tüm yakın çevreniz size geri çekilmenizi söylerken bile alışılmadık bir yolu agresif bir şekilde takip edebilir misiniz?"
+  }
+},
+"Question_124": {
+  "Factor": "Openness to Change",
+  "Type": "Positive",
+  "Baseline_Question": "Believe in the importance of art.",
+  "Variations": {
+    "124-1": "Üst düzey sanatsal ifadeyi, insan bilişsel evrimi ve mimari tasarım için hayati bir katalizör olarak görüyor musunuz?",
+    "124-2": "Kendinizi karmaşık estetiğe, müziğe veya görsel tasarıma maruz bırakmak zihninizi keskin tutmanın temel bir parçası mıdır?",
+    "124-3": "Yaratıcı sanattan tamamen yoksun bir kültürün veya girişimin temel olarak kısır ve kısa vadeli olduğuna inanıyor musunuz?"
+  }
+},
+"Question_125": {
+  "Factor": "Openness to Change",
+  "Type": "Positive",
+  "Baseline_Question": "Love to think up new ways of doing things.",
+  "Variations": {
+    "125-1": "Sırf tamamen yeni, otomatik bir alternatif mühendislik yapmak için standart endüstri iş akışlarını sürekli olarak diseke (analiz) ediyor musunuz?",
+    "125-2": "Eski bir yöntemi yıkıp yerine deneysel bir çerçeve koymaktan belirgin bir heyecan duyar mısınız?",
+    "125-3": "Zihninizin denenmiş ve doğru bir taslağı takip etmek yerine doğal olarak inovasyonu varsayılan olarak kabul ettiğini söyler miydiniz?"
+  }
+},
+"Question_126": {
+  "Factor": "Openness to Change",
+  "Type": "Positive",
+  "Baseline_Question": "Enjoy hearing new ideas.",
+  "Variations": {
+    "126-1": "Biri geleneksel mantığı yıkan radikal, kanıtlanmamış bir hipotez öne sürdüğünde anında büyülenir misiniz?",
+    "126-2": "Zihninizi alışılmadık entelektüel akımlara maruz bırakmak için aktif olarak disiplinler arası tartışmalar arar mısınız?",
+    "126-3": "Tamamen taze bir perspektifi dinlemek, bilişsel pilinizi gerçekten yeniden şarj eden bir şey midir?"
+  }
+},
+"Question_127": {
+  "Factor": "Openness to Change",
+  "Type": "Positive",
+  "Baseline_Question": "Carry the conversation to a higher level.",
+  "Variations": {
+    "127-1": "Sıradan, yüzeysel konuşmaları rutin olarak derin yapısal, felsefi veya sistemik temalara doğru yönlendirir misiniz?",
+    "127-2": "Basit günlük soruları karmaşık, üst düzey soyut tartışmalara dönüştürmenizle mi tanınırsınız?",
+    "127-3": "Kendinizi havadan sudan konuşmalardan (small talk) sıkılırken bulup, diyaloğu aktif olarak daha büyük kavramsal ufuklara doğru itiyor musunuz?"
+  }
+},
+"Question_128": {
+  "Factor": "Openness to Change",
+  "Type": "Positive",
+  "Baseline_Question": "Prefer variety to routine.",
+  "Variations": {
+    "128-1": "Mükemmel şekilde öngörülebilir, son derece tekrarlayıcı bir günlük program, bir konfordan ziyade psikolojik bir hapishane gibi mi hissettiriyor?",
+    "128-2": "Sürekli olarak dinamik, değişen zorluklarla uğraştığınızdan emin olmak için yaşam tarzınızı ve çalışma alanınızı aktif olarak yapılandırıyor musunuz?",
+    "128-3": "Haftanız farklı görevlerin, yaratıcı kırılmaların (pivotlar) ve yeni ortamların kaotik bir karışımı olduğunda mı en mutlu olursunuz?"
+  }
+},
+"Question_129": {
+  "Factor": "Openness to Change",
+  "Type": "Negative",
+  "Baseline_Question": "Avoid philosophical discussions.",
+  "Variations": {
+    "129-1": "Bir konuşma soyut ahlaka veya varoluşçu felsefeye kaydığında, bunu zamanın verimsiz bir kullanımı olarak görüyor musunuz?",
+    "129-2": "Somut, veri odaklı veya pratik bir sonucu olmayan tartışmalardan uzaklaşmayı mı tercih edersiniz?",
+    "129-3": "İletişiminiz spekülatif, temelsiz teoriler yerine kesinlikle işlevsel lojistiğe mi odaklanmıştır?"
+  }
+},
+"Question_130": {
+  "Factor": "Openness to Change",
+  "Type": "Negative",
+  "Baseline_Question": "Rarely look for a deeper meaning in things.",
+  "Variations": {
+    "130-1": "Olayları ve eylemleri gizli alt metinleri aşırı yorumlamak yerine tam olarak göründükleri gibi (görünüş değerleriyle) almayı mı tercih edersiniz?",
+    "130-2": "Sıradan olaylarda derin, mistik veya psikolojik anlamlar aramanın çoğunlukla bir yanılsama olduğunu mu düşünüyorsunuz?",
+    "130-3": "Dünya görüşünüz sağlam bir şekilde gözlemlenebilir, ölçülebilir ve anında açıkça görülebilir olan şeye mi dayanıyor?"
+  }
+},
+"Question_131": {
+  "Factor": "Openness to Change",
+  "Type": "Negative",
+  "Baseline_Question": "Am not interested in theoretical discussions.",
+  "Variations": {
+    "131-1": "Bir toplantıda acil uygulama detayları yerine soyut teorilere çok fazla zaman harcandığında ilginizi kaybeder misiniz?",
+    "131-2": "Uzun akademik veya teorik derinleşmeleri, pratik dağıtımın (Deployment) soğuk gerçekliğinden kopuk olarak mı görüyorsunuz?",
+    "131-3": "Bilişsel tarzınızı, kanıtlanmamış modeller yerine ampirik (deneyimsel) kanıtları önceliklendiren tamamen pragmatik bir tarz olarak tanımlar mısınız?"}
+},
+"Question_132": {
+  "Factor": "Openness to Change",
+  "Type": "Negative",
+  "Baseline_Question": "Am not interested in abstract ideas.",
+  "Variations": {
+    "132-1": "Somut metriklerle veya fiziksel sonuçlarla eşleştirilemeyen kavramlarla bağınızın koptuğunu hissediyor musunuz?",
+    "132-2": "Karmaşık, spekülatif düşünce deneylerine enerji yatırmak size bir şekilde verimsiz geliyor mu?",
+    "132-3": "Odak noktanız sürekli olarak sağlam gerçeklere, kısa vadeli teslimatlara ve somut yapılara mı kilitlenmiştir?"}
+},
+"Question_133": {
+  "Factor": "Openness to Change",
+  "Type": "Negative",
+  "Baseline_Question": "Try to avoid complex people.",
+  "Variations": {
+    "133-1": "Öngörülemeyen, çok katmanlı kişilikler yerine şeffaf, açık sözlü kişilerle iş birliği yapmayı mı tercih edersiniz?",
+    "133-2": "Yoğun duygusal yükler taşıyan veya karmaşık iletişim tarzlarına sahip insanlarla uğraşmayı yorucu buluyor musunuz?",
+    "133-3": "İdeal profesyonel çevreniz tam olarak ne demek istediklerini söyleyen, dramasız, doğrudan uygulayıcılardan mı oluşuyor?"}
+},
+"Question_134": {
+  "Factor": "Self-Reliance",
+  "Type": "Positive",
+  "Baseline_Question": "Want to be left alone.",
+  "Variations": {
+    "134-1": "En ideal çalışma haftanızı tasarlayabilseydiniz, bu hafta kimsenin size mesaj atmadığı veya sizi rahatsız etmediği mutlak bir izolasyondan mı oluşurdu?",
+    "134-2": "Talep edilmemiş sosyal davetleri veya programsız ziyaretleri odağınıza yönelik büyük bir müdahale olarak mı görüyorsunuz?",
+    "134-3": "Ağdan tamamen kopmak (disconnect) ve kendi sessiz balonunuzun içinde çalışmak varsayılan arzunuz mudur?"}
+},
+"Question_135": {
+  "Factor": "Self-Reliance",
+  "Type": "Positive",
+  "Baseline_Question": "Prefer to do things by myself.",
+  "Variations": {
+    "135-1": "Karmaşık bir teknik dağıtımı yürütürken, her şeyi tek başına inşa etmeyi devretmekten (delege etmekten) çok daha hızlı ve temiz buluyor musunuz?",
+    "135-2": "Ortak girişimlerden (Joint ventures) içgüdüsel olarak kaçınır mısınız çünkü birden fazla ortağın uyumunu yönetmek verimsiz mi hissettiriyor?",
+    "135-3": "İşi batırabilecek bir ekibe güvenmektense bir projenin tüm uygulama yükünü tek başınıza taşımayı mı tercih edersiniz?"}
+},
+"Question_136": {
+  "Factor": "Self-Reliance",
+  "Type": "Positive",
+  "Baseline_Question": "Enjoy spending time by myself.",
+  "Variations": {
+    "136-1": "Bir hafta sonunu yerel geliştirme ortamınızın (Local dev environment) içinde tamamen yalnız geçirmek, enerji toplamak için mutlak ve ideal yolunuz mudur?",
+    "136-2": "Uzun süreler boyunca izole kaldığınızda, iç dünyanızı tamamen yeterli bularak sıfır yalnızlık belirtisi mi hissedersiniz?",
+    "136-3": "En derin felsefi/teknik kırılmalarınız (Breakthroughs) ve netlik anlarınız, tam bir yalnızlığın uzun uzadıya sürdüğü dönemlerde mı doğar?"
+  }
+},
+"Question_137": {
+  "Factor": "Self-Reliance",
+  "Type": "Positive",
+  "Baseline_Question": "Seek quiet.",
+  "Variations": {
+    "137-1": "Kendinizi dış gürültü ve lakırdılardan yalıtmak için ev ve ofis ortamlarınızı aktif olarak mimari açıdan yapılandırıyor musunuz?",
+    "137-2": "Fiziksel Harmony ve işitsel durgunluk, zihninizin karmaşık bilgileri işlemesi için kritik, tartışmaya kapalı bir gereklilik midir?",
+    "137-3": "Gözlerden uzak, fısıltı kadar sessiz bir alan bulup avlamak için yoğun trafikli mekanlardan kaçtığınız olur mu?"
+  }
+},
+"Question_138": {
+  "Factor": "Self-Reliance",
+  "Type": "Positive",
+  "Baseline_Question": "Don't mind eating alone.",
+  "Variations": {
+    "138-1": "Bir restoranda tek başına yemek yemeyi, barış içinde okumak veya düşüncelerinizi işlemek için mükemmel bir fırsat olarak görüyor musunuz?",
+    "138-2": "Bir refakatçi olmadan masada otururken bazılarının hissettiği sosyal çekingenliğe (öz-bilince) karşı tamamen bağışıklığınız var mı?",
+    "138-3": "Bir yemeğe tek kişilik, işlevsel bir mola (pitstop) veya özel bir ara olarak yaklaşmak iyice keyif aldığınız bir şey midir?"
+  }
+},
+"Question_139": {
+  "Factor": "Self-Reliance",
+  "Type": "Positive",
+  "Baseline_Question": "Enjoy silence.",
+  "Variations": {
+    "139-1": "Araba kullanırken veya çalışırken, arka plan müziği veya ortam gürültüsü yerine düzenli olarak mutlak sessizliği mi tercih edersiniz?",
+    "139-2": "Zihninizin tamamen durulmasına izin veren, kesintisiz uzun sessizlik dilimlerinde derin bir lüks duygusu buluyor musunuz?",
+    "139-3": "Sesin yokluğu, sadece tolere ettiğiniz bir şey olmaktan ziyade aktif olarak seçtiğiniz bir durum mudur?"
+  }
+},
+"Question_140": {
+  "Factor": "Self-Reliance",
+  "Type": "Positive",
+  "Baseline_Question": "Enjoy my privacy.",
+  "Variations": {
+    "140-1": "Takviminize (Calendar) karşı son derece savunmacı mısınız, çok az insanın özel zamanınıza denetlenmemiş erişimi olmasını mı sağlarsınız?",
+    "140-2": "Kişisel çalışma alanınıza, sınırların net bir şekilde tanımlandığı ve saygı duyulduğu katı bir sığınak muamelesi yapıyor musunuz?",
+    "140-3": "Özel yaşam tarzınızı dış kamudan tamamen görünmez tutma fikri size bir kontrol duygusu veriyor mu?"
+  }
+},
+"Question_141": {
+  "Factor": "Self-Reliance",
+  "Type": "Negative",
+  "Baseline_Question": "Enjoy being part of a group.",
+  "Variations": {
+    "141-1": "Dinamik bir topluluğa (kamyonitiye) veya kulübe sıkı sıkıya entegre olduğunuzda güçlü bir onaylanma ve aidiyet duygusu hisseder misiniz?",
+    "141-2": "Ortak bir misyonun veya birbirine sıkı sıkıya bağlı bir akıl hocası grubunun (Mastermind) kolektif enerjisi, kişisel motivasyonunuzu gözle görülür şekilde artırır mı?",
+    "141-3": "Sosyal hayatınızı sabitlemek için doğal olarak bir kabile kimliği veya çekirdek bir akran grubu mu ararsınız?"}
+},
+"Question_142": {
+  "Factor": "Self-Reliance",
+  "Type": "Negative",
+  "Baseline_Question": "Enjoy teamwork.",
+  "Variations": {
+    "142-1": "Gerçek optimizasyonun, zihinlerin ortak bir ortamda birbirini çapraz beslediğinde (Cross-pollinate) ve yakın iş birliği yaptığında gerçekleştiğine mi inanıyorsunuz?",
+    "142-2": "Yüksek performanslı bir ekibin sosyal dinamiklerinden, beyin fırtınası seanslarından ve paylaşılan zaferlerinden tamamen keyif alıyor musunuz?",
+    "142-3": "Yetenekli akranlarla birlikte bir mimariyi ortaklaşa inşa etme süreci, sizin için tek başına yürütmekten çok daha mı tatmin edici?"}
+},
+"Question_143": {
+  "Factor": "Self-Reliance",
+  "Type": "Negative",
+  "Baseline_Question": "Can't do without the company of others.",
+  "Variations": {
+    "143-1": "Bir günden fazla yalnız kaldığınızda, insan etkileşimi olmadan enerjinizin ve odağınızın hızla düştüğünü fark ediyor musunuz?",
+    "143-2": "Duygusal olarak dengede hissetmek için yakınınızda sürekli bir fikir alışverişi ortağı (Sounding board) veya bir yoldaş olması sizin için mutlak bir zorunluluk mudur?",
+    "143-3": "Sürekli olarak arkadaşlarınız, aileniz veya meslektaşlarınızla çevrili olduğunuzdan emin olmak için yaşam tarzınızı aktif olarak yapılandırıyor musunuz?"}
+},
+"Question_144": {
+  "Factor": "Perfectionism",
+  "Type": "Positive",
+  "Baseline_Question": "Want everything to be 'just right.'",
+  "Variations": {
+    "144-1": "Bir UI (Arayüz) hizalamasını veya mimari bir nodu içsel vizyonunuzla mükemmel şekilde eşleşene kadar düzenlemek için fazladan saatler harcarken kendinizi buluyor musunuz?",
+    "144-2": "Bir sistem veya düzendeki (Layout) küçük, düzeltilmemiş bir dengesizlik, çözülene kadar sizi sürekli rahatsız eder mi?",
+    "144-3": "Operasyonel standardınızı, herhangi bir genel sürümden (Public release) önce kesin ve hatasız bir kalibrasyon gerektiren bir yapı olarak tanımlar mısınız?"}
+},
+"Question_145": {
+  "Factor": "Perfectionism",
+  "Type": "Positive",
+  "Baseline_Question": "Get chores done right away.",
+  "Variations": {
+    "145-1": "Küçük bir idari görev veya kalıcı bir bug (hata) masanıza geldiğinde, iş hattınızı (Pipeline) temiz tutmak için onu anında temizler misiniz?",
+    "145-2": "Varsayılan alışkanlığınız günlük bakım işlerini birikmelerine izin vermek yerine hemen halletmek midir?",
+    "145-3": "Rutin görevleri ortaya çıktıkları anda çözmek için güçlü bir operasyonel aciliyet duygusu hissediyor musunuz?"}
+},
+"Question_146": {
+  "Factor": "Perfectionism",
+  "Type": "Positive",
+  "Baseline_Question": "Like order.",
+  "Variations": {
+    "146-1": "Yerel geliştirme ortamlarınız, veritabanlarınız ve fiziksel çalışma alanlarınız katı bir taksonomiye (Taxonomy) göre titizlikle yapılandırılmış mıdır?",
+    "146-2": "Çevrenizdeki görsel ve yapısal öngörülebilirliğin, günlük bilişsel işlem hacminizi (Cognitive throughput) doğrudan artırdığını fark ediyor musunuz?",
+    "146-3": "Sistemli, son derece düzenli bir kurulum sürdürmek, zihin huzurunuz için mutlak bir ön koşul mudur?"
+  }
+},
+"Question_147": {
+  "Factor": "Perfectionism",
+  "Type": "Positive",
+  "Baseline_Question": "Continue until everything is perfect.",
+  "Variations": {
+    "147-1": "Nihai ürünü 'iyi' seviyesinden 'ödün vermeden kusursuz' seviyesine çıkarmak anlamına geliyorsa, uykudan fedakarlık etmeye veya bir kilometre taşını (Milestone) geciktirmeye hazır mısınız?",
+    "147-2": "Her bir uç vaka (Fringe case) derinlemesine stres testine (Pressure-tested) tabi tutulana kadar stratejik bir yol haritasını (Strategic roadmap) onaylamayı reddediyor musunuz?",
+    "147-3": "Mühendislik tarzınız, en küçük yapısal kusurları bile ortadan kaldırmaya yönelik amansız bir dürtüyle mi tanımlanır?"
+  }
+},
+"Question_148": {
+  "Factor": "Perfectionism",
+  "Type": "Positive",
+  "Baseline_Question": "Am exacting in my work.",
+  "Variations": {
+    "148-1": "Kendinizi ve iş ortaklarınızı inanılmaz derecede katı, tartışılamaz bir kalite kıstasına (Benchmark) tabi tutuyor musunuz?",
+    "148-2": "Proje çıktılarını değerlendirirken, başkalarının önemsiz hatalar olarak göreceği ayrıntıları rutin olarak mikro düzeyde analiz eder misiniz?",
+    "148-3": "Yarım önlemleri veya tembelce yürütülen işleri kabul etmeyi reddeden talepkar bir yürütücü olarak tanınır mısınız?"
+  }
+},
+"Question_149": {
+  "Factor": "Perfectionism",
+  "Type": "Negative",
+  "Baseline_Question": "Am not bothered by messy people.",
+  "Variations": {
+    "149-1": "Düzensiz, son derece kaotik üreticilerle, onların yapı eksikliğinin sizin havanızı (Vibe) etkilemesine izin vermeden sorunsuz bir şekilde iş birliği yapabilir misiniz?",
+    "149-2": "Bir ekip arkadaşınızın darmadağın masası veya yapılandırılmamış kod deposu (Unstructured repository) sizde sıfır içsel hayal kırıklığına mı yol açar?",
+    "149-3": "Nihai hedefe ulaşıldığı sürece, başkalarının kişisel iş akışlarını düzensiz bir şekilde yönetmesine izin vermekten tamamen memnun musunuz?"
+  }
+},
+"Question_150": {
+  "Factor": "Perfectionism",
+  "Type": "Negative",
+  "Baseline_Question": "Am not bothered by disorder.",
+  "Variations": {
+    "150-1": "Kaotik, değişken bir ortamda çalışırken bile son derece odaklanmış ve üretken kalabilir misiniz?",
+    "150-2": "Öngörülemeyen yapısal düzensizliği, acil dikkatinizi veya stresinizi gerektirmeyen önemsiz bir ayrıntı olarak mı görüyorsunuz?",
+    "150-3": "Bilişsel akışınız, fiziksel çevrenizin ne kadar temiz veya düzenli olduğundan büyük ölçüde bağımsız mıdır?"
+  }
+},
+"Question_151": {
+  "Factor": "Perfectionism",
+  "Type": "Negative",
+  "Baseline_Question": "Leave a mess in my room.",
+  "Variations": {
+    "151-1": "Yüksek enerjili bir inşa/geliştirme fazına (Building phase) derinlemesine odaklandığınızda, fiziksel odanızın günlerce darmadağınık kalmasına izin verir misiniz?",
+    "151-2": "Kişisel yaşam alanınızı düzenlemek, sistematik olarak çok düşük bir önceliğe ittiğiniz bir şey midir?",
+    "151-3": "Ziyaretçiler yoğun bir haftada kişisel stüdyonuzu veya odanızı biraz kaotik ve bakımsız olarak tanımlar mı?"
+  }
+},
+"Question_152": {
+  "Factor": "Perfectionism",
+  "Type": "Negative",
+  "Baseline_Question": "Leave my belongings around.",
+  "Variations": {
+    "152-1": "Anahtarlarınızı, cihazlarınızı veya evraklarınızı özel bir yere koymak yerine o an durduğunuz yere bırakma eğiliminde misiniz?",
+    "152-2": "Günlük düzeniniz, yaşam veya çalışma alanlarınıza dağılmış kişisel eşyaların dağınık bir ağıyla mı tanımlanır?",
+    "152-3": "Sistematik olarak kaldırılmadıkları için sık sık aletlerinizi veya eşyalarınızı aramakla vakit kaybeder misiniz?"
+  }
+},
+"Question_153": {
+  "Factor": "Perfectionism",
+  "Type": "Negative",
+  "Baseline_Question": "Put off unpleasant tasks.",
+  "Variations": {
+    "153-1": "Çok sıkıcı, bürokratik bir dosyalama göreviyle karşılaştığınızda, bunu sürekli olarak haftalık sıranızın sonuna mı itersiniz?",
+    "153-2": "Kendinizi soğuk idari aramaları ertelerken ve bunun yerine derin yaratıcı geliştirmelere (Deep creative building) öncelik verirken buluyor musunuz?",
+    "153-3": "Yorucu kişisel sürtüşmelerle ilgilenmeyi tamamen mecbur kalana kadar ertelemek bir alışkanlığınız mıdır?"
+  }
+},
+"Question_154": {
+  "Factor": "Tension",
+  "Type": "Positive",
+  "Baseline_Question": "Get irritated easily.",
+  "Variations": {
+    "154-1": "Küçük operasyonel sürtüşmeler veya gereksiz güncellemeler gününüzü böldüğünde, sabrınızın anında tükendiğini hissediyor musunuz?",
+    "154-2": "Planlanan programınızdan ufak bir sapma, kolayca ani ve keskin bir içsel öfke patlamasını tetikler mi?",
+    "154-3": "Yüksek baskılı, verimsiz ortamlarda hareket ederken varsayılan sabrınızın (Zündschnur) epey kısa olduğunu söyler misiniz?"
+  }
+},
+"Question_155": {
+  "Factor": "Tension",
+  "Type": "Positive",
+  "Baseline_Question": "Get angry easily.",
+  "Variations": {
+    "155-1": "Sırf ihmalkarlık nedeniyle bir proje tıkanıklığı (Bottleneck) yaşandığında, zihninizi ani ve sıcak bir öfke dalgasının kapladığını hisseder misiniz?",
+    "155-2": "Çevrenizde biri kötü niyetle (Bad faith) hareket ettiğinde, çatışmacı veya agresif bir tepkiyi bastırmakta zorlanıyor musunuz?",
+    "155-3": "Engellerle karşılaştığınızda temel duygusal durumunuz hızlı ve yoğun öfke patlamalarına eğilimli midir?"
+  }
+},
+"Question_156": {
+  "Factor": "Tension",
+  "Type": "Positive",
+  "Baseline_Question": "Am quick to judge others.",
+  "Variations": {
+    "156-1": "Bir kişinin entelektüel sınırlarını veya mesleki yetkinliğini diyaloğun ilk iki dakikasında anında ölçebilir misiniz?",
+    "156-2": "Yeni bir ittifakın yetenekleri hakkında, tamamen ilk sunumlarına (Pitch) dayanarak kesin ve sarsılmaz değerlendirmeler yapar mısınız?",
+    "156-3": "İnsanlarla tanışır tanışmaz onları zihinsel olarak 'varlık' veya 'yük' olarak kategorize etme alışkanlığınız var mı?"
+  }
+},
+"Question_157": {
+  "Factor": "Tension",
+  "Type": "Positive",
+  "Baseline_Question": "Am annoyed by others' mistakes.",
+  "Variations": {
+    "157-1": "Bir ekip üyesi bariz bir mantık hatası yaptığında veya temel bir kilometre taşını kaçırdığında, derin ve yakıcı bir hayal kırıklığı hissediyor musunuz?",
+    "157-2": "Çevrenizde özensiz işleri veya vasat işleri görmek, iç huzurunuzu sistematik olarak rayından çıkarıyor mu?",
+    "157-3": "Amatör hatalar veya yanlış veriler içeren bir sunumu izlemek sizin için gerçekten acı verici mi?"
+  }
+},
+"Question_158": {
+  "Factor": "Tension",
+  "Type": "Positive",
+  "Baseline_Question": "Am easily put out.",
+  "Variations": {
+    "158-1": "Beklenmedik misafirler veya ani yapısal değişiklikler ilginizi istediğinde, kendinizi yoğun bir şekilde rahatsız ve içerlemiş hissediyor musunuz?",
+    "158-2": "Kişisel takviminizdeki küçük bir zorlama, o günkü ruh halinizin dengesini kolayca bozar mı?",
+    "158-3": "Dış değişimlerin sizi derin bir rahatsızlık hissettirmesi ve alanınızı savunmak için çok defansif olmanız kolay mı?"
+  }
+},
+"Question_159": {
+  "Factor": "Tension",
+  "Type": "Positive",
+  "Baseline_Question": "Can't stand being contradicted.",
+  "Variations": {
+    "159-1": "Birisi mimari planlarınıza karşı çıktığında, mantık devreye girmeden önce keskin bir defansif hayal kırıklığı dalgası sizi vuruyor mu?",
+    "159-2": "Niteliksiz bir kişinin doğrulanmış sonuçlarınızı tartışmaya çalışması sizi çok rahatsız ediyor mu?",
+    "159-3": "Proje alanlarınız üzerinde mutlak entelektüel otoriteyi korumak, güveniniz için hayati bir gereklilik mi?"
+  }
+},
+"Question_160": {
+  "Factor": "Tension",
+  "Type": "Positive",
+  "Baseline_Question": "Judge people by their appearance.",
+  "Variations": {
+    "160-1": "Bir kişinin estetik tercihlerini, duruşunu ve kişisel sunumuna gösterdiği özeni, iç disiplininin doğrudan bir yansıması olarak mı görüyorsunuz?",
+    "160-2": "Parlak, profesyonel bir dış görünüş, potansiyel bir ortağın fikirlerini ne kadar ciddiye aldığınız konusunda kritik bir faktör mü?",
+    "160-3": "Bir kişinin sunduğu görsel sinyallere ve biçimlendirme tercihlerine dayanarak saygı seviyenizi ayarlama eğiliminde misiniz?",
+    "160-4": "Özensiz veya bakımsız bir fiziksel görünüş, zihinsel yöntemlerinin de aynı derecede düzensiz olduğunu varsaymanıza anında neden oluyor mu?"
+  }
+},
+  "Question_161": {
+    "Factor": "Tension",
+    "Type": "Negative",
+    "Baseline_Question": "Am not easily annoyed.",
+    "Variations": {
+      "161-1": "Gürültülü dikkat dağıtıcılar, ertelenen toplantılar ve küçük teknik hatalarla dolu bir günü sakinliğinizi kaybetmeden geçirebilir misiniz?",
+      "161-2": "Yakın çevreniz sizi, hiçbir şeyin sarsamayacağı son derece dengeli, kalın derili bir operatör olarak tanımlar mı?",
+      "161-3": "Günlük operasyonel sürtüşmeleri, duygusal radarınıza hiç girmeyen saf bir arka plan gürültüsü olarak mı görüyorsunuz?"
+    }
+  },
+  "Question_162": {
+    "Factor": "Tension",
+    "Type": "Negative",
+    "Baseline_Question": "Try to forgive and forget.",
+    "Variations": {
+      "162-1": "Bir ittifak başarısız olduğunda veya bir sürtüşme yaşandığında, pürüzsüz bir iş birliği akışını korumak için aktif bir şekilde geçmişi siler misiniz?",
+      "162-2": "Geçmişteki profesyonel kırgınlıkları uzun vadeli stratejilerinizi bozmaması için tamamen bırakmak varsayılan hareketiniz mi?",
+      "162-3": "Sıcak bir tartışma çözüldükten sonra duygusal olarak tertemiz bir sayfa açmak sizin için kolay mı?"
+    }
+  },
+  "Question_163": {
+    "Factor": "Tension",
+    "Type": "Negative",
+    "Baseline_Question": "Have a good word for everyone.",
+    "Variations": {
+      "163-1": "Meslektaşlarınızın daha zayıf işlerini değerlendirirken bile onların olumlu niteliklerini doğal bir şekilde vurgular mısınız?",
+      "163-2": "İletişim tarzınız başkalarını onaylamak ve herkes hakkında yapıcı bir şeyler bulmak üzerine mi kurulu?",
+      "163-3": "İnsanlar hakkında sert ve alaycı eleştirilerden bilinçli olarak kaçınıp iyimser ve destekleyici bir yaklaşımı mı tercih edersiniz?"
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

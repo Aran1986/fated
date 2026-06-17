@@ -1,0 +1,1801 @@
+{
+  "Question_1": {
+    "Factor": "Warmth",
+    "Type": "Positive",
+    "Baseline_Question": "Know how to comfort others.",
+    "Variations": {
+      "1-1": "When a friend is going through a rough patch, do you naturally know what to say to make them feel better?",
+      "1-2": "Would you consider yourself the go-to person in your circle when someone needs emotional support?",
+      "1-3": "Do you find it easy to calm people down when they are visibly overwhelmed or distressed?"
+    }
+  },
+
+  "Question_2": {
+    "Factor": "Warmth",
+    "Type": "Positive",
+    "Baseline_Question": "Enjoy bringing people together.",
+    "Variations": {
+      "2-1": "Are you usually the one who suggests and organizes group hangouts or reunions among your friends?",
+      "2-2": "Does the idea of hosting a gathering and connecting different social circles excite you?",
+      "2-3": "Do you genuinely love being the bridge that unites people who don't know each other well?"
+    }
+  },
+
+  "Question_3": {
+    "Factor": "Warmth",
+    "Type": "Positive",
+    "Baseline_Question": "Feel others' emotions.",
+    "Variations": {
+      "3-1": "Do you often find that your own mood quickly changes just by absorbing the energy of the room?",
+      "3-2": "Can you immediately sense the unspoken tension or sadness in someone as soon as they walk in?",
+      "3-3": "When someone close to you is deeply hurt, do you feel that pain almost as if it were your own?"
+    }
+  },
+
+  "Question_4": {
+    "Factor": "Warmth",
+    "Type": "Positive",
+    "Baseline_Question": "Take an interest in other people's lives.",
+    "Variations": {
+      "4-1": "When catching up with someone, do you find yourself genuinely curious about their personal updates and side stories?",
+      "4-2": "Do you naturally remember small details about people's personal lives, even if you only met them briefly?",
+      "4-3": "Do you prefer deep, personal conversations about what people are going through over casual small talk?"
+    }
+  },
+
+  "Question_5": {
+    "Factor": "Warmth",
+    "Type": "Positive",
+    "Baseline_Question": "Cheer people up.",
+    "Variations": {
+      "5-1": "Is your instinctive reaction to try and lift the mood when you notice the vibe in a group has gone flat?",
+      "5-2": "Do you enjoy using humor or positive energy to distract someone from their current worries?",
+      "5-3": "Are you good at finding a silver lining to talk about when someone is complaining about a bad day?"
+    }
+  },
+
+  "Question_6": {
+    "Factor": "Warmth",
+    "Type": "Positive",
+    "Baseline_Question": "Make people feel at ease.",
+    "Variations": {
+      "6-1": "Do people who have just met you often tell you that you are very approachable and easy to talk to?",
+      "6-2": "Do you actively try to make newcomers feel included and comfortable when they join an established group?",
+      "6-3": "Would you say your presence naturally diffuses awkwardness or anxiety in social interactions?"
+    }
+  },
+
+  "Question_7": {
+    "Factor": "Warmth",
+    "Type": "Positive",
+    "Baseline_Question": "Take time out for others.",
+    "Variations": {
+      "7-1": "Would you willingly pause your own busy schedule if a friend called needing urgent help or a long talk?",
+      "7-2": "Do you frequently sacrifice your personal free time to assist someone with their errands or projects?",
+      "7-3": "Is it normal for you to put aside your immediate tasks just to be there for someone who needs you?"
+    }
+  },
+
+  "Question_8": {
+    "Factor": "Warmth",
+    "Type": "Negative",
+    "Baseline_Question": "Don't like to get involved in other people's problems.",
+    "Variations": {
+      "8-1": "Do you strictly believe that people should handle their own personal drama without dragging others into it?",
+      "8-2": "When someone starts venting about their complex life issues, is your first instinct to politely change the subject?",
+      "8-3": "Do you feel overwhelmed and drained when you get sucked into the personal conflicts of those around you?"
+    }
+  },
+
+  "Question_9": {
+    "Factor": "Warmth",
+    "Type": "Negative",
+    "Baseline_Question": "Am not really interested in others.",
+    "Variations": {
+      "9-1": "Do you find yourself mostly indifferent to the day-to-day updates, relationships, or stories of casual acquaintances?",
+      "9-2": "If we are being completely honest, do you prefer to focus entirely on your own life goals rather than what others are doing?",
+      "9-3": "Do you often look at social interactions as a necessary task rather than something you actually look forward to?"
+    }
+  },
+
+  "Question_10": {
+    "Factor": "Warmth",
+    "Type": "Negative",
+    "Baseline_Question": "Try not to think about the needy.",
+    "Variations": {
+      "10-1": "Do you intentionally avoid reading depressing news or charity appeals because you feel they aren't your responsibility?",
+      "10-2": "Do you believe that focusing too much on societal struggles or underprivileged groups just brings down your own focus?",
+      "10-3": "When passing by people asking for help on the street, do you find it better to just look away and keep moving?"
+    }
+  },
+
+  "Question_11": {
+    "Factor": "Reasoning",
+    "Type": "Positive",
+    "Baseline_Question": "Make insightful remarks.",
+    "Variations": {
+      "11-1": "During complex discussions, do you often find yourself pointing out a hidden angle that others completely missed?",
+      "11-2": "Do people frequently comment on how deep or thought-provoking your observations are?",
+      "11-3": "When analyzing a situation, do your conclusions usually surprise people with their accuracy?"
+    }
+  },
+
+  "Question_12": {
+    "Factor": "Reasoning",
+    "Type": "Positive",
+    "Baseline_Question": "Know the answers to many questions.",
+    "Variations": {
+      "12-1": "Do your friends often turn to you as a reliable source of facts or random knowledge when doubts arise?",
+      "12-2": "Do you find that you can confidently contribute to conversations on a very wide variety of topics?",
+      "12-3": "Are you usually the person who resolves a debate about a historical event or a factual detail?"
+    }
+  },
+
+  "Question_13": {
+    "Factor": "Reasoning",
+    "Type": "Positive",
+    "Baseline_Question": "Tend to analyze things.",
+    "Variations": {
+      "13-1": "When something unexpected happens, is your first instinct to break down the mechanics of why it occurred?",
+      "13-2": "Do you enjoy looking closely at patterns and underlying systems rather than just accepting things at face value?",
+      "13-3": "Would you say your mind is constantly reverse-engineering the events and decisions around you?"
+    }
+  },
+
+  "Question_14": {
+    "Factor": "Reasoning",
+    "Type": "Positive",
+    "Baseline_Question": "Use my brain.",
+    "Variations": {
+      "14-1": "Do you actively look for intellectual challenges that force you to think deeply and strategize?",
+      "14-2": "Would you say you rely far more on logical calculation than on gut feelings when solving a problem?",
+      "14-3": "Do you prefer tasks that require rigorous mental effort over repetitive, mindless routines?"
+    }
+  },
+
+  "Question_15": {
+    "Factor": "Reasoning",
+    "Type": "Positive",
+    "Baseline_Question": "Learn quickly.",
+    "Variations": {
+      "15-1": "When introduced to a complex software tool or logic system, do you usually grasp its core mechanics within minutes?",
+      "15-2": "Do you find that you can synthesize new, unfamiliar concepts much faster than the average person?",
+      "15-3": "Have you historically been able to pick up complex skills without needing extensive, repetitive training?"
+    }
+  },
+
+  "Question_16": {
+    "Factor": "Reasoning",
+    "Type": "Positive",
+    "Baseline_Question": "Counter others' arguments.",
+    "Variations": {
+      "16-1": "When someone presents a flawed theory, can you instantly spot the logical gaps and formulate a counter-perspective?",
+      "16-2": "Do you enjoy the intellectual sparring involved in breaking down and debating a weak point of view?",
+      "16-3": "Are you skilled at using an opponent's own premises to show the flaws in their conclusion?"
+    }
+  },
+
+  "Question_17": {
+    "Factor": "Reasoning",
+    "Type": "Positive",
+    "Baseline_Question": "Reflect on things before acting.",
+    "Variations": {
+      "17-1": "Do you prefer to map out all possible scenarios and long-term implications before making a major move?",
+      "17-2": "Is impulse something you rarely give in to because you always sleep on a big decision?",
+      "17-3": "When a sudden opportunity arises, do you slow down to evaluate it rather than jumping right in?"
+    }
+  },
+
+  "Question_18": {
+    "Factor": "Reasoning",
+    "Type": "Positive",
+    "Baseline_Question": "Weigh the pros against the cons.",
+    "Variations": {
+      "18-1": "Do you routinely write down or mentally structure the advantages and risks of a choice before finalizing it?",
+      "18-2": "Would you describe your decision-making process as a cold evaluation of trade-offs?",
+      "18-3": "Do you find it easy to remain objective by detaching your feelings from the risks involved in a project?"
+    }
+  },
+
+  "Question_19": {
+    "Factor": "Reasoning",
+    "Type": "Negative",
+    "Baseline_Question": "Consider myself an average person.",
+    "Variations": {
+      "19-1": "Do you feel that your cognitive approach and problem-solving habits are mostly aligned with the mainstream public?",
+      "19-2": "When it comes to raw intellectual capacity, do you view yourself as occupying a very standard middle ground?",
+      "19-3": "Do you find comfort in knowing that your thought patterns reflect those of the general population?"
+    }
+  },
+
+  "Question_20": {
+    "Factor": "Reasoning",
+    "Type": "Negative",
+    "Baseline_Question": "Get confused easily.",
+    "Variations": {
+      "20-1": "When hit with a sudden barrage of conflicting data points, do you find your focus quickly fracturing?",
+      "20-2": "Do highly abstract, poorly structured explanations often leave you feeling completely disoriented?",
+      "20-3": "Do you struggle to keep your train of thought steady when a dynamic situation changes without warning?"
+    }
+  },
+
+  "Question_21": {
+    "Factor": "Reasoning",
+    "Type": "Negative",
+    "Baseline_Question": "Know that I am not a special person.",
+    "Variations": {
+      "21-1": "Do you operate under the assumption that your unique perspectives aren't remarkably different from anyone else's?",
+      "21-2": "Do you feel that assuming one possesses a rare type of intellect is usually just an illusion?",
+      "21-3": "Are you perfectly fine with the reality that your mental capabilities are quite standard in the grand scheme of things?"
+    }
+  },
+
+  "Question_22": {
+    "Factor": "Reasoning",
+    "Type": "Negative",
+    "Baseline_Question": "Have a poor vocabulary.",
+    "Variations": {
+      "22-1": "Do you frequently find yourself searching for the right words because your internal lexicon feels a bit restricted?",
+      "22-2": "Do you prefer to express your thoughts using simple, everyday phrasing rather than complex terminology?",
+      "22-3": "Do you sometimes feel limited in your ability to articulate highly nuanced ideas in writing?"
+    }
+  },
+
+  "Question_23": {
+    "Factor": "Reasoning",
+    "Type": "Negative",
+    "Baseline_Question": "Skip difficult words while reading.",
+    "Variations": {
+      "23-1": "When skimming through a dense technical paper or book, do you tend to pass over unfamiliar terms to keep the momentum?",
+      "23-2": "Do you find it tedious to look up definitions mid-sentence, preferring to guess the meaning from general context?",
+      "23-3": "Is it normal for you to ignore archaic or highly specialized jargon when reading for informational purposes?"
+    }
+  },
+
+  "Question_24": {
+    "Factor": "Emotional Stability",
+    "Type": "Positive",
+    "Baseline_Question": "Seldom feel blue.",
+    "Variations": {
+      "24-1": "Would you say your baseline emotional state remains consistently stable and resilient, even during dull periods?",
+      "24-2": "Do you find that feelings of unprovoked sadness or melancholy are incredibly rare in your day-to-day life?",
+      "24-3": "Is it easy for you to maintain a steady, productive mindset without being dragged down by sudden drops in mood?"
+    }
+  },
+
+  "Question_25": {
+    "Factor": "Emotional Stability",
+    "Type": "Positive",
+    "Baseline_Question": "Feel comfortable with myself.",
+    "Variations": {
+      "25-1": "Do you genuinely feel at peace with your flaws and quirks when you reflect on who you are?",
+      "25-2": "Is your self-esteem largely independent of external validation or criticism from others?",
+      "25-3": "When left alone with your thoughts, do you experience a deep sense of internal comfort and stability?"
+    }
+  },
+
+  "Question_26": {
+    "Factor": "Emotional Stability",
+    "Type": "Positive",
+    "Baseline_Question": "Readily overcome setbacks.",
+    "Variations": {
+      "26-1": "When a major plan collapses, can you quickly shift gears and focus on the solution without dwelling on the failure?",
+      "26-2": "Do you view professional or personal roadblocks as temporary challenges rather than defining crises?",
+      "26-3": "Is your recovery time after a high-stress disappointment remarkably short?"
+    }
+  },
+
+  "Question_27": {
+    "Factor": "Emotional Stability",
+    "Type": "Positive",
+    "Baseline_Question": "Am relaxed most of the time.",
+    "Variations": {
+      "27-1": "Do you navigate high-stakes environments with a calm, unbothered demeanor that reassures those around you?",
+      "27-2": "Is chronic worry or physical tension something you rarely experience on a typical day?",
+      "27-3": "Do you find it easy to switch off your mind and rest deeply when the workday concludes?"
+    }
+  },
+
+  "Question_28": {
+    "Factor": "Emotional Stability",
+    "Type": "Positive",
+    "Baseline_Question": "Am not easily frustrated.",
+    "Variations": {
+      "28-1": "When facing repetitive system glitches or bureaucratic delays, do you keep your cool without losing patience?",
+      "28-2": "Does it take a massive amount of friction to actually make you feel irritable or annoyed?",
+      "28-3": "Are you able to handle incompetent execution around you without letting it disrupt your internal peace?"
+    }
+  },
+
+  "Question_29": {
+    "Factor": "Emotional Stability",
+    "Type": "Negative",
+    "Baseline_Question": "Have frequent mood swings.",
+    "Variations": {
+      "29-1": "Do you find your internal energy and emotional tone shifting unpredictably from morning to night?",
+      "29-2": "Can a minor, trivial event drastically alter your mindset from highly motivated to completely drained?",
+      "29-3": "Do people close to you sometimes find it hard to predict how you will react emotionally on a given day?"
+    }
+  },
+
+  "Question_30": {
+    "Factor": "Emotional Stability",
+    "Type": "Negative",
+    "Baseline_Question": "Often feel blue.",
+    "Variations": {
+      "30-1": "Do you frequently experience a heavy, unexplainable cloud of melancholy hovering over your thoughts?",
+      "30-2": "Is it common for you to feel a deep sense of dissatisfaction or emotional low even when things are going fine?",
+      "30-3": "Do you find it difficult to pull yourself out of a pessimistic mindset once it takes hold?"
+    }
+  },
+
+  "Question_31": {
+    "Factor": "Emotional Stability",
+    "Type": "Negative",
+    "Baseline_Question": "Dislike myself.",
+    "Variations": {
+      "31-1": "When evaluating your life, do you often find yourself focusing entirely on your shortcomings and mistakes?",
+      "31-2": "Do you harbor a persistent sense of frustration regarding the person you have become?",
+      "31-3": "Is it hard for you to feel genuine pride in your achievements because of an internal self-criticism?"
+    }
+  },
+
+  "Question_32": {
+    "Factor": "Emotional Stability",
+    "Type": "Negative",
+    "Baseline_Question": "Feel desperate.",
+    "Variations": {
+      "32-1": "When problems pile up, do you sometimes feel completely trapped, as if there is no viable escape route?",
+      "32-2": "Do you ever experience a sudden, overwhelming feeling that the future holds very little hope for you?",
+      "32-3": "Does the weight of your current responsibilities ever make you feel like everything is spinning out of control?"
+    }
+  },
+
+  "Question_33": {
+    "Factor": "Emotional Stability",
+    "Type": "Negative",
+    "Baseline_Question": "Am easily discouraged.",
+    "Variations": {
+      "33-1": "If your initial attempt at a project meets with criticism, is your first instinct to abandon the idea altogether?",
+      "33-2": "Does a lack of immediate validation make you lose interest in a goal you were previously excited about?",
+      "33-3": "Do small, negative comments from others have the power to completely deflate your confidence?"
+    }
+  }
+,
+  "Question_34": {
+    "Factor": "Dominance",
+    "Type": "Positive",
+    "Baseline_Question": "Take charge.",
+    "Variations": {
+      "34-1": "When a group project falls into chaos or lacks direction, do you naturally step in to assign roles and guide the workflow?",
+      "34-2": "Do people instinctively look at you for the final call when a crisis requires immediate action?",
+      "34-3": "Are you comfortable making high-stakes decisions on behalf of an entire team without second-guessing yourself?"
+    }
+  },
+
+  "Question_35": {
+    "Factor": "Dominance",
+    "Type": "Positive",
+    "Baseline_Question": "Want to be in charge.",
+    "Variations": {
+      "35-1": "When entering a new venture or committee, is your internal goal to eventually position yourself at the helm?",
+      "35-2": "Do you feel a deep sense of professional satisfaction when you hold the ultimate authority over a project's direction?",
+      "35-3": "Would you rather bear the full responsibility of leadership than execute someone else's strategy?"
+    }
+  },
+
+  "Question_36": {
+    "Factor": "Dominance",
+    "Type": "Positive",
+    "Baseline_Question": "Say what I think.",
+    "Variations": {
+      "36-1": "When your opinion contradicts the consensus of the room, do you voice it clearly anyway without sugarcoating it?",
+      "36-2": "Do people know you as someone who values blunt truth and direct transparency over polite nods?",
+      "36-3": "Are you perfectly fine with the social friction that might happen when you declare your honest perspective?"
+    }
+  },
+
+  "Question_37": {
+    "Factor": "Dominance",
+    "Type": "Positive",
+    "Baseline_Question": "Am not afraid of providing criticism.",
+    "Variations": {
+      "37-1": "If a colleague or partner delivers subpar work, are you comfortable calling out the specific flaws directly to their face?",
+      "37-2": "Do you prioritize structural optimization and product quality over maintaining a false sense of harmony?",
+      "37-3": "When a strategy looks fundamentally broken to you, do you challenge its creators without hesitation?"
+    }
+  },
+
+  "Question_38": {
+    "Factor": "Dominance",
+    "Type": "Positive",
+    "Baseline_Question": "Take control of things.",
+    "Variations": {
+      "38-1": "Do you actively structure your environment and operations so that very few variables are left to pure chance?",
+      "38-2": "When a situation starts drifting away from the original roadmap, do you swiftly intervene to steer it back?",
+      "38-3": "Would you describe your operational style as highly hands-on and assertive when managing a rollout?"
+    }
+  },
+
+  "Question_39": {
+    "Factor": "Dominance",
+    "Type": "Positive",
+    "Baseline_Question": "Can take strong measures.",
+    "Variations": {
+      "39-1": "If a project is failing, are you capable of making cold, ruthless executive cuts to save the core operation?",
+      "39-2": "Are you willing to enforce strict, unpopular policies if you know they are vital for long-term survival?",
+      "39-3": "When dynamic challenges require aggressive pivot decisions, do you execute them without emotional hesitation?"
+    }
+  },
+
+  "Question_40": {
+    "Factor": "Dominance",
+    "Type": "Negative",
+    "Baseline_Question": "Wait for others to lead the way.",
+    "Variations": {
+      "40-1": "In a new environment, do you prefer to sit back and observe the established hierarchy before contributing?",
+      "40-2": "Do you find it more comfortable to follow a well-defined operational playbook designed by someone else?",
+      "40-3": "Is your first instinct to let a more vocal person take the coordinator role in a group setting?"
+    }
+  },
+
+  "Question_41": {
+    "Factor": "Dominance",
+    "Type": "Negative",
+    "Baseline_Question": "Never challenge things.",
+    "Variations": {
+      "41-1": "Do you generally accept existing corporate protocols or social norms because fighting them feels inefficient?",
+      "41-2": "When an authority figure makes a questionable demand, is your typical path to just comply and move on?",
+      "41-3": "Do you find that keeping the peace is usually worth more than proving a legacy system wrong?"
+    }
+  },
+
+  "Question_42": {
+    "Factor": "Dominance",
+    "Type": "Negative",
+    "Baseline_Question": "Let others make the decisions.",
+    "Variations": {
+      "42-1": "When planning joint ventures or group itineraries, are you perfectly happy to let others call the shots?",
+      "42-2": "Do you actively avoid being the bottleneck by delegating final approvals to your peers?",
+      "42-3": "Does the idea of making choices for a large group of people feel more exhausting than empowering to you?"
+    }
+  },
+
+  "Question_43": {
+    "Factor": "Dominance",
+    "Type": "Negative",
+    "Baseline_Question": "Let myself be pushed around.",
+    "Variations": {
+      "43-1": "Do you sometimes find yourself agreeing to extra workloads or unfavorable terms just to avoid a tense confrontation?",
+      "43-2": "When dealing with highly aggressive personalities, do you tend to concede your ground to keep the interaction brief?",
+      "43-3": "Have you historically allowed more dominant people to dictate the terms of your collaborative projects?"
+    }
+  },
+
+  "Question_44": {
+    "Factor": "Liveliness",
+    "Type": "Positive",
+    "Baseline_Question": "Am the life of the party.",
+    "Variations": {
+      "44-1": "When you walk into a social event, does the overall energy and volume of the room seem to lift noticeably?",
+      "44-2": "Do you naturally find yourself at the center of attention, telling engaging stories to a circle of listeners?",
+      "44-3": "Would your friends describe you as the dynamic catalyst who turns an ordinary night into something memorable?"
+    }
+  },
+
+  "Question_45": {
+    "Factor": "Liveliness",
+    "Type": "Positive",
+    "Baseline_Question": "Love large parties.",
+    "Variations": {
+      "45-1": "Do you feel completely charged up and inspired when immersed in a massive, high-energy festival or gathering?",
+      "45-2": "Does the idea of a chaotic, packed social venue sound like a perfect way to spend your weekend?",
+      "45-3": "Do you thrive on the intense, unfiltered sensory stimulation that comes with large-scale crowds?"
+    }
+  },
+
+  "Question_46": {
+    "Factor": "Liveliness",
+    "Type": "Positive",
+    "Baseline_Question": "Joke around a lot.",
+    "Variations": {
+      "46-1": "Is your default communication style packed with witty banter, sarcasm, and playful roasts?",
+      "46-2": "Do you find it difficult to stay purely serious for long periods without inserting a humorous remark?",
+      "46-3": "Are you constantly scanning your conversations for opportunities to deliver a sharp, funny punchline?"
+    }
+  },
+
+  "Question_47": {
+    "Factor": "Liveliness",
+    "Type": "Positive",
+    "Baseline_Question": "Enjoy being part of a loud crowd.",
+    "Variations": {
+      "47-1": "Does the roar of a stadium or a booming music venue give you an intense rush of adrenaline?",
+      "47-2": "Do you find comfort and anonymity in losing yourself within a sea of vocal, excited people?",
+      "47-3": "Are you drawn to high-decibel environments where the collective energy is almost physical?"
+    }
+  },
+
+  "Question_48": {
+    "Factor": "Liveliness",
+    "Type": "Positive",
+    "Baseline_Question": "Amuse my friends.",
+    "Variations": {
+      "48-1": "Do your group chats or hangouts rely heavily on you to keep everyone entertained and laughing?",
+      "48-2": "Do you take pride in your ability to lift a heavy mood with a well-timed observation or impression?",
+      "48-3": "Are you often remembered as the entertainer or the comic relief in your core social networks?"
+    }
+  },
+
+  "Question_49": {
+    "Factor": "Liveliness",
+    "Type": "Positive",
+    "Baseline_Question": "Act wild and crazy.",
+    "Variations": {
+      "49-1": "On a night out, are you prone to completely throwing away your inhibitions and doing something highly spontaneous?",
+      "49-2": "Have people ever described your celebratory behavior as somewhat unpredictable or unfiltered?",
+      "49-3": "Do you enjoy occasionally breaking the rules of conventional social etiquette just for the thrill of it?"
+    }
+  },
+
+  "Question_50": {
+    "Factor": "Liveliness",
+    "Type": "Negative",
+    "Baseline_Question": "Seldom joke around.",
+    "Variations": {
+      "50-1": "Do you prefer your professional and personal interactions to remain strictly grounded and purposeful?",
+      "50-2": "Do you find slapstick humor or constant joking to be somewhat distracting when trying to get things done?",
+      "50-3": "Is your natural demeanor more serious, reserved, and analytical than playful?"
+    }
+  },
+
+  "Question_51": {
+    "Factor": "Liveliness",
+    "Type": "Negative",
+    "Baseline_Question": "Don't like crowded events.",
+    "Variations": {
+      "51-1": "Does being surrounded by a massive wall of unfamiliar people make you feel socially drained or claustrophobic?",
+      "51-2": "Would you actively turn down an invitation to a packed club or parade in favor of a quiet room?",
+      "51-3": "Do you find that high-traffic social environments systematically fracture your peace of mind?"
+    }
+  },
+
+  "Question_52": {
+    "Factor": "Liveliness",
+    "Type": "Negative",
+    "Baseline_Question": "Am the last to laugh at a joke.",
+    "Variations": {
+      "52-1": "When someone tells a popular joke, do you find yourself analyzing its logic rather than reacting immediately?",
+      "52-2": "Do you often find that mainstream comedic tropes or memes fail to resonate with your sense of humor?",
+      "52-3": "Are you typically the one who gives a polite smile instead of bursting out laughing in a group?"
+    }
+  },
+
+  "Question_53": {
+    "Factor": "Liveliness",
+    "Type": "Negative",
+    "Baseline_Question": "Dislike loud music.",
+    "Variations": {
+      "53-1": "Do you find high-volume bass or blasting audio systems to be genuinely irritating rather than energizing?",
+      "53-2": "When entering a venue where the music is roaring, is your first instinct to find a quieter corner to talk?",
+      "53-3": "Do you prefer acoustic clarity and controlled soundscapes over heavy, wall-of-sound club music?"
+    }
+  }
+,
+  "Question_54": {
+    "Factor": "Rule-Consciousness",
+    "Type": "Positive",
+    "Baseline_Question": "Believe laws should be strictly enforced.",
+    "Variations": {
+      "54-1": "Do you feel that a system or society quickly crumbles when legal protocols and regulations are not rigidly applied?",
+      "54-2": "Is it your view that leniency toward minor compliance breaches eventually leads to widespread systemic failure?",
+      "54-3": "Do you prefer living in an environment where enforcement is predictable, strict, and uncompromising?"
+    }
+  },
+
+  "Question_55": {
+    "Factor": "Rule-Consciousness",
+    "Type": "Positive",
+    "Baseline_Question": "Try to follow the rules.",
+    "Variations": {
+      "55-1": "When given a set of administrative guidelines, is your default move to adapt your workflow to them precisely?",
+      "55-2": "Do you feel a sense of internal discomfort or friction when you find yourself stepping outside standard operating procedures?",
+      "55-3": "Would you describe yourself as someone who systematically checks the compliance requirements before launching a project?"
+    }
+  },
+
+  "Question_56": {
+    "Factor": "Rule-Consciousness",
+    "Type": "Positive",
+    "Baseline_Question": "Believe in one true religion.",
+    "Variations": {
+      "56-1": "Do you hold the conviction that beneath all human philosophy, there exists only a single, absolute spiritual truth?",
+      "56-2": "Does the idea of moral and spiritual relativism feel fundamentally flawed or chaotic to you?",
+      "56-3": "Is your worldview grounded in a specific, foundational belief system that you consider non-negotiable?"
+    }
+  },
+
+  "Question_57": {
+    "Factor": "Rule-Consciousness",
+    "Type": "Positive",
+    "Baseline_Question": "Respect authority.",
+    "Variations": {
+      "57-1": "Do you naturally defer to the expertise and positioning of established leaders or institutional directors?",
+      "57-2": "Do you believe that acknowledging and maintaining organizational hierarchy is vital for operational efficiency?",
+      "57-3": "Is your first instinct to support the decisions of senior figures when a collective challenge arises?"
+    }
+  },
+
+  "Question_58": {
+    "Factor": "Rule-Consciousness",
+    "Type": "Positive",
+    "Baseline_Question": "Like to stand during the national anthem.",
+    "Variations": {
+      "58-1": "Do you feel a genuine sense of solemn duty and alignment when participating in traditional civic or national protocols?",
+      "58-2": "Is honoring collective heritage and community symbols something you view as personally significant?",
+      "58-3": "Do you appreciate the shared structure and respect that formal communal ceremonies represent?"
+    }
+  },
+
+  "Question_59": {
+    "Factor": "Rule-Consciousness",
+    "Type": "Negative",
+    "Baseline_Question": "Resist authority.",
+    "Variations": {
+      "59-1": "When a manager or governing body demands compliance without giving a solid logical reason, do you instinctively push back?",
+      "59-2": "Do you find yourself constantly questioning whether institutional regulations are actually serving a valid purpose?",
+      "59-3": "Have you historically developed a reputation for being a bit difficult to manage by traditional upper leadership?"
+    }
+  },
+
+  "Question_60": {
+    "Factor": "Rule-Consciousness",
+    "Type": "Negative",
+    "Baseline_Question": "Break rules.",
+    "Variations": {
+      "60-1": "If a corporate or societal restriction stands in the way of optimization, are you perfectly fine with bypassing it?",
+      "60-2": "Do you treat operational guidelines as mere suggestions rather than rigid boundaries that cannot be crossed?",
+      "60-3": "Would you say your most successful breakthroughs have come from intentionally disregarding the standard playbook?"
+    }
+  },
+
+  "Question_61": {
+    "Factor": "Rule-Consciousness",
+    "Type": "Negative",
+    "Baseline_Question": "Use swear words.",
+    "Variations": {
+      "61-1": "Is your everyday, casual speech quite colorful and unvetted when you are venting or joking around?",
+      "61-2": "Do you find that formal linguistic etiquette is often too restrictive for authentic, high-energy communication?",
+      "61-3": "Are you comfortable using profanity or unfiltered expressions to emphasize a point in relaxed settings?"
+    }
+  },
+
+  "Question_62": {
+    "Factor": "Rule-Consciousness",
+    "Type": "Negative",
+    "Baseline_Question": "Oppose authority.",
+    "Variations": {
+      "62-1": "Do you view most established power structures and corporate hierarchies with an inherent sense of skepticism?",
+      "62-2": "Are you often drawn to movements or strategies that aim to decentralize or dismantle top-down control?",
+      "62-3": "Do you find a distinct satisfaction in openly challenging the narrative pushed by official figures?"
+    }
+  },
+
+  "Question_63": {
+    "Factor": "Rule-Consciousness",
+    "Type": "Negative",
+    "Baseline_Question": "Know how to get around the rules.",
+    "Variations": {
+      "63-1": "Are you highly skilled at finding grey areas and hidden loopholes in dense policy documents or codebases?",
+      "63-2": "When faced with an administrative roadblock, can you usually engineer a clever workaround that keeps you compliant on paper?",
+      "63-3": "Do you pride yourself on knowing exactly how to play the system to achieve your operational goals?"
+    }
+  },
+
+  "Question_64": {
+    "Factor": "Social Boldness",
+    "Type": "Positive",
+    "Baseline_Question": "Feel comfortable around people.",
+    "Variations": {
+      "64-1": "Do you move through diverse social settings with an easy, unforced confidence that makes you feel instantly at home?",
+      "64-2": "Is social friction or awkwardness something you rarely experience, even when meeting total strangers?",
+      "64-3": "Do you find that your internal energy remains steady and composed when navigating unfamiliar networks?"
+    }
+  },
+
+  "Question_65": {
+    "Factor": "Social Boldness",
+    "Type": "Positive",
+    "Baseline_Question": "Talk to a lot of different people at parties.",
+    "Variations": {
+      "65-1": "At a networking night or social venue, do you tend to cross-pollinate between multiple distinct groups rather than staying with one?",
+      "65-2": "Do you enjoy collecting a wide variety of inputs and connections during a single high-attendance event?",
+      "65-3": "Is it easy for you to break the ice with people from vastly different professional or cultural backgrounds?"
+    }
+  },
+
+  "Question_66": {
+    "Factor": "Social Boldness",
+    "Type": "Positive",
+    "Baseline_Question": "Don't mind being the center of attention.",
+    "Variations": {
+      "66-1": "When the spotlight shifts unexpectedly to you during a meeting or gathering, do you stay cool and run with it?",
+      "66-2": "Does the idea of presenting your ideas to a critical, high-profile audience sound more engaging than terrifying?",
+      "66-3": "Are you perfectly content when your actions or statements become the primary topic of discussion in a group?"
+    }
+  },
+
+  "Question_67": {
+    "Factor": "Social Boldness",
+    "Type": "Positive",
+    "Baseline_Question": "Make friends easily.",
+    "Variations": {
+      "67-1": "Do you find that casual acquaintances rapidly transition into genuine, trusted connections within a short span?",
+      "67-2": "Is building immediate rapport and chemistry with new people something that happens almost effortlessly for you?",
+      "67-3": "Would you say your network expands organically without you having to force or overengineer social bonds?"
+    }
+  },
+
+  "Question_68": {
+    "Factor": "Social Boldness",
+    "Type": "Positive",
+    "Baseline_Question": "Start conversations.",
+    "Variations": {
+      "68-1": "If you are sitting next to someone unfamiliar on a long flight or at a lounge, do you naturally spark up a chat?",
+      "68-2": "Do you prefer to take the initiative in introductory dialogue rather than waiting for the other person to say hello?",
+      "68-3": "Is finding an engaging topic to kickstart a conversation something that comes to you instantly?"
+    }
+  },
+
+  "Question_69": {
+    "Factor": "Social Boldness",
+    "Type": "Negative",
+    "Baseline_Question": "Find it difficult to approach others.",
+    "Variations": {
+      "69-1": "Do you often experience a slight internal hesitation or overthink your opening lines before walking up to someone?",
+      "69-2": "Does initiating contact with a high-status individual or a stranger feel like a significant mental hurdle?",
+      "69-3": "Do you prefer to be formally introduced by a mutual connection rather than approaching cold?"
+    }
+  },
+
+  "Question_70": {
+    "Factor": "Social Boldness",
+    "Type": "Negative",
+    "Baseline_Question": "Often feel uncomfortable around others.",
+    "Variations": {
+      "70-1": "Do you frequently find yourself scanning social interactions for subtle signs of judgment or exclusion?",
+      "70-2": "Is there a persistent sense of self-consciousness that shadows your mind when navigating a crowded room?",
+      "70-3": "Do you often feel like you have to put on an exhausting performance or mask when interacting with large groups?"
+    }
+  },
+
+  "Question_71": {
+    "Factor": "Social Boldness",
+    "Type": "Negative",
+    "Baseline_Question": "Have little to say.",
+    "Variations": {
+      "71-1": "In large group debates, do you find yourself holding back your thoughts because you don't feel compelled to speak?",
+      "71-2": "Do you often prefer to act as a silent observer, letting others fill the airtime with their commentary?",
+      "71-3": "Would you describe your conversational style as highly minimalist, only speaking when absolutely necessary?"
+    }
+  },
+
+  "Question_72": {
+    "Factor": "Social Boldness",
+    "Type": "Negative",
+    "Baseline_Question": "Am quiet around strangers.",
+    "Variations": {
+      "72-1": "Until you have fully mapped out a person's vibe and intentions, do you tend to keep your responses brief and guarded?",
+      "72-2": "Do people who don't know you well often misinterpret your initial reserve as coldness or disinterest?",
+      "72-3": "Is your baseline energy vastly more subdued when you are outside your core, trusted circle?"
+    }
+  },
+
+  "Question_73": {
+    "Factor": "Social Boldness",
+    "Type": "Negative",
+    "Baseline_Question": "Keep in the background.",
+    "Variations": {
+      "73-1": "At major industry events or social gatherings, do you purposefully find a low-profile spot to avoid being noticed?",
+      "73-2": "Do you feel most secure operating behind the scenes where you can execute without the pressure of the gaze?",
+      "73-3": "Is avoiding the social radar something you actively strategize when attending high-traffic events?"
+    }
+  },
+
+  "Question_74": {
+    "Factor": "Sensitivity",
+    "Type": "Positive",
+    "Baseline_Question": "Like to read.",
+    "Variations": {
+      "74-1": "Do you frequently escape into dense text, whether it's deep non-fiction, world-building sci-fi, or biographies?",
+      "74-2": "Is dedicating a quiet evening to a deep, uninterrupted reading session one of your favorite ways to recharge?",
+      "47-3": "Do you find that text-based exploration provides a layer of cognitive depth that video content simply can't match?"
+    }
+  },
+
+  "Question_75": {
+    "Factor": "Sensitivity",
+    "Type": "Positive",
+    "Baseline_Question": "Enjoy discussing movies and books with others.",
+    "Variations": {
+      "75-1": "Do you love breaking down the hidden subtext, character arcs, and thematic frameworks of a narrative with friends?",
+      "75-2": "Is debating the structural execution or moral ambiguity of a story a core highlight of your intellectual interactions?",
+      "75-3": "Do you find that analyzing a piece of media with others reveals fascinating things about how their minds work?"
+    }
+  },
+
+  "Question_76": {
+    "Factor": "Sensitivity",
+    "Type": "Positive",
+    "Baseline_Question": "Read a lot.",
+    "Variations": {
+      "76-1": "Is absorbing massive volumes of written information, papers, or literature a consistent, daily habit for you?",
+      "76-2": "Would you say your annual library consumption or documentation throughput is significantly higher than most?",
+      "76-3": "Do you constantly find yourself tracking multiple books, feeds, or technical publications simultaneously?"
+    }
+  },
+
+  "Question_77": {
+    "Factor": "Sensitivity",
+    "Type": "Positive",
+    "Baseline_Question": "Don't like action movies.",
+    "Variations": {
+      "77-1": "Do you find mindless explosion-heavy blockbusters to be somewhat tedious or conceptually empty?",
+      "77-2": "Do you prefer a slow-burning psychological thriller or complex drama over high-adrenaline action cinema?",
+      "77-3": "Does constant, loud physical conflict on screen quickly lose its narrative value for you?"
+    }
+  },
+
+  "Question_78": {
+    "Factor": "Sensitivity",
+    "Type": "Positive",
+    "Baseline_Question": "Cry during movies.",
+    "Variations": {
+      "78-1": "When a brilliant cinematic climax captures a profound tragedy or triumph, do you find yourself visibly moved?",
+      "78-2": "Does a well-scored, emotionally devastating character death easily break through your analytical defenses?",
+      "78-3": "Are you prone to getting deeply invested in the fictional plights of characters on screen?"
+    }
+  },
+
+  "Question_79": {
+    "Factor": "Sensitivity",
+    "Type": "Positive",
+    "Baseline_Question": "Love flowers.",
+    "Variations": {
+      "79-1": "Do you have a deep appreciation for organic symmetry, vibrant botanical arrangements, and natural design?",
+      "79-2": "Does introducing fresh plant life or botanical aesthetics into your workspace noticeably lift your mindset?",
+      "79-3": "Do you find yourself pausing to admire the intricate structural beauty of natural flora?"
+    }
+  },
+
+  "Question_80": {
+    "Factor": "Sensitivity",
+    "Type": "Negative",
+    "Baseline_Question": "Do not enjoy watching dance performances.",
+    "Variations": {
+      "80-1": "Do you struggle to find meaning or emotional resonance in abstract, non-verbal physical choreography?",
+      "80-2": "When watching a dance showcase, does your mind focus entirely on technical precision rather than artistic expression?",
+      "80-3": "Do you find highly dramatic physical theater to be somewhat confusing or hard to connect with?"
+    }
+  },
+
+  "Question_81": {
+    "Factor": "Sensitivity",
+    "Type": "Negative",
+    "Baseline_Question": "Do not like poetry.",
+    "Variations": {
+      "81-1": "Do you find highly metaphorical, non-linear verses to be an inefficient or overly cryptic way to communicate a concept?",
+      "81-2": "Does reading abstract poetry feel more like a tedious decoding exercise than an enjoyable experience?",
+      "81-3": "Do you lean heavily toward grounded, clear prose over rhythmic and symbolic stanzas?"
+    }
+  },
+
+  "Question_82": {
+    "Factor": "Sensitivity",
+    "Type": "Negative",
+    "Baseline_Question": "Dislike works of fiction.",
+    "Variations": {
+      "82-1": "Do you find it difficult to stay engaged with invented scenarios, preferring data, real-world dynamics, and concrete histories?",
+      "82-2": "When picking out media, is your default choice always non-fiction, technical deep-dives, or historical accounts?",
+      "82-3": "Does investing time in purely fictional lore feel somewhat unproductive compared to learning about tangible reality?"
+    }
+  },
+
+  "Question_83": {
+    "Factor": "Sensitivity",
+    "Type": "Negative",
+    "Baseline_Question": "Rarely notice my emotional reactions.",
+    "Variations": {
+      "83-1": "Do you tend to process your environment so logically that your underlying mood shifts go entirely unnoticed?",
+      "83-2": "If someone asks you how you feel about a sudden change, is your immediate response to evaluate the logistics instead of your mood?",
+      "83-3": "Would you describe your internal self-awareness as heavily focused on tracking actions and thoughts rather than checking your emotions?"
+    }
+  }
+,
+  "Question_84": {
+    "Factor": "Vigilance",
+    "Type": "Positive",
+    "Baseline_Question": "Find it hard to forgive others.",
+    "Variations": {
+      "84-1": "Once a partner or colleague breaches your trust, do you permanently close that chapter rather than offering second chances?",
+      "84-2": "Do you hold the view that letting a past betrayal slide only invites people to repeat the exact same pattern?",
+      "84-3": "Is it highly difficult for you to restore genuine rapport with someone who has previously acted in bad faith?"
+    }
+  },
+
+  "Question_85": {
+    "Factor": "Vigilance",
+    "Type": "Positive",
+    "Baseline_Question": "Suspect hidden motives in others.",
+    "Variations": {
+      "85-1": "When someone in your professional circle is unexpectedly generous, do you immediately look for their hidden angle?",
+      "85-2": "Is your default instinct to assume that most people are playing a strategic, self-serving long game?",
+      "85-3": "Do you systematically treat overly polite interactions as potential red flags or smokescreens?"
+    }
+  },
+
+  "Question_86": {
+    "Factor": "Vigilance",
+    "Type": "Positive",
+    "Baseline_Question": "Am wary of others.",
+    "Variations": {
+      "86-1": "Do you maintain a highly calculated distance when sharing sensitive details with newly formed alliances?",
+      "86-2": "Would you describe your operational style as keeping your guard up until a person has been thoroughly vetted?",
+      "86-3": "Do you feel that moving through the business world with an open, unprotected posture is a massive liability?"
+    }
+  },
+
+  "Question_87": {
+    "Factor": "Vigilance",
+    "Type": "Positive",
+    "Baseline_Question": "Distrust people.",
+    "Variations": {
+      "87-1": "Do you operate on the assumption that a system will only function safely if you verify every single data point yourself?",
+      "87-2": "When it comes to high-stakes execution, do you find it incredibly difficult to rely blindly on another person's word?",
+      "87-3": "Is your trust something that must be meticulously earned over years rather than granted upfront?"
+    }
+  },
+
+  "Question_88": {
+    "Factor": "Vigilance",
+    "Type": "Positive",
+    "Baseline_Question": "Believe that people seldom tell you the whole truth.",
+    "Variations": {
+      "88-1": "Do you treat most casual explanations as highly sanitized versions of what actually went down behind the scenes?",
+      "88-2": "Are you constantly filtering people's statements through a lens of skepticism, assuming key facts are being withheld?",
+      "88-3": "Do you believe that omitting inconvenient details is a standard default setting for the average person?"
+    }
+  },
+
+  "Question_89": {
+    "Factor": "Vigilance",
+    "Type": "Positive",
+    "Baseline_Question": "Believe that people are essentially evil.",
+    "Variations": {
+      "89-1": "Do you feel that beneath the surface layer of civility, human nature is driven entirely by cold, predatory instincts?",
+      "89-2": "If all social guardrails and laws collapsed tomorrow, do you believe most individuals would immediately turn destructive?",
+      "89-3": "Is it your conviction that deep down, malice and self-interest form the core architecture of human behavior?"
+    }
+  },
+
+  "Question_90": {
+    "Factor": "Vigilance",
+    "Type": "Negative",
+    "Baseline_Question": "Trust what people say.",
+    "Variations": {
+      "90-1": "When someone gives you their account of an event, is your first instinct to take it at face value without cross-checking?",
+      "90-2": "Do you prefer to give people the benefit of the doubt rather than picking apart their statements for logical gaps?",
+      "90-3": "Do you find it easy to accept verbal assurances without requiring legal or digital paperwork to back them up?"
+    }
+  },
+
+  "Question_91": {
+    "Factor": "Vigilance",
+    "Type": "Negative",
+    "Baseline_Question": "Trust others.",
+    "Variations": {
+      "91-1": "Do you walk into new collaborations with an open mindset, assuming the other party is fundamentally honest?",
+      "91-2": "Is delegating critical, high-level control to your team something you do easily without feeling a need to micromanage?",
+      "91-3": "Would you say you have a highly optimistic view of the reliability and loyalty of those in your network?"
+    }
+  },
+
+  "Question_92": {
+    "Factor": "Vigilance",
+    "Type": "Negative",
+    "Baseline_Question": "Believe that others have good intentions.",
+    "Variations": {
+      "92-1": "When someone makes a mistake that disrupts your schedule, do you naturally attribute it to a simple error rather than malice?",
+      "92-2": "Do you genuinely believe that the vast majority of people are just trying to do the right thing in their day-to-day lives?",
+      "92-3": "Is it your view that human conflicts are almost always caused by miscommunication rather than deliberate ill intent?"
+    }
+  },
+
+  "Question_93": {
+    "Factor": "Vigilance",
+    "Type": "Negative",
+    "Baseline_Question": "Believe that people are basically moral.",
+    "Variations": {
+      "93-1": "Do you look at society and see an underlying, innate decency that guides most human decisions?",
+      "93-2": "Are you confident that an internal ethical compass, rather than fear of punishment, keeps most people in line?",
+      "93-3": "Do you hold the conviction that human beings possess a natural inclination toward cooperation and fairness?"
+    }
+  },
+
+  "Question_94": {
+    "Factor": "Abstractedness",
+    "Type": "Positive",
+    "Baseline_Question": "Do things that others find strange.",
+    "Variations": {
+      "94-1": "Do your unique lifestyle choices or daily operational habits frequently draw puzzled looks from your peers?",
+      "94-2": "Have people close to you ever commented that your methods for solving problems are completely unconventional?",
+      "94-3": "Do you take distinct pleasure in experimenting with quirks or routines that stray far from traditional norms?"
+    }
+  },
+
+  "Question_95": {
+    "Factor": "Abstractedness",
+    "Type": "Positive",
+    "Baseline_Question": "Like to get lost in thought.",
+    "Variations": {
+      "95-1": "Do you frequently zone out during repetitive daily tasks, finding your mind deep inside a rabbit hole of complex concepts?",
+      "95-2": "Is spending hours purely exploring mental models or architectural frameworks one of your favorite cognitive states?",
+      "95-3": "Do you sometimes lose all track of time because your internal monologue has completely pulled you away from reality?"
+    }
+  },
+
+  "Question_96": {
+    "Factor": "Abstractedness",
+    "Type": "Positive",
+    "Baseline_Question": "Enjoy wild flights of fantasy.",
+    "Variations": {
+      "96-1": "Does your mind naturally engineer sprawling, highly complex speculative scenarios or advanced futuristic concepts?",
+      "96-2": "Do you enjoy letting your imagination completely override present constraints to construct massive, unconstrained ideas?",
+      "96-3": "Would you say your creative thinking is defined by sudden, hyper-creative leaps rather than linear, step-by-step logic?"
+    }
+  },
+
+  "Question_97": {
+    "Factor": "Abstractedness",
+    "Type": "Positive",
+    "Baseline_Question": "Love to daydream.",
+    "Variations": {
+      "97-1": "Is your internal headspace constantly generating imaginary dialogues, future projections, or creative world-building blueprints?",
+      "97-2": "Do you find that visual, unconstrained imagination serves as a constant backdrop to your day-to-day life?",
+      "97-3": "When presented with a dull moment, is your instant escape to dive into a vivid, self-generated mental narrative?"
+    }
+  },
+
+  "Question_98": {
+    "Factor": "Abstractedness",
+    "Type": "Positive",
+    "Baseline_Question": "Swim against the current.",
+    "Variations": {
+      "98-1": "Do you naturally find yourself taking the opposite direction whenever a specific trend or ideology becomes massively popular?",
+      "98-2": "Is your entire professional roadmap or strategic approach built on consciously defying mainstream methodologies?",
+      "98-3": "Do you thrive on the creative tension that comes from operating completely outside the collective consensus?"
+    }
+  },
+
+  "Question_99": {
+    "Factor": "Abstractedness",
+    "Type": "Positive",
+    "Baseline_Question": "Take deviant positions.",
+    "Variations": {
+      "99-1": "During high-level debates, do you purposely adopt highly controversial or unorthodox arguments to test the system's logic?",
+      "99-2": "Are your personal convictions frequently labeled as radical or entirely outside acceptable mainstream standards?",
+      "99-3": "Do you feel zero hesitation when presenting a perspective that directly challenges traditional or safe viewpoints?"
+    }
+  },
+
+  "Question_100": {
+    "Factor": "Abstractedness",
+    "Type": "Positive",
+    "Baseline_Question": "Do unexpected things.",
+    "Variations": {
+      "100-1": "Are you prone to making sudden, drastic changes in your focus or strategy that catch your entire network off guard?",
+      "100-2": "Would your peers describe you as a highly unpredictable operator who refuses to be pigeonholed?",
+      "100-3": "Do you occasionally execute a brilliant but entirely unprompted pivot just to break the monotony of a routine?"
+    }
+  },
+
+  "Question_101": {
+    "Factor": "Abstractedness",
+    "Type": "Negative",
+    "Baseline_Question": "Do things by the book.",
+    "Variations": {
+      "101-1": "Do you feel most secure and optimized when executing tasks exactly according to established industry playbooks?",
+      "101-2": "Is your default move to rely strictly on tested, standardized procedures rather than trying to reinvent the wheel?",
+      "101-3": "Do you believe that deviating from a proven corporate or operational manual is usually an inefficient waste of resources?"
+    }
+  },
+
+  "Question_102": {
+    "Factor": "Abstractedness",
+    "Type": "Negative",
+    "Baseline_Question": "Seldom daydream.",
+    "Variations": {
+      "102-1": "Is your mental focus almost entirely locked onto your immediate, physical surroundings and active tasks?",
+      "102-2": "Do you find abstract, ungrounded fantasy to be a somewhat unproductive distraction from real-world execution?",
+      "102-3": "Would you say your mind rarely wanders into imaginary realms, preferring concrete reality instead?"
+    }
+  },
+
+  "Question_103": {
+    "Factor": "Abstractedness",
+    "Type": "Negative",
+    "Baseline_Question": "Seldom get lost in thought.",
+    "Variations": {
+      "103-1": "Can you easily silence your internal monologue to stay completely present and hyper-focused on the task at hand?",
+      "103-2": "Do you rarely find yourself overanalyzing or brooding over concepts, choosing immediate action over deep reflection?",
+      "103-3": "Is your internal mental state consistently linear, pragmatic, and directly tied to whatever you are physically doing?"
+    }
+  },
+
+  "Question_104": {
+    "Factor": "Privateness",
+    "Type": "Positive",
+    "Baseline_Question": "Reveal little about myself.",
+    "Variations": {
+      "104-1": "Do you treat your personal life, family background, and private milestones as strictly confidential data?",
+      "104-2": "Even after working with someone for months, do you ensure they know almost nothing about your life outside the office?",
+      "104-3": "Is your personal digital footprint intentionally minimalist and heavily locked down?"
+    }
+  },
+
+  "Question_105": {
+    "Factor": "Privateness",
+    "Type": "Positive",
+    "Baseline_Question": "Am hard to get to know.",
+    "Variations": {
+      "105-1": "Do people frequently remark that you possess an enigmatic, highly layered personality that is difficult to read?",
+      "105-2": "Do you systematically build thick walls that prevent casual acquaintances from truly accessing your inner world?",
+      "105-3": "Would you say it takes years of consistent loyalty for someone to genuinely understand what makes you tick?"
+    }
+  },
+
+  "Question_106": {
+    "Factor": "Privateness",
+    "Type": "Positive",
+    "Baseline_Question": "Don't talk a lot.",
+    "Variations": {
+      "106-1": "In social settings, do you consistently prefer to listen and gather intelligence rather than contributing verbal noise?",
+      "106-2": "Are your spoken words highly calculated, sparse, and limited strictly to what is necessary?",
+      "106-3": "Do you find the constant back-and-forth chatter of casual hangouts to be cognitively exhausting?"
+    }
+  },
+
+  "Question_107": {
+    "Factor": "Privateness",
+    "Type": "Positive",
+    "Baseline_Question": "Bottle up my feelings.",
+    "Variations": {
+      "107-1": "When navigating a profound personal crisis, do you process the emotional weight entirely in isolation?",
+      "107-2": "Do you view showing signs of internal vulnerability or stress to colleagues as an operational failure?",
+      "107-3": "Is it your instinct to compartmentalize and lock away intense emotional reactions behind a calm, stoic exterior?"
+    }
+  },
+
+  "Question_108": {
+    "Factor": "Privateness",
+    "Type": "Positive",
+    "Baseline_Question": "Keep my thoughts to myself.",
+    "Variations": {
+      "108-1": "Do you keep your early-stage concepts, raw theories, and business ideas close to your chest until they are fully bulletproof?",
+      "108-2": "Is it rare for you to voice your internal monologue or unfiltered opinions during a group session?",
+      "108-3": "Do you find that keeping your strategies confidential gives you a distinct competitive advantage?"
+    }
+  },
+
+  "Question_109": {
+    "Factor": "Privateness",
+    "Type": "Negative",
+    "Baseline_Question": "Am open about myself to others.",
+    "Variations": {
+      "109-1": "Do you find it natural and easy to share your personal history, motivations, and life stories with new acquaintances?",
+      "109-2": "Is your communication style highly transparent, leaving very little mystery about who you are as a person?",
+      "109-3": "Do you believe that sharing your personal journey upfront is the fastest way to build solid, authentic rapport?"
+    }
+  },
+
+  "Question_110": {
+    "Factor": "Privateness",
+    "Type": "Negative",
+    "Baseline_Question": "Am open about my feelings.",
+    "Variations": {
+      "110-1": "When you are frustrated or highly energized, can people instantly read it on your face and hear it in your voice?",
+      "110-2": "Do you find comfort in talking through your current emotional state with friends or teammates?",
+      "110-3": "Are you perfectly fine with wearing your heart on your sleeve during intense, highly collaborative projects?"
+    }
+  },
+
+  "Question_111": {
+    "Factor": "Privateness",
+    "Type": "Negative",
+    "Baseline_Question": "Disclose my intimate thoughts.",
+    "Variations": {
+      "111-1": "Do you regularly discuss your deepest existential questions, core fears, and personal dreams with your inner circle?",
+      "111-2": "When deep in conversation, do you easily share your raw, unfiltered philosophies without holding back?",
+      "111-3": "Is vulnerability something you actively lean into as a tool for deepening your personal relationships?"
+    }
+  },
+
+  "Question_112": {
+    "Factor": "Privateness",
+    "Type": "Negative",
+    "Baseline_Question": "Show my feelings.",
+    "Variations": {
+      "112-1": "Do you express your empathy, excitement, or disappointment openly through dynamic body language and gestures?",
+      "112-2": "Do you find it unnatural to suppress your genuine emotional reactions when interacting with those around you?",
+      "112-3": "Is your affective state highly expressive and visible to anyone observing your day-to-day workflow?"
+    }
+  },
+
+  "Question_113": {
+    "Factor": "Privateness",
+    "Type": "Negative",
+    "Baseline_Question": "Am willing to talk about myself.",
+    "Variations": {
+      "113-1": "If someone asks you about your past failures or personal achievements, are you happy to dive into the details?",
+      "113-2": "Do you feel completely relaxed being the primary subject of a deep conversation or an interview?",
+      "113-3": "Is sharing your own anecdotes and perspectives your default way of connecting with people?"
+    }
+  }
+,
+  "Question_114": {
+    "Factor": "Apprehension",
+    "Type": "Positive",
+    "Baseline_Question": "Am afraid that I will do the wrong thing.",
+    "Variations": {
+      "114-1": "Before pushing a major update or finalizing a deal, does a quiet anxiety about a hidden flaw keep you second-guessing?",
+      "114-2": "Do you often feel an underlying weight of worry that a single miscalculated move could derail your current progress?",
+      "114-3": "Is the fear of making an operational error something that heavily shadows your decision-making process?"
+    }
+  },
+
+  "Question_115": {
+    "Factor": "Apprehension",
+    "Type": "Positive",
+    "Baseline_Question": "Feel threatened easily.",
+    "Variations": {
+      "115-1": "When a new, highly aggressive competitor enters your space, is your immediate reaction to go on high alert?",
+      "115-2": "Do you find yourself interpreting subtle shifts in your team's dynamics or a partner's tone as signs of a brewing conflict?",
+      "115-3": "Is it easy for you to feel like your position or security is being systematically undermined when things become volatile?"
+    }
+  },
+
+  "Question_116": {
+    "Factor": "Apprehension",
+    "Type": "Positive",
+    "Baseline_Question": "Am easily hurt.",
+    "Variations": {
+      "116-1": "When a trusted collaborator delivers blunt, negative feedback on your work, does it take a heavy emotional toll on you?",
+      "116-2": "Do you find that casual, thoughtless remarks from peers tend to linger in your mind and sting for days?",
+      "116-3": "Would you say your internal emotional core is highly sensitive to signs of rejection or disapproval?"
+    }
+  },
+
+  "Question_117": {
+    "Factor": "Apprehension",
+    "Type": "Positive",
+    "Baseline_Question": "Worry about things.",
+    "Variations": {
+      "117-1": "Does your mind naturally generate worst-case scenarios about your future ventures, even when things are running smoothly?",
+      "117-2": "Do you find it difficult to turn off a persistent cycle of anxious thoughts when a project enters a critical phase?",
+      "117-3": "Is chronic overthinking about potential risks a standard part of your daily cognitive routine?"
+    }
+  },
+
+  "Question_118": {
+    "Factor": "Apprehension",
+    "Type": "Positive",
+    "Baseline_Question": "Spend time thinking about past mistakes.",
+    "Variations": {
+      "118-1": "Do you frequently replay old, failed negotiations or professional missteps in your head, wishing you had acted differently?",
+      "118-2": "Is it common for your mind to drag up long-buried mistakes late at night, dissecting what went wrong?",
+      "118-3": "Do you find it hard to mentally detach from historical blunders, letting them influence your present confidence?"
+    }
+  },
+
+  "Question_119": {
+    "Factor": "Apprehension",
+    "Type": "Positive",
+    "Baseline_Question": "Feel guilty when I say 'no.'",
+    "Variations": {
+      "119-1": "When you turn down a request for help due to your own intense schedule, does a persistent wave of remorse follow you?",
+      "119-2": "Do you find yourself over-explaining and apologizing extensively whenever you have to establish a hard boundary?",
+      "119-3": "Does prioritizing your own operational needs over someone else's expectations leave you feeling like an unsupportive person?"
+    }
+  },
+
+  "Question_120": {
+    "Factor": "Apprehension",
+    "Type": "Positive",
+    "Baseline_Question": "Feel crushed by setbacks.",
+    "Variations": {
+      "120-1": "When a venture you poured months into unexpectedly falls through, do you feel an overwhelming sense of internal collapse?",
+      "120-2": "Does a major professional rejection temporarily paralyze your creative drive and make you question your capabilities?",
+      "120-3": "Is it a grueling, long-term process for you to mentally rebuild yourself after a highly publicized failure?"
+    }
+  },
+
+  "Question_121": {
+    "Factor": "Apprehension",
+    "Type": "Negative",
+    "Baseline_Question": "Don't worry about things that have already happened.",
+    "Variations": {
+      "121-1": "Once a decision is executed and the outcome is locked, do you instantly close that mental file without a shred of regret?",
+      "121-2": "Do you treat past operational failures strictly as historical sunk costs that deserve zero emotional energy?",
+      "121-3": "Is your mind completely free from the habit of brooding over things you can no longer change?"
+    }
+  },
+
+  "Question_122": {
+    "Factor": "Apprehension",
+    "Type": "Negative",
+    "Baseline_Question": "Am not easily bothered by things.",
+    "Variations": {
+      "122-1": "When external chaos, bad press, or unexpected delays hit your project, do you remain completely unfazed and analytical?",
+      "122-2": "Would you describe your thick-skinned nature as your greatest asset when navigating a high-friction industry?",
+      "122-3": "Do you find that minor irritations and personal criticisms simply bounce off your psychological armor?"
+    }
+  },
+
+  "Question_123": {
+    "Factor": "Apprehension",
+    "Type": "Negative",
+    "Baseline_Question": "Don't let others discourage me.",
+    "Variations": {
+      "123-1": "When skeptics tell you that your architectural vision or startup concept is completely impossible, does it only fuel your resolve?",
+      "123-2": "Is your belief in your strategic vision so absolute that negative external opinions hold zero weight?",
+      "123-3": "Can you aggressively pursue an unconventional path even when your entire immediate network is telling you to pull back?"
+    }
+  },
+
+  "Question_124": {
+    "Factor": "Openness to Change",
+    "Type": "Positive",
+    "Baseline_Question": "Believe in the importance of art.",
+    "Variations": {
+      "124-1": "Do you view high-level artistic expression as a vital catalyst for human cognitive evolution and architectural design?",
+      "124-2": "Is exposing yourself to complex aesthetics, music, or visual design an essential part of keeping your mind sharp?",
+      "124-3": "Do you believe a culture or enterprise completely devoid of creative art is fundamentally sterile and short-sighted?"
+    }
+  },
+
+  "Question_125": {
+    "Factor": "Openness to Change",
+    "Type": "Positive",
+    "Baseline_Question": "Love to think up new ways of doing things.",
+    "Variations": {
+      "125-1": "Are you constantly dissecting standard industry workflows just to engineer a completely novel, automated alternative?",
+      "125-2": "Do you get a distinct thrill from tearing down a legacy method and replacing it with an experimental framework?",
+      "125-3": "Would you say your mind naturally defaults to innovation over following a tried-and-true blueprint?"
+    }
+  },
+
+  "Question_126": {
+    "Factor": "Openness to Change",
+    "Type": "Positive",
+    "Baseline_Question": "Enjoy hearing new ideas.",
+    "Variations": {
+      "126-1": "When someone pitches a radical, unproven hypothesis that breaks conventional logic, are you instantly fascinated?",
+      "126-2": "Do you actively seek out cross-disciplinary discussions to expose your mind to unfamiliar intellectual trends?",
+      "126-3": "Is listening to an entirely fresh perspective something that genuinely recharges your cognitive battery?"
+    }
+  },
+
+  "Question_127": {
+    "Factor": "Openness to Change",
+    "Type": "Positive",
+    "Baseline_Question": "Carry the conversation to a higher level.",
+    "Variations": {
+      "127-1": "Do you routinely steer casual, surface-level chats toward deep structural, philosophical, or systemic themes?",
+      "127-2": "Are you known for reframing simple everyday questions into complex, high-level abstract debates?",
+      "127-3": "Do you find yourself getting bored with small talk, actively pushing the dialogue toward grander conceptual horizons?"
+    }
+  },
+
+  "Question_128": {
+    "Factor": "Openness to Change",
+    "Type": "Positive",
+    "Baseline_Question": "Prefer variety to routine.",
+    "Variations": {
+      "128-1": "Does a perfectly predictable, highly repetitive daily itinerary feel more like a psychological prison than a comfort?",
+      "128-2": "Do you actively structure your lifestyle and workspace to ensure you are constantly dealing with dynamic, shifting challenges?",
+      "128-3": "Are you happiest when your week is a chaotic mix of different tasks, creative pivots, and new environments?"
+    }
+  },
+
+  "Question_129": {
+    "Factor": "Openness to Change",
+    "Type": "Negative",
+    "Baseline_Question": "Avoid philosophical discussions.",
+    "Variations": {
+      "129-1": "When a conversation drifts into abstract morality or existential philosophy, do you find it an inefficient use of time?",
+      "129-2": "Do you prefer to disengage from debates that don't have a tangible, data-driven, or practical conclusion?",
+      "129-3": "Is your communication strictly focused on functional logistics rather than speculative, ungrounded theories?"
+    }
+  },
+
+  "Question_130": {
+    "Factor": "Openness to Change",
+    "Type": "Negative",
+    "Baseline_Question": "Rarely look for a deeper meaning in things.",
+    "Variations": {
+      "130-1": "Do you prefer to take events and actions exactly at face value rather than over-interpreting hidden subtexts?",
+      "130-2": "Do you think that hunting for deep, mystical, or psychological meanings in ordinary occurrences is mostly an illusion?",
+      "130-3": "Is your worldview grounded firmly in what is observable, measurable, and immediately apparent?"
+    }
+  },
+
+  "Question_131": {
+    "Factor": "Openness to Change",
+    "Type": "Negative",
+    "Baseline_Question": "Am not interested in theoretical discussions.",
+    "Variations": {
+      "131-1": "When a meeting spends too much time on abstract theory rather than immediate execution details, do you lose interest?",
+      "131-2": "Do you view long academic or theoretical deep-dives as detached from the cold reality of practical deployment?",
+      "131-3": "Would you describe your cognitive style as purely pragmatic, prioritizing empirical proof over unproven models?"
+    }
+  },
+
+  "Question_132": {
+    "Factor": "Openness to Change",
+    "Type": "Negative",
+    "Baseline_Question": "Am not interested in abstract ideas.",
+    "Variations": {
+      "132-1": "Do you find yourself disconnected from concepts that cannot be mapped out with concrete metrics or physical outcomes?",
+      "132-2": "Does investing energy in complex, speculative thought experiments feel somewhat unproductive to you?",
+      "132-3": "Is your focus consistently locked onto solid facts, near-term deliverables, and tangible structures?"
+    }
+  },
+
+  "Question_133": {
+    "Factor": "Openness to Change",
+    "Type": "Negative",
+    "Baseline_Question": "Try to avoid complex people.",
+    "Variations": {
+      "133-1": "Do you prefer collaborating with transparent, straightforward individuals over unpredictable, highly layered personalities?",
+      "133-2": "Do you find dealing with people who carry intense emotional baggage or convoluted communication styles to be exhausting?",
+      "133-3": "Is your ideal professional circle made up of direct, drama-free operators who say exactly what they mean?"
+    }
+  },
+
+  "Question_134": {
+    "Factor": "Self-Reliance",
+    "Type": "Positive",
+    "Baseline_Question": "Want to be left alone.",
+    "Variations": {
+      "134-1": "If you could design your ultimate work week, would it consist of absolute isolation where no one pings or disrupts you?",
+      "134-2": "Do you view unprompted social invitations or unscheduled drop-ins as a major intrusion on your focus?",
+      "134-3": "Is your default craving to entirely disconnect from the grid and operate inside your own silent bubble?"
+    }
+  },
+
+  "Question_135": {
+    "Factor": "Self-Reliance",
+    "Type": "Positive",
+    "Baseline_Question": "Prefer to do things by myself.",
+    "Variations": {
+      "135-1": "When executing a complex technical rollout, do you find it much faster and cleaner to build it all alone than to delegate?",
+      "135-2": "Do you instinctively avoid joint ventures because managing the alignment of multiple partners feels inefficient?",
+      "135-3": "Would you rather carry the entire burden of a project's execution than rely on a team that might drop the ball?"
+    }
+  },
+
+  "Question_136": {
+    "Factor": "Self-Reliance",
+    "Type": "Positive",
+    "Baseline_Question": "Enjoy spending time by myself.",
+    "Variations": {
+      "136-1": "Is spending a weekend completely alone inside your local development environment your absolute ideal way to recharge?",
+      "136-2": "Do you feel zero trace of loneliness when isolated for extended periods, finding your internal world completely sufficient?",
+      "136-3": "Are your most profound breakthroughs and moments of clarity born during long stretches of complete solitude?"
+    }
+  },
+
+  "Question_137": {
+    "Factor": "Self-Reliance",
+    "Type": "Positive",
+    "Baseline_Question": "Seek quiet.",
+    "Variations": {
+      "137-1": "Do you actively architecture your home and office environments to insulate yourself from external noise and chatter?",
+      "137-2": "Is physical and auditory stillness a critical, non-negotiable requirement for your mind to process complex information?",
+      "137-3": "Do you find yourself escaping high-traffic venues to hunt down a secluded, whisper-quiet space?"
+    }
+  },
+
+  "Question_138": {
+    "Factor": "Self-Reliance",
+    "Type": "Positive",
+    "Baseline_Question": "Don't mind eating alone.",
+    "Variations": {
+      "138-1": "Do you view dining alone at a restaurant as an excellent opportunity to read or process your thoughts in peace?",
+      "138-2": "Are you completely immune to the social self-consciousness that some feel when sitting at a table without a companion?",
+      "138-3": "Is treating a meal as a solo, functional pitstop or private break something you thoroughly enjoy?"
+    }
+  },
+
+  "Question_139": {
+    "Factor": "Self-Reliance",
+    "Type": "Positive",
+    "Baseline_Question": "Enjoy silence.",
+    "Variations": {
+      "139-1": "When driving or working, do you regularly opt for absolute silence over background music or ambient noise?",
+      "139-2": "Do you find a deep sense of luxury in long patches of unbroken silence that allow your mind to fully settle?",
+      "139-3": "Is the absence of sound something you actively choose rather than just tolerate?"
+    }
+  },
+
+  "Question_140": {
+    "Factor": "Self-Reliance",
+    "Type": "Positive",
+    "Baseline_Question": "Enjoy my privacy.",
+    "Variations": {
+      "140-1": "Are you highly defensive of your calendar, ensuring that very few people have unvetted access to your private time?",
+      "140-2": "Do you treat your personal workspace as a strict sanctuary where boundaries are clearly defined and respected?",
+      "140-3": "Does the idea of keeping your private lifestyle completely invisible to the outside public give you a sense of control?"
+    }
+  },
+
+  "Question_141": {
+    "Factor": "Self-Reliance",
+    "Type": "Negative",
+    "Baseline_Question": "Enjoy being part of a group.",
+    "Variations": {
+      "141-1": "Do you feel a strong sense of validation and belonging when you are tightly integrated into a dynamic community or club?",
+      "141-2": "Does the collective energy of a shared mission or a tight-knit mastermind group noticeably elevate your personal motivation?",
+      "141-3": "Do you naturally look for a tribal identity or a core group of peers to anchor your social life?"
+    }
+  },
+
+  "Question_142": {
+    "Factor": "Self-Reliance",
+    "Type": "Negative",
+    "Baseline_Question": "Enjoy teamwork.",
+    "Variations": {
+      "142-1": "Do you believe that true optimization happens when minds cross-pollinate and collaborate closely inside a shared environment?",
+      "142-2": "Do you thoroughly enjoy the social dynamics, brainstorming sessions, and shared victories of a high-performing team?",
+      "142-3": "Is the process of co-creating an architecture with talented peers far more fulfilling to you than solo execution?"
+    }
+  },
+
+  "Question_143": {
+    "Factor": "Self-Reliance",
+    "Type": "Negative",
+    "Baseline_Question": "Can't do without the company of others.",
+    "Variations": {
+      "143-1": "When left alone for more than a day, do you find your energy and focus rapidly dropping without human interaction?",
+      "143-2": "Is having a constant sounding board or a companion nearby an absolute necessity for you to feel emotionally anchored?",
+      "143-3": "Do you actively structure your lifestyle to ensure you are constantly surrounded by friends, family, or colleagues?"
+    }
+  }
+,
+  "Question_144": {
+    "Factor": "Perfectionism",
+    "Type": "Positive",
+    "Baseline_Question": "Want everything to be 'just right.'",
+    "Variations": {
+      "144-1": "Do you find yourself spending extra hours tweaking a UI alignment or an architectural node until it perfectly matches your internal vision?",
+      "144-2": "Does a tiny, uncorrected imbalance in a system or layout bother you constantly until it is resolved?",
+      "144-3": "Would you describe your operational standard as requiring precise, flawless calibration before any public release?"
+    }
+  },
+
+  "Question_145": {
+    "Factor": "Perfectionism",
+    "Type": "Positive",
+    "Baseline_Question": "Get chores done right away.",
+    "Variations": {
+      "145-1": "When a minor administrative task or a lingering bug lands on your desk, do you clear it instantly to keep your pipeline clean?",
+      "145-2": "Is your default habit to tackle everyday maintenance chores immediately rather than letting them pile up?",
+      "145-3": "Do you feel a strong sense of operational urgency to resolve routine duties the moment they arise?"
+    }
+  },
+
+  "Question_146": {
+    "Factor": "Perfectionism",
+    "Type": "Positive",
+    "Baseline_Question": "Like order.",
+    "Variations": {
+      "146-1": "Are your local development environments, databases, and physical workspaces meticulously structured according to a strict taxonomy?",
+      "146-2": "Do you find that visual and structural predictability in your environment directly enhances your daily cognitive throughput?",
+      "146-3": "Is maintaining a systematic, highly organized setup an absolute prerequisite for your peace of mind?"
+    }
+  },
+
+  "Question_147": {
+    "Factor": "Perfectionism",
+    "Type": "Positive",
+    "Baseline_Question": "Continue until everything is perfect.",
+    "Variations": {
+      "147-1": "Are you willing to sacrifice sleep or delay a milestone if it means elevating the final product from 'good' to 'uncompromisingly flawless'?",
+      "147-2": "Do you refuse to sign off on a strategic roadmap until every single fringe case has been thoroughly pressure-tested?",
+      "147-3": "Is your engineering style defined by a relentless drive to eliminate even the most minor structural imperfections?"
+    }
+  },
+
+  "Question_148": {
+    "Factor": "Perfectionism",
+    "Type": "Positive",
+    "Baseline_Question": "Am exacting in my work.",
+    "Variations": {
+      "148-1": "Do you hold yourself and your collaborators to an incredibly rigorous, non-negotiable benchmark of quality?",
+      "148-2": "When evaluating project deliverables, do you routinely micro-analyze details that others would consider trivial errors?",
+      "148-3": "Are you known as a demanding operator who refuses to accept halfway measures or lazy execution?"
+    }
+  },
+
+  "Question_149": {
+    "Factor": "Perfectionism",
+    "Type": "Negative",
+    "Baseline_Question": "Am not bothered by messy people.",
+    "Variations": {
+      "149-1": "Can you smoothly collaborate with disorganized, highly chaotic creators without letting their lack of structure affect your vibe?",
+      "149-2": "Does a teammate's cluttered desk or unstructured code repository cause you zero internal frustration?",
+      "149-3": "Are you perfectly content to let others manage their personal workflows erratically, as long as the end goal is achieved?"
+    }
+  },
+
+  "Question_150": {
+    "Factor": "Perfectionism",
+    "Type": "Negative",
+    "Baseline_Question": "Am not bothered by disorder.",
+    "Variations": {
+      "150-1": "Can you remain highly focused and productive even when operating inside a chaotic, shifting environment?",
+      "150-2": "Do you treat unpredictable structural mess as a minor detail that doesn't warrant your immediate attention or stress?",
+      "150-3": "Is your cognitive flow largely independent of how clean or organized your physical surroundings happen to be?"
+    }
+  },
+
+  "Question_151": {
+    "Factor": "Perfectionism",
+    "Type": "Negative",
+    "Baseline_Question": "Leave a mess in my room.",
+    "Variations": {
+      "151-1": "When you are deeply locked into a high-energy building phase, do you let your immediate physical room accumulate clutter for days?",
+      "151-2": "Is organizing your personal living quarters something you systematically relegate to a very low priority?",
+      "151-3": "Would visitors describe your personal studio or room as a bit chaotic and unkempt during a busy week?"
+    }
+  },
+
+  "Question_152": {
+    "Factor": "Perfectionism",
+    "Type": "Negative",
+    "Baseline_Question": "Leave my belongings around.",
+    "Variations": {
+      "152-1": "Do you tend to drop your keys, devices, or paperwork wherever you happen to stand rather than returning them to a dedicated spot?",
+      "152-2": "Is your daily layout defined by a scattered grid of personal items spread across your living or working zones?",
+      "152-3": "Do you frequently spend time hunting for your tools or belongings because they weren't put away systematically?"
+    }
+  },
+
+  "Question_153": {
+    "Factor": "Perfectionism",
+    "Type": "Negative",
+    "Baseline_Question": "Put off unpleasant tasks.",
+    "Variations": {
+      "153-1": "When faced with a highly tedious, bureaucratic filing task, do you continuously push it to the end of your weekly queue?",
+      "153-2": "Do you find yourself procrastinating on cold administrative calls, prioritizing deep creative building instead?",
+      "153-3": "Is it a habit of yours to delay dealing with exhausting personal frictions until you absolutely have no choice?"
+    }
+  },
+
+  "Question_154": {
+    "Factor": "Tension",
+    "Type": "Positive",
+    "Baseline_Question": "Get irritated easily.",
+    "Variations": {
+      "154-1": "When tiny operational frictions or redundant updates interrupt your day, do you find your patience wearing thin instantly?",
+      "154-2": "Does a minor deviation from your planned schedule easily spark a sudden flash of sharp internal annoyance?",
+      "154-3": "Would you say your default fuse is quite short when navigating high-pressure, inefficient environments?"
+    }
+  },
+
+  "Question_155": {
+    "Factor": "Tension",
+    "Type": "Positive",
+    "Baseline_Question": "Get angry easily.",
+    "Variations": {
+      "155-1": "When a project bottleneck happens due to sheer negligence, do you feel an immediate, hot wave of anger take over your mind?",
+      "155-2": "Do you find it difficult to suppress a confrontational, aggressive reaction when someone acts in bad faith around you?",
+      "155-3": "Is your baseline emotional state prone to quick, intense spikes of temper when facing obstacles?"
+    }
+  },
+
+  "Question_156": {
+    "Factor": "Tension",
+    "Type": "Positive",
+    "Baseline_Question": "Am quick to judge others.",
+    "Variations": {
+      "156-1": "Can you instantly size up a person's intellectual limits or professional competence within the first two minutes of dialogue?",
+      "156-2": "Do you form definitive, unyielding assessments of a new alliance's capabilities based purely on their initial pitch?",
+      "156-3": "Is it your habit to mentally categorize people as asset or liability almost immediately upon meeting them?"
+    }
+  },
+
+  "Question_157": {
+    "Factor": "Tension",
+    "Type": "Positive",
+    "Baseline_Question": "Am annoyed by others' mistakes.",
+    "Variations": {
+      "157-1": "When a teammate misses an obvious logic error or basic milestone, do you experience a deep, burning sense of frustration?",
+      "157-2": "Does witnessing sloppy execution or subpar work around you systematically derail your internal peace of mind?",
+      "157-3": "Do you find it genuinely painful to sit through a presentation that contains amateur blunders or inaccurate data?"
+    }
+  },
+
+  "Question_158": {
+    "Factor": "Tension",
+    "Type": "Positive",
+    "Baseline_Question": "Am easily put out.",
+    "Variations": {
+      "158-1": "When unexpected guests or sudden structural pivots demand your attention, do you feel heavily put out and resentful?",
+      "158-2": "Does a minor imposition on your personal calendar easily throw your entire mood off balance for the day?",
+      "158-3": "Is it easy for external changes to make you feel deeply inconvenienced and highly defensive of your space?"
+    }
+  },
+
+  "Question_159": {
+    "Factor": "Tension",
+    "Type": "Positive",
+    "Baseline_Question": "Can't stand being contradicted.",
+    "Variations": {
+      "159-1": "When someone pushes back against your architectural plans, does a sharp surge of defensive frustration hit you before logic takes over?",
+      "159-2": "Do you find it highly grating when an unqualified individual tries to debate your verified conclusions?",
+      "159-3": "Is maintaining absolute intellectual authority over your project areas a vital requirement for your confidence?"
+    }
+  },
+
+  "Question_160": {
+    "Factor": "Tension",
+    "Type": "Positive",
+    "Baseline_Question": "Judge people by their appearance.",
+    "Variations": {
+      "160-1": "Do you view a person's aesthetic choices, posture, and attention to personal presentation as a direct reflection of their internal discipline?",
+      "160-2": "Is a polished, professional exterior a critical factor in how seriously you take a potential partner's ideas?",
+      "160-3": "Do you tend to adjust your level of respect based on the visual signals and formatting choices a person presents?",
+      "160-4": "Does a sloppy or unkempt physical appearance instantly make you assume their cognitive methods are equally disorganized?"
+    }
+  },
+
+  "Question_161": {
+    "Factor": "Tension",
+    "Type": "Negative",
+    "Baseline_Question": "Am not easily annoyed.",
+    "Variations": {
+      "161-1": "Can you navigate a day filled with loud distractions, delayed meetings, and minor tech bugs without losing your calm?",
+      "161-2": "Would your immediate network describe you as an exceptionally steady, thick-skinned operator whom nothing can rattle?",
+      "161-3": "Do you treat daily operational frictions as pure background noise that doesn't hit your emotional radar?"
+    }
+  },
+
+  "Question_162": {
+    "Factor": "Tension",
+    "Type": "Negative",
+    "Baseline_Question": "Try to forgive and forget.",
+    "Variations": {
+      "162-1": "When an alliance falls short or a friction occurs, do you actively clear the slate to maintain a smooth collaborative flow?",
+      "162-2": "Is your default move to completely release past professional grudges so they don't corrupt your long-term strategies?",
+      "162-3": "Do you find it easy to emotionally wipe the slate clean after a heated argument has been resolved?"
+    }
+  },
+
+  "Question_163": {
+    "Factor": "Tension",
+    "Type": "Negative",
+    "Baseline_Question": "Have a good word for everyone.",
+    "Variations": {
+      "163-1": "Do you naturally highlight the positive qualities of your peers, even when evaluating their weaker deliverables?",
+      "163-2": "Is your communication style built around validating others and finding something constructive to say about everyone?",
+      "163-3": "Do you consciously avoid harsh, cynical teardowns of people, preferring an optimistic and supportive approach?"
+    }
+  }
+}
+
+
+
+
+
+

@@ -21,10 +21,11 @@ export default function StardustBalance({ className }: StardustBalanceProps) {
        const userId = localStorage.getItem('astralUserId');
        if (!userId) return;
        try {
-          const res = await fetch(`/api/wallet/${userId}`);
-          const data = await res.json();
-          setStardust(data.balance);
-          localStorage.setItem('astralStardust', data.balance.toString());
+          const res = await fetch(`/api/tokens/balance`, { headers: {'x-user-id': userId} });
+          if (res.ok) {
+             const data = await res.json();
+             setStardust(data.balance);
+          }
        } catch {}
     };
 

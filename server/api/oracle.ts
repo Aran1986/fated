@@ -1,7 +1,53 @@
 import { Router } from 'express';
 import { seededRandom, hashString } from '../utils/crypto';
+import { getNextCattellQuestion } from '../utils/cattell';
+import { coreDB } from '../db/core';
 
 export const oracleRouter = Router();
+
+// "Connecting" to the Oracle - asks a personality question to "tune the cosmic frequencies"
+oracleRouter.get("/connect", (req, res) => {
+    const lang = req.query.lang as string || 'en';
+    const userId = req.query.userId as string || 'anonymous';
+    const userLogs = coreDB.getCattellLogs(userId);
+    const question = getNextCattellQuestion(userLogs, lang);
+
+    if (!question) {
+        if (lang.startsWith('fa')) {
+            return res.json({ message: "انرژی کیهانی شما همگام است. چه راهنمایی می‌خواهید؟" });
+        } else {
+            return res.json({ message: "Your cosmic frequencies are attuned. What guidance do you seek today?" });
+        }
+    }
+
+    if (lang.startsWith('fa')) {
+        res.json({ 
+            message: "خوش آمدید، جستجوگر. کیهان در انتظار زمزمه‌های شماست. برای همگام‌سازی دقیق انرژی‌ها، لطفاً ابتدا به این پرسش پاسخ دهید:", 
+            question 
+        });
+    } else {
+        res.json({ 
+            message: "Welcome, seeker. The cosmos awaits your whispers. To mathematically attune your cosmic frequencies, please answer this truth:", 
+            question 
+        });
+    }
+});
+
+oracleRouter.post("/answer", (req, res) => {
+  const { userId, question_core_id, variant_id, selected_score, response_latency_ms, device_battery_pct } = req.body;
+  coreDB.insertCattellLog({
+      id: Date.now().toString(),
+      global_user_id: userId || 'anonymous',
+      question_id: question_core_id,
+      variant_id: variant_id,
+      selected_score: Number(selected_score),
+      response_latency_ms: Number(response_latency_ms || 1000),
+      device_battery_pct: Number(device_battery_pct || 100),
+      interaction_context: "Oracle_Chat_Connect",
+      timestamp: new Date().toISOString()
+  });
+  res.json({ success: true });
+});
 
 oracleRouter.post("/chat", (req, res) => {
   const { message } = req.body;

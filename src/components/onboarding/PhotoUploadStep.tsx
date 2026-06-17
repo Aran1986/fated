@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { Upload, X, Crop, Image as ImageIcon } from 'lucide-react';
 import Button from '../ui/Button';
 import { useLanguage } from '../../contexts/LanguageContext';
+import PhotoEditorModal from '../photo-editor/PhotoEditorModal';
 
 export interface PhotoUploadStepProps {
   key?: React.Key;
@@ -14,13 +15,21 @@ export interface PhotoUploadStepProps {
 export default function PhotoUploadStep({ onPhotoUploaded, onSkip, isLoading }: PhotoUploadStepProps) {
   const { t } = useLanguage();
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
+  const [editorOpen, setEditorOpen] = useState(false);
+  const [originalImage, setOriginalImage] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       const url = URL.createObjectURL(e.target.files[0]);
-      setPhotoPreview(url);
+      setOriginalImage(url);
+      setEditorOpen(true);
     }
+  };
+
+  const handleEditorSave = (editedImageSrc: string) => {
+    setPhotoPreview(editedImageSrc);
+    setEditorOpen(false);
   };
 
   const handleContinue = () => {
@@ -56,7 +65,7 @@ export default function PhotoUploadStep({ onPhotoUploaded, onSkip, isLoading }: 
           <div className="relative w-48 h-48 sm:w-56 sm:h-56 rounded-full border-4 border-mystic-purple/30 overflow-hidden shadow-[0_0_50px_rgba(157,78,221,0.2)]">
             <img src={photoPreview} alt="Preview" className="w-full h-full object-cover" />
             <div className="absolute inset-x-0 bottom-0 bg-black/50 p-2 flex justify-center gap-4">
-              <button onClick={() => fileInputRef.current?.click()} className="p-2 text-white hover:text-mystic-purple transition-colors">
+              <button onClick={() => setEditorOpen(true)} className="p-2 text-white hover:text-mystic-purple transition-colors">
                 <Crop className="w-5 h-5" />
               </button>
               <button onClick={() => setPhotoPreview(null)} className="p-2 text-white hover:text-red-400 transition-colors">
@@ -91,6 +100,13 @@ export default function PhotoUploadStep({ onPhotoUploaded, onSkip, isLoading }: 
           {isLoading ? t('onboarding.processing', 'Processing...') : (photoPreview ? t('onboarding.usePhoto', 'Use This Photo') : t('onboarding.selectPhoto', 'Select Photo'))}
         </Button>
       </div>
+
+      <PhotoEditorModal 
+        isOpen={editorOpen}
+        imageSrc={originalImage}
+        onClose={() => setEditorOpen(false)}
+        onSave={handleEditorSave}
+      />
     </motion.div>
   );
 }

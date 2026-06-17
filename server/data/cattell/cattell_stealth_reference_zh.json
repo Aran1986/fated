@@ -1,0 +1,1644 @@
+{
+  "Question_1": {
+    "Factor": "Warmth",
+    "Type": "Positive",
+    "Baseline_Question": "Know how to comfort others.",
+    "Variations": {
+      "1-1": "当朋友身处逆境时，你是否总能本能地知道该说什么来让他们感觉好受一些？",
+      "1-2": "当圈子里有人需要情感支持时，你是否认为自己是大家首选的倾诉对象？",
+      "1-3": "当身边的人明显感到烦躁或情绪崩溃时，你觉得安抚他们是一件容易的事吗？"
+    }
+  },
+  "Question_2": {
+    "Factor": "Warmth",
+    "Type": "Positive",
+    "Baseline_Question": "Enjoy bringing people together.",
+    "Variations": {
+      "2-1": "在朋友之间，你通常是那个提议并组织集体聚会或重聚的人吗？",
+      "2-2": "举办一场聚会并将不同的社交圈子连接在一起，这个想法会让你感到兴奋吗？",
+      "2-3": "你是否由衷地喜欢扮演桥梁的角色，去连接那些彼此不太熟悉的人？"
+    }
+  },
+  "Question_3": {
+    "Factor": "Warmth",
+    "Type": "Positive",
+    "Baseline_Question": "Feel others' emotions.",
+    "Variations": {
+      "3-1": "你是否经常发现，仅仅因为吸收了房间里的氛围，你自己的情绪也会迅速发生变化？",
+      "3-2": "当某人走进房间时，你脑海中是否能立刻捕捉到他们身上未言明的紧张或悲伤？",
+      "3-3": "当身边亲近的人遭受深重打击时，你是否会感同身受，仿佛那是你自己的痛苦一样？"
+    }
+  },
+  "Question_4": {
+    "Factor": "Warmth",
+    "Type": "Positive",
+    "Baseline_Question": "Take an interest in other people's lives.",
+    "Variations": {
+      "4-1": "在和别人叙旧时，你是否真的很想知道他们个人的近况和生活中的小故事？",
+      "4-2": "你是否会自然而然地记住别人生活中的小细节，即使你们只是短暂地见过面？",
+      "4-3": "在人际交往中，比起流于表面的日常寒暄，你是否更喜欢深入探讨对方经历的私人对话？"
+    }
+  },
+  "Question_5": {
+    "Factor": "Warmth",
+    "Type": "Positive",
+    "Baseline_Question": "Cheer people up.",
+    "Variations": {
+      "5-1": "当你注意到团队里的气氛变得沉闷时，你的第一本能是尝试去调节和活跃氛围吗？",
+      "5-2": "你喜欢用幽默或积极的能量来分散某人对当前烦恼的注意力吗？",
+      "5-3": "当别人在抱怨糟糕的一天时，你擅长引导话题去寻找积极的一面或一丝希望吗？"
+    }
+  },
+  "Question_6": {
+    "Factor": "Warmth",
+    "Type": "Positive",
+    "Baseline_Question": "Make people feel at ease.",
+    "Variations": {
+      "6-1": "刚认识你的人是否经常对你说，你非常随和、容易相处且很好沟通？",
+      "6-2": "当有新人加入一个现有的固定圈子时，你是否会主动努力让他们感到被接纳和舒适？",
+      "6-3": "你会认为自己的存在能自然而然地化解社交互动中的尴尬感或焦虑感吗？"
+    }
+  },
+  "Question_7": {
+    "Factor": "Warmth",
+    "Type": "Positive",
+    "Baseline_Question": "Take time out for others.",
+    "Variations": {
+      "7-1": "如果朋友因急需帮助或想倾诉而打来电话，你是否愿意主动放下自己忙碌的日程？",
+      "7-2": "你是否经常牺牲自己的私人空闲时间去协助别人完成他们的事务或项目？",
+      "7-3": "为了陪伴在此时需要你的某人身边，而把自己的紧急任务先搁置一旁，这对你来说正常吗？"
+    }
+  },
+  "Question_8": {
+    "Factor": "Warmth",
+    "Type": "Negative",
+    "Baseline_Question": "Don't like to get involved in other people's problems.",
+    "Variations": {
+      "8-1": "你是否坚信人们应该自己处理好个人的私事，而不应该把其他人拖下水？",
+      "8-2": "当有人开始倾诉他们复杂的生活问题时，你的第一本能是不是礼貌地转移话题？",
+      "8-3": "当被卷入周围人的个人冲突中时，你是否会感到不堪重负且身心俱疲？"
+    }
+  },
+  "Question_9": {
+    "Factor": "Warmth",
+    "Type": "Negative",
+    "Baseline_Question": "Am not really interested in others.",
+    "Variations": {
+      "9-1": "对于点头之交的日常动态、人际关系或生活故事，你是否在大多数时候都感到无所谓？",
+      "9-2": "坦白来说，比起关心别人在做什么，你是否更倾向于把全部精力放在实现自己的生活目标上？",
+      "9-3": "你是否经常把社交互动看作是一项必须完成的任务，而不是一件真正让你期待的事情？"
+    }
+  },
+  "Question_10": {
+    "Factor": "Warmth",
+    "Type": "Negative",
+    "Baseline_Question": "Try not to think about the needy.",
+    "Variations": {
+      "10-1": "你会刻意避免阅读令人沮丧的新闻或慈善呼吁吗？因为你觉得这些并不是你的责任。",
+      "10-2": "你是否认为过多关注社会问题或弱势群体，只会打乱并拖累你自己的专注力？",
+      "10-3": "在街上遇到需要帮助的人时，你是否觉得最好的做法是直接移开视线并继续前行？"
+    }
+  },
+"Question_11": {
+  "Factor": "Reasoning",
+  "Type": "Positive",
+  "Baseline_Question": "Make insightful remarks.",
+  "Variations": {
+    "11-1": "在复杂的讨论中，你是否经常发现自己指出了别人完全忽略的隐藏角度？",
+    "11-2": "人们是否经常评论你的观察是多么深刻或发人深省？",
+    "11-3": "在分析情况时，你的结论通常会因其准确性而让人感到惊讶吗？"
+  }
+},
+"Question_12": {
+  "Factor": "Reasoning",
+  "Type": "Positive",
+  "Baseline_Question": "Know the answers to many questions.",
+  "Variations": {
+    "12-1": "当朋友们产生疑问时，他们是否经常把你当作事实或各类常识的可靠来源？",
+    "12-2": "你是否发现自己可以充满自信地参与到涉及各种广泛主题的对话中？",
+    "12-3": "你通常是那个平息关于历史事件或事实细节争论的人吗？"
+  }
+},
+"Question_13": {
+  "Factor": "Reasoning",
+  "Type": "Positive",
+  "Baseline_Question": "Tend to analyze things.",
+  "Variations": {
+    "13-1": "当意想不到的事情发生时，你的第一直觉是不是去剖析它为什么会发生的底层机制？",
+    "13-2": "你是否喜欢仔细研究模式和潜在系统，而不是仅仅接受事物的表面现象？",
+    "13-3": "可以认为你的大脑在不断地对周围的事件和决定进行逆向工程吗？"
+  }
+},
+"Question_14": {
+  "Factor": "Reasoning",
+  "Type": "Positive",
+  "Baseline_Question": "Use my brain.",
+  "Variations": {
+    "14-1": "你是否会主动寻找那些迫使 es 深入思考和制定策略的智力挑战？",
+    "14-2": "在解决问题时，你是否觉得相比于直觉，自己更依赖于逻辑计算？",
+    "14-3": "相比于重复乏味、不费脑筋 axis 的例行公事，你更倾向于需要严密思考的任务吗？"
+  }
+},
+"Question_15": {
+  "Factor": "Reasoning",
+  "Type": "Positive",
+  "Baseline_Question": "Learn quickly.",
+  "Variations": {
+    "15-1": "当接触到一个复杂的软件工具或逻辑系统时，你通常能在几分钟内掌握其核心机制吗？",
+    "15-2": "你是否发现自己整合全新、陌生概念的速度要比普通人快得多？",
+    "15-3": "从过往经验来看，你是否能够不需要大量重复性训练就能迅速掌握复杂的技能？"
+  }
+},
+"Question_16": {
+  "Factor": "Reasoning",
+  "Type": "Positive",
+  "Baseline_Question": "Counter others' arguments.",
+  "Variations": {
+    "16-1": "当有人提出一个有漏洞的理论时，你是否能瞬间看出其中的逻辑断层并构思出反驳的观点？",
+    "16-2": "你是否享受拆解和辩论一个漏洞百出的观点时所带来的智力交锋？",
+    "16-3": "你擅长顺着对方的逻辑前提来推翻他们最终得出的错误结论吗？"
+  }
+},
+"Question_17": {
+  "Factor": "Reasoning",
+  "Type": "Positive",
+  "Baseline_Question": "Reflect on things before acting.",
+  "Variations": {
+    "17-1": "在做出重大举动之前，你是否更倾向于规划出所有可能的情况以及长远的影响？",
+    "17-2": "冲动是不是你很少会屈服的东西，因为在做重大决定前你总是需要充足的时间来深思熟虑？",
+    "17-3": "当一个突如其来的机会出现时，你是否会放慢脚步先去评估它，而不是直接盲目投入？"
+  }
+},
+"Question_18": {
+  "Factor": "Reasoning",
+  "Type": "Positive",
+  "Baseline_Question": "Weigh the pros against the cons.",
+  "Variations": {
+    "18-1": "在最终确定一个选择之前，你是否习惯于记录或在脑海中理清它的利弊与风险？",
+    "18-2": "你会将自己的决策过程描述为一种对权衡取舍的理性且冷静的评估吗？",
+    "18-3": "你是否容易通过将个人情感与项目风险分离开来，从而保持绝对的客观？"
+  }
+},
+"Question_19": {
+  "Factor": "Reasoning",
+  "Type": "Negative",
+  "Baseline_Question": "Consider myself an average person.",
+  "Variations": {
+    "19-1": "你是否觉得自己的认知方式和解决问题 axis 的习惯大多与主流大众保持一致？",
+    "19-2": "如果就纯粹的智力水平而言，你是否认为自己处于一个非常标准的中间位置？",
+    "19-3": "当你发现自己的思维模式能反映出绝大多数普通人的想法时，这会让你感到踏实吗？"
+  }
+},
+"Question_20": {
+  "Factor": "Reasoning",
+  "Type": "Negative",
+  "Baseline_Question": "Get confused easily.",
+  "Variations": {
+    "20-1": "当面对突如其来的大量相互矛盾的数据时，你是否发现自己的注意力会迅速分散？",
+    "20-2": "高度抽象、逻辑混乱的解释常常会让你感到完全摸不着头脑吗？",
+    "20-3": "当动态局势在毫无预警的情况下发生改变时，你很难保持稳定的思考脉络吗？"
+  }
+},
+"Question_21": {
+  "Factor": "Reasoning",
+  "Type": "Negative",
+  "Baseline_Question": "Know that I am not a special person.",
+  "Variations": {
+    "21-1": "你是否在这样一种假设下行事：自己独特的观点其实与其他人并没有显著的不同？",
+    "21-2": "你是否觉得认为自己拥有罕见才智的想法，通常只不过是一种错觉？",
+    "21-3": "如果你的智力水平放在宏观层面来看其实非常普通，你对这一现实能完全坦然接受吗？"
+  }
+},
+"Question_22": {
+  "Factor": "Reasoning",
+  "Type": "Negative",
+  "Baseline_Question": "Have a poor vocabulary.",
+  "Variations": {
+    "22-1": "你是否经常发现自己需要费力搜寻词汇，因为总觉得自己的内部词库有点匮乏？",
+    "22-2": "你是否更倾向于用简单、通俗的日常语言来表达想法，而不是使用复杂的专业术语？",
+    "22-3": "有时在用文字阐述具有高度微妙内涵的观点时，你会感到有些力不从心吗？"
+  }
+},
+"Question_23": {
+  "Factor": "Reasoning",
+  "Type": "Negative",
+  "Baseline_Question": "Skip difficult words while reading.",
+  "Variations": {
+    "23-1": "在快速浏览一篇密集的学术论文或书籍时，你是否倾向于跳过生疏的术语以保持阅读的连贯性？",
+    "23-2": "你会觉得在句中停下来查词义很繁琐，因而更喜欢结合上下文来猜测大意吗？",
+    "23-3": "当纯粹为了获取知识而阅读时，忽略那些古板或极度生僻的专业术语对你来说是常态吗？"
+  }
+},
+"Question_24": {
+  "Factor": "Emotional Stability",
+  "Type": "Positive",
+  "Baseline_Question": "Seldom feel blue.",
+  "Variations": {
+    "24-1": "你是否认为自己的基础情绪状态始终保持着稳定和韧性，即便是在沉闷乏味的时期？",
+    "24-2": "你是否发现，在日常生活中那种无端生出的忧郁或伤感对你来说极其罕见？",
+    "24-3": "你是否能够轻易保持稳定且高效的心态，而不会轻易被突如其来的情绪低落所拖累？"
+  }
+},
+"Question_25": {
+  "Factor": "Emotional Stability",
+  "Type": "Positive",
+  "Baseline_Question": "Feel comfortable with myself.",
+  "Variations": {
+    "25-1": "当审视自我时，你是否能由衷地接纳自己的缺点和特立独行，并与之泰然处之？",
+    "25-2": "你的自我认同感或自尊心在很大程度上是独立存在的，并不会受到外界盲目迎合或无端指责的影响吗？",
+    "25-3": "当你独自安静思考时，内心深处是否能感受到一种高度的自洽、安宁与笃定？"
+  }
+},
+"Question_26": {
+  "Factor": "Emotional Stability",
+  "Type": "Positive",
+  "Baseline_Question": "Readily overcome setbacks.",
+  "Variations": {
+    "26-1": "当一个重大计划泡汤时，你是否能迅速调整状态并专注于解决方案，而不是沉溺于失败之中？",
+    "26-2": "你是否将职场或个人生活中的绊脚石视为暂时的挑战，而不是决定成败的危机？",
+    "26-3": "在高压的失望打击之后，你的恢复周期是不是出奇得短？"
+  }
+},
+"Question_27": {
+  "Factor": "Emotional Stability",
+  "Type": "Positive",
+  "Baseline_Question": "Am relaxed most of the time.",
+  "Variations": {
+    "27-1": "在充满高风险的环境中，你是否能以泰然自若、从容不迫的风度来应对，从而让身边的人感到安心？",
+    "27-2": "在平常的日子里，长期焦虑或身体紧绷对你来说是不是极少发生？",
+    "27-3": "当一天的工作结束时，你是否很容易放空大脑并进入深度休息状态？"
+  }
+},
+"Question_28": {
+  "Factor": "Emotional Stability",
+  "Type": "Positive",
+  "Baseline_Question": "Am not easily frustrated.",
+  "Variations": {
+    "28-1": "面对反复出现的系统故障或官僚作风的拖延，你是否能保持冷静而不失去耐心？",
+    "28-2": "是否需要极大的阻碍和摩擦，才会真正让你感到烦躁或恼火？",
+    "28-3": "你是否能够淡然应对周围人低效无能的执行力，而不让其打破你内心的宁静？"
+  }
+},
+"Question_29": {
+  "Factor": "Emotional Stability",
+  "Type": "Negative",
+  "Baseline_Question": "Have frequent mood swings.",
+  "Variations": {
+    "29-1": "你是否发现自己的内在精力和情绪基调从早到晚都在发生难以预测的波动？",
+    "29-2": "一件微不足道的小事是否就能让你的心态发生剧变——从动力满满瞬间变成彻底泄气？",
+    "29-3": "身边亲近的人有时是否很难预判你在特定某一天会做出怎样的情绪反应？"
+  }
+},
+"Question_30": {
+  "Factor": "Emotional Stability",
+  "Type": "Negative",
+  "Baseline_Question": "Often feel blue.",
+  "Variations": {
+    "30-1": "你是否经常感到有一团沉重且无法言喻的忧郁阴云笼罩在你的思绪之上？",
+    "30-2": "即使在一切顺利的时候，内心深处莫名产生一种深深的失落感或情绪低谷，这对你来说常见吗？",
+    "30-3": "一旦陷入悲观的心态，你是否很难将自己从中解脱出来？"
+  }
+},
+"Question_31": {
+  "Factor": "Emotional Stability",
+  "Type": "Negative",
+  "Baseline_Question": "Dislike myself.",
+  "Variations": {
+    "31-1": "在审视自己的人生时，你是否经常发现自己把全部注意力都放在了自己的缺点和错误上？",
+    "31-2": "对于自己最终成为了一个怎样的人，你心中是否隐隐隐藏着一种挥之不去的挫败感？",
+    "31-3": "由于强烈的内在自我审判，你是否很难对自己的成就产生由衷的自豪感？"
+  }
+},
+"Question_32": {
+  "Factor": "Emotional Stability",
+  "Type": "Negative",
+  "Baseline_Question": "Feel desperate.",
+  "Variations": {
+    "32-1": "当问题接踵而至时，你有时会感到完全陷入绝境，仿佛根本找不到任何可行的出路吗？",
+    "32-2": "你是否曾突然产生一种压倒性的无力感，觉得未来对自己而言几乎不抱什么希望？",
+    "32-3": "眼前繁重的责任和担子，是否曾让你觉得周围的一切都在逐渐走向失控？"
+  }
+},
+"Question_33": {
+  "Factor": "Emotional Stability",
+  "Type": "Negative",
+  "Baseline_Question": "Am easily discouraged.",
+  "Variations": {
+    "33-1": "如果对一个项目的最初尝试遇到了批评，你的第一直觉是彻底放弃这个想法吗？",
+    "33-2": "缺乏即时的认可，是否会让你对之前饱含热情的的目标瞬间失去兴趣？",
+    "33-3": "他人微小、负面的评论是否足以彻底击碎你的自信心？"
+  }
+},
+"Question_34": {
+  "Factor": "Dominance",
+  "Type": "Positive",
+  "Baseline_Question": "Take charge.",
+  "Variations": {
+    "34-1": "当一个团队项目陷入混乱或失去方向时，你是否会自然而然地挺身而出来分配角色并引导工作流程？",
+    "34-2": "当危机需要立即采取行动时，人们是否会本能地看向你，等待你做最终决断？",
+    "34-3": "你是否能在不自我怀疑的情况下，代表整个团队泰然做出高风险、高责任的决策？"
+  }
+},
+"Question_35": {
+  "Factor": "Dominance",
+  "Type": "Positive",
+  "Baseline_Question": "Want to be in charge.",
+  "Variations": {
+    "35-1": "在加入一个新的创业项目或委员会时，你的内在目标最终是让自己居于掌舵者的位置吗？",
+    "35-2": "当你对一个项目的走向拥有绝对的决定权时，你是否会感到一种深层的职业成就感？",
+    "35-3": "你是否宁愿承担领导者的全部责任，也不愿去执行别人的战略？"
+  }
+},
+"Question_36": {
+  "Factor": "Dominance",
+  "Type": "Positive",
+  "Baseline_Question": "Say what I think.",
+  "Variations": {
+    "36-1": "当你的观点与全场的共识相左时，你是否仍会清晰地表达出来而不加任何粉饰？",
+    "36-2": "人们是否知道你是一个比起礼貌点头、更看重赤裸真相和直接透明的人？",
+    "36-3": "当直言不讳地表明自己的真实观点时，你对可能引发的人际摩擦是否完全不在意？"
+  }
+},
+"Question_37": {
+  "Factor": "Dominance",
+  "Type": "Positive",
+  "Baseline_Question": "Am not afraid of providing criticism.",
+  "Variations": {
+    "37-1": "如果同事或合作伙伴交付的工作不达标, 你能毫无心理负担地当面直接指出具体的缺陷吗？",
+    "37-2": "比起维持表面上客套的和气，你是否更看重结构性优化和产品本身的质量？",
+    "37-3": "当某个战略在你看来存在根本性漏洞时，你是否会毫不犹豫地向其制定者提出质疑？"
+  }
+},
+"Question_38": {
+  "Factor": "Dominance",
+  "Type": "Positive",
+  "Baseline_Question": "Take control of things.",
+  "Variations": {
+    "38-1": "你 whether 会主动规划你的环境和业务流程，从而让极少变量脱离控制而纯凭运气？",
+    "38-2": "当局面开始偏离原定的路线图时，你是否能迅速介入并将其拉回正轨？",
+    "38-3": "在管理一个项目的落地执行时，你会将自己的操作风格描述为极具掌控欲且雷厉风行吗？"
+  }
+},
+"Question_39": {
+  "Factor": "Dominance",
+  "Type": "Positive",
+  "Baseline_Question": "Can take strong measures.",
+  "Variations": {
+    "39-1": "如果一个项目走向失败，你是否能做出冷酷、果断的高层裁减以保全核心业务？",
+    "39-2": "如果明知某些严格、不得人心的政策对长期的生存至关重要, 你愿意去强力推行它们吗？",
+    "39-3": "当动态的挑战需要团队做出激进的转型决定时，你是否能排除情感干扰去坚决执行？"
+  }
+},
+"Question_40": {
+  "Factor": "Dominance",
+  "Type": "Negative",
+  "Baseline_Question": "Wait for others to lead the way.",
+  "Variations": {
+    "40-1": "置身于新环境中，你是否更倾向于先置身事外，观察既有的层级结构然后再发表意见？",
+    "40-2": "对你来说，去执行一份由别人制定的、流程清晰的操作手册是不是更加轻松舒适？",
+    "40-3": "在团队环境下，你的第一直觉是不是让一个更有表达欲的人来充当协调者的角色？"
+  }
+},
+"Question_41": {
+  "Factor": "Dominance",
+  "Type": "Negative",
+  "Baseline_Question": "Never challenge things.",
+  "Variations": {
+    "41-1": "你是否通常会接受现有的公司协议或社会规范，因为觉得去反抗它们太没有效率？",
+    "41-2": "当权威人士提出让人存疑的要求时，你典型的做法通常是顺从并继续做自己的事吗？",
+    "41-3": "你是否觉得，比起证明一个传统旧系统的错误，维持眼前的和平通常更具价值？"
+  }
+},
+"Question_42": {
+  "Factor": "Dominance",
+  "Type": "Negative",
+  "Baseline_Question": "Let others make the decisions.",
+  "Variations": {
+    "42-1": "在规划合资企业或团队行程时，你是否完全乐意让别人来做最终的决定？",
+    "42-2": "你是否会通过将最终审批权交托给同僚，来主动避免自己成为流程中的效率瓶颈？",
+    "42-3": "替一大群人做出选择的这种想法，对你而言是感到精疲力竭，还是感到获得了掌控力？"
+  }
+},
+"Question_43": {
+  "Factor": "Dominance",
+  "Type": "Negative",
+  "Baseline_Question": "Let myself be pushed around.",
+  "Variations": {
+    "43-1": "你有时是否会发现自己仅仅为了避免紧张的正面冲突，就答应承担额外的工作量或不平等的条件？",
+    "43-2": "在与侵略性极强的人打交道时，你是否倾向于做出让步，以便尽快结束这场互动？",
+    "43-3": "在过往的经历中，你是否容忍过更强势的人在合作项目中主导并强制规定合作条款？"
+  }
+},
+"Question_44": {
+  "Factor": "Liveliness",
+  "Type": "Positive",
+  "Baseline_Question": "Am the life of the party.",
+  "Variations": {
+    "44-1": "当你步入一个社交场合时，全场的整体氛围和声量是否会有非常明显的提升？",
+    "44-2": "你是否很自然地发现自己处于瞩目的中心，向围成一圈 shore 听的人讲述引人入胜的故事？",
+    "44-3": "你的朋友会把你形容为一个充满活力的催化剂，能把一个平淡的夜晚变成难忘的经历吗？"
+  }
+},
+"Question_45": {
+  "Factor": "Liveliness",
+  "Type": "Positive",
+  "Baseline_Question": "Love large parties.",
+  "Variations": {
+    "45-1": "当沉浸在一个规模宏大、活力四射 Festival 或集会中时，你是否会感到充满电且灵感勃发？",
+    "45-2": "对你来说，一个混乱、拥挤的社交场所是不是度过周末的完美方式？",
+    "45-3": "你是否非常享受置身于庞大的人群中时，所带来的那种强烈、未加滤镜的感官刺激？"
+  }
+},
+"Question_46": {
+  "Factor": "Liveliness",
+  "Type": "Positive",
+  "Baseline_Question": "Joke around a lot.",
+  "Variations": {
+    "46-1": "你默认的沟通风格是否充满了机智的插科打诨、反讽和好玩的调侃？",
+    "46-2": "你是否发现自己很难长时间保持绝对的严肃，而不插入任何幽默的评论？",
+    "46-3": "你是否经常在对话中寻找机会，去抛出一个犀利、搞笑的梗或笑点（punchline）？"
+  }
+},
+"Question_47": {
+  "Factor": "Liveliness",
+  "Type": "Positive",
+  "Baseline_Question": "Enjoy being part of a loud crowd.",
+  "Variations": {
+    "47-1": "体育场的欢呼声或轰鸣的音乐场所是否会给你带来强烈的 section 肾上腺素飙升感？",
+    "47-2": "置身于一群喧闹、兴奋的人海中，你是否能从中找到舒适感和匿名感？",
+    "47-3": "你是否容易被高分贝的环境所吸引，在那种地方集体能量几乎化为了实体感？"
+  }
+},
+"Question_48": {
+  "Factor": "Liveliness",
+  "Type": "Positive",
+  "Baseline_Question": "Amuse my friends.",
+  "Variations": {
+    "48-1": "你的群聊或聚会是否高度依赖你来逗大家开心、让所有人保持活跃？",
+    "48-2": "你是否对用一句恰到好处的观察或模仿来打破沉闷、缓解沉重气氛的能力感到自豪？",
+    "48-3": "在你的核心社交网络中，你是否经常被大家当作开心果或扮演幽默担当的角色？"
+  }
+},
+"Question_49": {
+  "Factor": "Liveliness",
+  "Type": "Positive",
+  "Baseline_Question": "Act wild and crazy.",
+  "Variations": {
+    "49-1": "在夜晚外出狂欢时，你是否倾向于完全抛开顾虑，做出一些极其随性冲动的事？",
+    "49-2": "是否曾有人形容你在庆祝时的举动有些难以捉摸或毫无掩饰修饰？",
+    "49-3": "你是否享受偶尔打破常规社交礼仪的束缚，仅仅为了追求那一刻的刺激感？"
+  }
+},
+"Question_50": {
+  "Factor": "Liveliness",
+  "Type": "Negative",
+  "Baseline_Question": "Seldom joke around.",
+  "Variations": {
+    "50-1": "你是否更喜欢让自己的职业和私人互动保持严格的务实、稳重和目的性？",
+    "50-2": "在尝试完成工作时，你是否觉得滑稽的打闹或不停地开玩笑在某种程度上有些令人分心？",
+    "50-3": "你天然的神态和举止是更偏向于严肃、克制和富有分析性，而不是爱玩好动吗？"
+  }
+},
+"Question_51": {
+  "Factor": "Liveliness",
+  "Type": "Negative",
+  "Baseline_Question": "Don't like crowded events.",
+  "Variations": {
+    "51-1": "身处在一大群陌生人筑起的包围圈中，是否会让你感到社交精力耗尽或产生幽闭恐惧感？",
+    "51-2": "你是否会为了享受安静的空间，而主动拒绝去人满为患的夜店或参加集会游行的邀请？",
+    "51-3": "你是否发现高密度人流的社交环境总是会系统性地打破你的内心平静？"
+  }
+},
+"Question_52": {
+  "Factor": "Liveliness",
+  "Type": "Negative",
+  "Baseline_Question": "Am the last to laugh at a joke.",
+  "Variations": {
+    "52-1": "当有人讲了一个很火的笑话时，你是否发现自己是在分析其中的逻辑，而不是立刻做出情绪反应？",
+    "52-2": "你是否经常觉得主流的搞笑梗、套路或创意桥段无法引起你幽默感的共鸣？",
+    "52-3": "在群体中，你通常是那个只给予礼貌性微笑，而不是捧腹大笑的人吗？"
+  }
+},
+"Question_53": {
+  "Factor": "Liveliness",
+  "Type": "Negative",
+  "Baseline_Question": "Dislike loud music.",
+  "Variations": {
+    "53-1": "你是否觉得高分贝的重低音或震耳欲聋的声音系统实际上令人极其烦躁，而不是让人感到兴奋？",
+    "53-2": "当步入一个音乐震天响的场所时，你的第一本能是不是寻找一个相对安静的角落以便交谈？",
+    "53-3": "比起嘈杂沉重、轰鸣成片的夜店音乐，你是否更喜欢声音的清晰度和受到掌控的音效环境？"
+  }
+},
+"Question_54": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Positive",
+  "Baseline_Question": "Believe laws should be strictly enforced.",
+  "Variations": {
+    "54-1": "你是否认为，如果法律协议和规章制度不执行得严丝合缝，整个系统或社会就会迅速瓦解？",
+    "54-2": "在 your 看来，对轻微的违规合规行为采取姑息纵容的态度，最终会不会导致广泛的系统性溃败？",
+    "54-3": "你是否更喜欢生活在一个法治执行明确可预测、严格且毫不妥协的环境中？"
+  }
+},
+"Question_55": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Positive",
+  "Baseline_Question": "Try to follow the rules.",
+  "Variations": {
+    "55-1": "当拿到一套行政管理准则时，你的默认做法是不是让自己的工作流程精准去对接和契合这些准则？",
+    "55-2": "当你发现自己的操作超出了标准作业程序（SOP）时，你是否会产生一种内心不适感或抵触情绪？",
+    "55-3": "你会把自己描述为一个在启动项目之前，一定会系统性审查所有合规合规要求的人吗？"
+  }
+},
+"Question_56": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Positive",
+  "Baseline_Question": "Believe in one true religion.",
+  "Variations": {
+    "56-1": "你是否坚信在所有人类哲学之下，只存在唯一的、绝对的精神真理？",
+    "56-2": "道德和精神相对主义的观点是否让你觉得在根本上充满缺陷或是一片混乱？",
+    "56-3": "你的世界观是否扎根于某个特定的、基石般的信仰体系，且你认为这是不可动摇的？"
+  }
+},
+"Question_57": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Positive",
+  "Baseline_Question": "Respect authority.",
+  "Variations": {
+    "57-1": "你是否会自然地顺从既定领导者或机构主管 advisory 的专业知识和地位？",
+    "57-2": "你是否认为认可并维持组织层级架构对于提高运营效率至关重要？",
+    "57-3": "当集体挑战来临时，你的第一本能是否去支持资深管理层或核心人物的决定？"
+  }
+},
+"Question_58": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Positive",
+  "Baseline_Question": "Like to stand during the national anthem.",
+  "Variations": {
+    "58-1": "当参与传统的公民或国家礼仪 protocol 时，你是否能感受到一种由衷 incline 的庄严使命感和集体凝聚感？",
+    "58-2": "对集体传承以及社区符号表示尊崇，在你看来是否是一件具有个人意义的大事？",
+    "58-3": "你是否赞赏正式公共仪式所体现出的那种共享架构与尊崇氛围？"
+  }
+},
+"Question_59": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Negative",
+  "Baseline_Question": "Resist authority.",
+  "Variations": {
+    "59-1": "当主管或管理机构在未给出过硬逻辑理由的情况下要求服从，你是否会本能地产生抵触或拒绝？",
+    "59-2": "你是否发现自己经常在质疑机构规章制度实际上到底有没有在服务于某种正当有效的目的？",
+    "59-3": "在过往经历中，你是否在传统的上层领导眼中留下过‘有点不太好管理’的印象？"
+  }
+},
+"Question_60": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Negative",
+  "Baseline_Question": "Break rules.",
+  "Variations": {
+    "60-1": "如果公司或社会的某种限制阻碍了方案的最优化，你是否觉得完全可以绕过它去推进？",
+    "60-2": "你是否将运营指南仅仅视为一种参考建议，而不是不可逾越的死板界限？",
+    "60-3": "你会不会说，你最成功的重大突破往往来自于对标准现成套路的有意打破和漠视？"
+  }
+},
+"Question_61": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Negative",
+  "Baseline_Question": "Use swear words.",
+  "Variations": {
+    "61-1": "当你吐槽发泄或开玩笑时，你日常随性的表达是否相当犀利且不加修饰？",
+    "61-2": "你是否觉得正式的语言礼仪往往过于死板，限制 animation 了真正有张力、直抒胸臆的沟通？",
+    "61-3": "在轻松随意的场合下，你是否习惯使用带有冲击力的词汇或不加过滤的粗口来强调某个观点？"
+  }
+},
+"Question_62": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Negative",
+  "Baseline_Question": "Oppose authority.",
+  "Variations": {
+    "62-1": "你对大多数既定的权力结构和企业层级，是否天然地持有一种审视和怀疑态度？",
+    "62-2": "你是否经常被那些旨在实现去中心化（Decentralize）或打破自上而下控制的运动和策略所吸引？",
+    "62-3": "在公开质疑官方或权威人物所推行的既定叙事时，你是否能获得一种独特的成就感？"
+  }
+},
+"Question_63": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Negative",
+  "Baseline_Question": "Know how to get around the rules.",
+  "Variations": {
+    "63-1": "在冗长密集的政策文件或庞杂的代码库中，你是否非常擅长挖掘灰色地带和隐藏的漏洞？",
+    "63-2": "当遇到行政手续或流程上的阻碍时，你是否总能设计出一个巧妙的变通方案，从字面上完全符合合规要求？",
+    "63-3": "你是否因为自己精通钻系统的空子、借力打力来达成你的日常业务运营目标而感到自豪？"
+  }
+},
+"Question_64": {
+  "Factor": "Social Boldness",
+  "Type": "Positive",
+  "Baseline_Question": "Feel comfortable around people.",
+  "Variations": {
+    "64-1": "你是否能带着一种轻松、不刻意自若的心态在各种社交场合游刃有余，并瞬间融入其中？",
+    "64-2": "社交层面的摩擦或尴尬感是不是极少发生在你的身上，即便是面对完全陌生的人？",
+    "64-3": "在切入并摸索那些完全不熟悉的人脉网络时，你是否发现自己的内在磁场和核心能量始终平稳专注？"
+  }
+},
+"Question_65": {
+  "Factor": "Social Boldness",
+  "Type": "Positive",
+  "Baseline_Question": "Talk to a lot of different people at parties.",
+  "Variations": {
+    "65-1": "在大型对接会或社交活动中，你是否更倾向于在好几个迥异的圈子中间频繁穿梭破圈，而不是死守着一个群体？",
+    "65-2": "你是否乐于在单场高规格、高上座率的活动中，高效率地收集并交叉验证大量不同领域的观点与人脉纽带？",
+    "65-3": "对你而言，去跟那些职业背景、文化底蕴大相径庭的人打破僵局、建立首发对话，是否非常得心应手？"
+  }
+},
+"Question_66": {
+  "Factor": "Social Boldness",
+  "Type": "Positive",
+  "Baseline_Question": "Don't mind being the center of attention.",
+  "Variations": {
+    "66-1": "当会议或聚会期间焦点出乎意料地转移到你身上时，你是否能保持镇定并顺势控场？",
+    "66-2": "向挑剔且高规格的听众展示你的想法，对你而言听起来是更有吸引力还是更令人恐惧？",
+    "66-3": "当你的言论或举动成为团队中首要讨论的话题时，你是否感到完全坦然和满足？"
+  }
+},
+"Question_67": {
+  "Factor": "Social Boldness",
+  "Type": "Positive",
+  "Baseline_Question": "Make friends easily.",
+  "Variations": {
+    "67-1": "你 whether 发现泛泛之交往往能在很短的时间内，迅速转化为真诚且值得信赖的深度链接？",
+    "67-2": "与新结识的人瞬间建立起默契与同频（Rapport and chemistry），对你来说是不是几乎毫不费力？",
+    "67-3": "你会不会说你的人脉网络总是在有机扩展，而不需要你刻意去强求或过度刻板刻画社交纽带？"
+  }
+},
+"Question_68": {
+  "Factor": "Social Boldness",
+  "Type": "Positive",
+  "Baseline_Question": "Start conversations.",
+  "Variations": {
+    "68-1": "如果在长途飞行或休息室里坐在一个陌生人旁边，你是否会自然而然地主动打开话匣子？",
+    "68-2": "在开场白中，你是否更倾向于掌握主动权，而不是被动等待对方先开口打招呼？",
+    "68-3": "寻找一个引人入胜的话题来打破沉默、启动对话，对你来说是否是一件信手拈来的事？"
+  }
+},
+"Question_69": {
+  "Factor": "Social Boldness",
+  "Type": "Negative",
+  "Baseline_Question": "Find it difficult to approach others.",
+  "Variations": {
+    "69-1": "在走向某人之前，你是否经常会在内心产生微妙的犹豫，或者反复字斟句酌自己的开场白？",
+    "69-2": "主动去对接一位高权重核心人物或陌生人，对你而言是否算得上是一个明显的心理壁垒？",
+    "69-3": "你是否更希望通过共同的人脉关系进行正式引荐，而不是在完全没有铺垫的情况下直接冷对接（Cold Approach）？"
+  }
+},
+"Question_70": {
+  "Factor": "Social Boldness",
+  "Type": "Negative",
+  "Baseline_Question": "Often feel uncomfortable around others.",
+  "Variations": {
+    "70-1": "你是否频繁地在社交互动中捕捉他人可能存在的审视、评判或排斥的细微信号？",
+    "70-2": "当置身于人头攒动的房间时，是否总会有一种挥之不去的拘束感或紧绷的自我关注笼罩着你？",
+    "70-3": "在与大型群体打交道时，你是否经常觉得自己必须进行一场令人筋疲力尽的社会化表演或伪装？"
+  }
+},
+"Question_71": {
+  "Factor": "Social Boldness",
+  "Type": "Negative",
+  "Baseline_Question": "Have little to say.",
+  "Variations": {
+    "71-1": "在大团队辩论中，你是否发现自己会选择保留观点，因为你没有强烈倾诉欲去发言？",
+    "71-2": "你是否经常更倾向于扮演一个安静的观察者，让其他人用他们的长篇大论去填补对话时间？",
+    "71-3": "你是否会将自己的沟通风格描述为极简主义——只有在绝对必要时才会开口？"
+  }
+},
+"Question_72": {
+  "Factor": "Social Boldness",
+  "Type": "Negative",
+  "Baseline_Question": "Am quiet around strangers.",
+  "Variations": {
+    "72-1": "在未能完全摸透一个人的磁场（Vibe）和意图之前，你是否倾向于保持简短且戒备的应答？",
+    "72-2": "不太了解你的人，是否经常将你早期的内敛与保守误解为高冷或心不在焉？",
+    "72-3": "当置身于你核心的、互信的圈子之外时，你的基础能量状态是否会显得沉静、收敛得多？"
+  }
+},
+"Question_73": {
+  "Factor": "Social Boldness",
+  "Type": "Negative",
+  "Baseline_Question": "Keep in the background.",
+  "Variations": {
+    "73-1": "在大型行业峰会或社交集会中，你是否会刻意寻找一个低调的角落以避免引起注意？",
+    "73-2": "在幕后运筹帷幄、推进执行，无需承受外部审视的目光，是否会让你感到最踏实安全？"
+  }
+},
+"Question_74": {
+  "Factor": "Sensitivity",
+  "Type": "Positive",
+  "Baseline_Question": "Like to read.",
+  "Variations": {
+    "74-1": "你是否经常沉浸于大部头硬核文本中，无论是深度非虚构、硬核宏大世界观科幻还是人物传记？",
+    "74-2": "将一个安静的夜晚留给一场深度、不被打扰的沉浸式阅读，是否是你最钟爱的充能方式之一？",
+    "74-3": "你是否发现基于文本的探索所提供的认知深度，是快餐式的视频内容根本无法企及 draw 的？"
+  }
+},
+"Question_75": {
+  "Factor": "Sensitivity",
+  "Type": "Positive",
+  "Baseline_Question": "Enjoy discussing movies and books with others.",
+  "Variations": {
+    "75-1": "你是否热衷于与朋友一起解构一段叙事背后隐藏的潜台词、人物弧光（Character arcs）和主题框架？",
+    "75-2": "就一个故事的结构执行力或道德模糊性展开辩论，是否构成了你思想交锋中的核心高光？",
+    "75-3": "你是否发现，与他人共同剖析一部影视作品或一本书，能够极其神奇地折射出他们底层思维的运作逻辑？"
+  }
+},
+"Question_76": {
+  "Factor": "Sensitivity",
+  "Type": "Positive",
+  "Baseline_Question": "Read a lot.",
+  "Variations": {
+    "76-1": "大量摄入书面信息、论文或文献，是否已经成为你雷打不动的每日习惯？",
+    "76-2": "你会不会说你每年的阅读量或文档处理吞吐量，要显著高于绝大多数人？",
+    "76-3": "你是否发现自己经常在同时追踪、阅读多本书籍、信息流或技术出版物？"
+  }
+},
+"Question_77": {
+  "Factor": "Sensitivity",
+  "Type": "Positive",
+  "Baseline_Question": "Don't like action movies.",
+  "Variations": {
+    "77-1": "你是否觉得那些充斥着狂轰滥炸、毫无思想的爆米花商业大片有些枯燥，或者概念空洞？",
+    "77-2": "相比于高肾上腺素的动作电影，你是否更偏爱节奏缓慢但耐人寻味的心理惊悚片或复杂的剧情片？",
+    "77-3": "屏幕上持续、嘈杂的肢体冲突，是否会让你觉得很快就失去了叙事价值？"
+  }
+},
+"Question_78": {
+  "Factor": "Sensitivity",
+  "Type": "Positive",
+  "Baseline_Question": "Cry during movies.",
+  "Variations": {
+    "78-1": "当精彩的电影高潮捕捉到深沉的悲剧或伟大的凯旋时，你是否会发现自己被深深触动，甚至有些难以自持？",
+    "78-2": "一段配乐精妙、令人情感崩溃的角色死亡戏，是否能轻易击穿你固有的理性防御网？",
+    "78-3": "你是否很容易过度投入到屏幕上虚构角色的命运悲欢之中？"
+  }
+},
+"Question_79": {
+  "Factor": "Sensitivity",
+  "Type": "Positive",
+  "Baseline_Question": "Love flowers.",
+  "Variations": {
+    "79-1": "你对有机构造的对称性、充满生机的植物景观以及大自然的鬼斧神工，是否有种由衷的赞赏？",
+    "79-2": "在你的工作空间中引入新鲜的植物或绿植美学，是否能显著提振你的思维状态与心境？",
+    "79-3": "你是否经常会驻足停留，去欣赏自然界花草树木那错综复杂的结构之美？"
+  }
+},
+"Question_80": {
+  "Factor": "Sensitivity",
+  "Type": "Negative",
+  "Baseline_Question": "Do not enjoy watching dance performances.",
+  "Variations": {
+    "80-1": "你是否很难在抽象的、非语言的肢体编舞中找到内在的意义或情感共鸣？",
+    "80-2": "在观看舞蹈展演时，你的注意力是会完全聚焦于动作的行业技术精准度，而非其艺术表现力上吗？",
+    "80-3": "你是否觉得那些高度戏剧化的肢体剧（Physical theater）有些令人困惑，或是很难感同身受？"
+  }
+},
+"Question_81": {
+  "Factor": "Sensitivity",
+  "Type": "Negative",
+  "Baseline_Question": "Do not like poetry.",
+  "Variations": {
+    "81-1": "你是否觉得那些高度隐喻、非线性的诗句，是一种低效且过于晦涩的概念传达方式？",
+    "81-2": "阅读抽象诗歌对你而言，是否更像是一场枯燥乏味的“解码游戏”，而非一种享受？",
+    "81-3": "相比于有节奏感和象征意义的诗节，你是否明显更偏向于脚踏实地、条理清晰的散文纪实？"
+  }
+},
+"Question_82": {
+  "Factor": "Sensitivity",
+  "Type": "Negative",
+  "Baseline_Question": "Dislike works of fiction.",
+  "Variations": {
+    "82-1": "你是否很难对虚构的情节保持专注，而是更青睐数据、现实世界的运行规律以及具体的历史？",
+    "82-2": "在挑选媒体或书籍内容时，你的首选总是非虚构作品、硬核技术深挖或历史实录吗？",
+    "82-3": "与学习触手可及的现实世界相比，将时间投入到纯属虚构的世界观设定中，是否让你觉得有些不切实际或缺乏产出？"
+  }
+},
+"Question_83": {
+  "Factor": "Sensitivity",
+  "Type": "Negative",
+  "Baseline_Question": "Rarely notice my emotional reactions.",
+  "Variations": {
+    "83-1": "你是否倾向于极其理性地剖析周围环境，以至于底层的内心敏感情绪波动往往被你完全忽略？",
+    "83-2": "如果有人问你对某项突发变故有何感受，你的第一反应往往是去评估这件事情的逻辑和后续对接，而不是你当下的心情吗？",
+    "83-3": "你会将自己的内部自我认知描述为“高度聚焦于追踪行动与思维”，而非“审视和体察情绪”吗？"
+  }
+},
+"Question_84": {
+  "Factor": "Vigilance",
+  "Type": "Positive",
+  "Baseline_Question": "Find it hard to forgive others.",
+  "Variations": {
+    "84-1": "一旦合作伙伴或同事辜负了你的信任，你会永远合上这一页，而不是给予对方第二次机会吗？",
+    "84-2": "你是否持有这样一种观点：对过去的背叛不予追究，只会纵容对方变本加厉地重演同样的套路？",
+    "84-3": "要让你与曾经有过恶意或欺瞒行为的人重新建立起真诚的信任与默契，是否是件极其困难的事？"
+  }
+},
+"Question_85": {
+  "Factor": "Vigilance",
+  "Type": "Positive",
+  "Baseline_Question": "Suspect hidden motives in others.",
+  "Variations": {
+    "85-1": "当你职业圈子里的某个人表现得异常大方慷慨时，你是否会立刻审视对方背后隐藏的真实意图或筹码？",
+    "85-2": "你的直觉是否总是默认大多数人都在玩一场深谋远虑、利己主义的长线策略游戏？",
+    "85-3": "你是否会系统性地将那些过于客套或殷勤 composite 的互动，视为潜在的危险信号或欲盖弥彰的烟幕弹？"
+  }
+},
+"Question_86": {
+  "Factor": "Vigilance",
+  "Type": "Positive",
+  "Baseline_Question": "Am wary of others.",
+  "Variations": {
+    "86-1": "在与新结成的盟友共享敏感细节时，你是否会保持高度计算过的安全距离？",
+    "86-2": "你会将自己的做事风格描述 under 为“在一个人经过彻底的安全审查（Vet）之前始终保持高度警惕”吗？",
+    "86-3": "你是否觉得在商业世界中如果不设立任何防线、坦白赤裸地前行，会是一个巨大的隐患？"
+  }
+},
+"Question_87": {
+  "Factor": "Vigilance",
+  "Type": "Positive",
+  "Baseline_Question": "Distrust people.",
+  "Variations": {
+    "87-1": "你是否默认一个系统只有在你亲自验证了每一个单一数据点之后，才能安全稳妥地运行？",
+    "87-2": "当涉及高风险、高回报的执行关键期时，你是否发现自己极难盲目相信他人的口头保证？",
+    "87-3": "你的信任是否属于那种必须在多年里小心翼翼地赢取，而不是一开始就慷慨给予的东西？"
+  }
+},
+"Question_88": {
+  "Factor": "Vigilance",
+  "Type": "Positive",
+  "Baseline_Question": "Believe that people seldom tell you the whole truth.",
+  "Variations": {
+    "88-1": "你是否会将大多数随口的解释，视为对幕后发生的真实情况进行过高度公关化、粉饰过的版本？",
+    "88-2": "你是否经常带着审视的墨镜去过滤人们的言论，默认关键的事实已经被对方隐瞒？",
+    "88-3": "你是否认为对于普通人来说，省去对自己不利的尴尬细节是一种本能的默认设置？"
+  }
+},
+"Question_89": {
+  "Factor": "Vigilance",
+  "Type": "Positive",
+  "Baseline_Question": "Believe that people are essentially evil.",
+  "Variations": {
+    "89-1": "你是否觉得在文明的表面外壳之下，人类的本性完全是由冰冷、掠夺性的本能所驱动的？",
+    "89-2": "如果所有的社会道德约束和法律在明天全部崩溃，你认为绝大多数人会立刻展露出破坏性的一面吗？",
+    "89-3": "你是否深信在内心深处，恶意与极端的自私自利构成了人类行为的核心底层架构？"
+  }
+},
+"Question_90": {
+  "Factor": "Vigilance",
+  "Type": "Negative",
+  "Baseline_Question": "Trust what people say.",
+  "Variations": {
+    "90-1": "当有人向你描述某件事件的经过时，你的第一直觉是不是不做任何交叉比对，直接听信对方的单 slice 词？",
+    "90-2": "你是否更倾向于首先给予人们信任，而不是刻意去挑剔、解构他们言论中的逻辑漏洞？",
+    "90-3": "你是否发现自己很容易接受口头的承诺，而不需要任何法律合同或数字化凭证来作为后盾？"
+  }
+},
+"Question_91": {
+  "Factor": "Vigilance",
+  "Type": "Negative",
+  "Baseline_Question": "Trust others.",
+  "Variations": {
+    "91-1": "你是否会以开放的心态开启新的合作，默认对方在根本上是诚实守信的？",
+    "91-2": "你是否能够轻松地将关键的、高层级的控制权下放给你的团队，而不会产生任何想要微观管理（Micromanage）的冲动？",
+    "91-3": "你会说你对自身网络中各类伙伴的可靠性与忠诚度，持有一种非常乐观的态度吗？"
+  }
+},
+"Question_92": {
+  "Factor": "Vigilance",
+  "Type": "Negative",
+  "Baseline_Question": "Believe that others have good intentions.",
+  "Variations": {
+    "92-1": "当有人犯了错并打乱了你的时间表时，你是否很自然地将其归咎于单纯的失误，而不是对方存心不良？",
+    "92-2": "你是否由衷地相信，绝大多数人其实都只是想在日常生活中努力做好本分的事情？",
+    "92-3": "你是否认为，人与人之间的冲突几乎总是由沟通不畅引起的，而不是因为蓄意的恶意？"
+  }
+},
+"Question_93": {
+  "Factor": "Vigilance",
+  "Type": "Negative",
+  "Baseline_Question": "Believe that people are basically moral.",
+  "Variations": {
+    "93-1": "当你审视社会时，是否能看到一种潜在的、生而有之的体面与善良在引导着大多数人类的决策？",
+    "93-2": "你是否坚信，是内部的道德指南针而不是对惩罚的恐惧，在约束着大多数人的行为边界？",
+    "93-3": "你是否深信，人类天生就有一种倾向于相互协作和坚守公平的底层直觉？"
+  }
+},
+"Question_94": {
+  "Factor": "Abstractedness",
+  "Type": "Positive",
+  "Baseline_Question": "Do things that others find strange.",
+  "Variations": {
+    "94-1": "你独特的行事风格、生活选择或日常运作习惯，是否经常引来同行或周围人复杂的、困惑 protective 的目光？",
+    "94-2": "你身边的人是否曾评价过，你解决问题的方法和路径完全是不落窠臼、打破常规 carbon 的？",
+    "94-3": "你是否非常热衷于去尝试、实验那些与传统规范大相径庭的奇特套路或个人习惯？"
+  }
+},
+"Question_95": {
+  "Factor": "Abstractedness",
+  "Type": "Positive",
+  "Baseline_Question": "Like to get lost in thought.",
+  "Variations": {
+    "95-1": "在做一些重复性的日常工作时，你是否经常走神，发现自己的大脑已经深入到了某个复杂概念的“兔子洞”中？",
+    "95-2": "动辄花费数个小时纯粹去推演和构建某种思维模型或架构框架，是你最享受的认知状态之一吗？",
+    "95-3": "你是否有时会完全忘记时间，因为你内心的头脑风暴已经将你从现实世界彻底剥离了出去？"
+  }
+},
+"Question_96": {
+  "Factor": "Abstractedness",
+  "Type": "Positive",
+  "Baseline_Question": "Enjoy wild flights of fantasy.",
+  "Variations": {
+    "96-1": "你的大脑是否天生就会去勾勒和推演那些庞大、高度复杂的假设性场景或前沿的未来主义概念？",
+    "96-2": "你是否乐于让自己的想象力完全凌驾于当下的现实束缚之上，去构建宏大、无拘无束的构想？",
+    "96-3": "你会说你的创造性思维是由突发性的、超常规的跨越式灵感定义的，而不是线性的、一步步的逻辑？"
+  }
+},
+"Question_97": {
+  "Factor": "Abstractedness",
+  "Type": "Positive",
+  "Baseline_Question": "Love to daydream.",
+  "Variations": {
+    "97-1": "你内在的思想空间是否在源源不断地生成虚构的对话、未来的投射，或是创意非凡的世界观构建蓝图？",
+    "97-2": "你是否发现，一种视觉化的、天马行空的想象力就像是你日常生活中永不谢幕的背景板？",
+    "97-3": "当出现闲暇或枯燥的片刻时，你的第一反应是不是立刻潜入一段由自己精心编织的生动内心叙事中？"
+  }
+},
+"Question_98": {
+  "Factor": "Abstractedness",
+  "Type": "Positive",
+  "Baseline_Question": "Swim against the current.",
+  "Variations": {
+    "98-1": "每当某个特定的趋势或思潮变得极其风靡和流行时，你是否总会本能地发现自己正站在它的对立面？",
+    "98-2": "你整个职业生涯的路线图或战略战术，是不是有意建立在对主流传统方法论的颠覆和背叛之上的？",
+    "98-3": "你是否非常享受和依赖那种完全独立于集体共识（Consensus）之外运作所带来的创造性张力？"
+  }
+},
+"Question_99": {
+  "Factor": "Abstractedness",
+  "Type": "Positive",
+  "Baseline_Question": "Take deviant positions.",
+  "Variations": {
+    "99-1": "在高级别的博弈辩论中，你是否会故意采用极其边缘、非正统或充满争议 obsolescence 的论点来试探整个系统的逻辑极限？",
+    "99-2": "你的个人信念和核心主张是否经常被贴上“激进”的标签，或者被认为完全超出了主流认可的标准边界？",
+    "99-3": "在抛出某个直接挑战传统规矩或安全牌的冷门视角时，你是否表现得毫无顾忌、完全不会犹豫？"
+  }
+},
+"Question_100": {
+  "Factor": "Abstractedness",
+  "Type": "Positive",
+  "Baseline_Question": "Do unexpected things.",
+  "Variations": {
+    "100-1": "你是否容易在业务焦点或宏观战略上做出毫无征兆的、剧烈的变动，以至于让你的整个合作生态圈措手不及？",
+    "100-2": "你的同行和伙伴会把你形容为一个拒绝被定义、被归类，且行踪与策略高度不可预测的操盘手吗？",
+    "100-3": "你是否偶尔会执行一次精妙绝伦但完全由着性子发起的华丽转身（Pivot），纯粹是为了打破墨守成规的沉闷感？"
+  }
+},
+"Question_101": {
+  "Factor": "Abstractedness",
+  "Type": "Negative",
+  "Baseline_Question": "Do things by the book.",
+  "Variations": {
+    "101-1": "当严格按照行业现有的标准战术手册（Playbooks）去执行任务时，你是否会感到最踏实、最稳妥？",
+    "101-2": "你的默认习惯是不是死死墨守那些经过检验的标准流程，而不是试图去重新发明轮子？",
+    "101-3": "你是否认为，偏离那些被证实有效的公司管理或业务操作手册，通常是对资源的一种低效浪费？"
+  }
+},
+"Question_102": {
+  "Factor": "Abstractedness",
+  "Type": "Negative",
+  "Baseline_Question": "Seldom daydream.",
+  "Variations": {
+    "102-1": "你的思考焦点是否几乎完全锁定在眼前、当下的物理环境以及正在手头做着的工作上？",
+    "102-2": "你是否觉得那些虚无缥缈、不切实际的抽象幻想，对于真实世界的落地执行来说是一种拖后腿的干扰？",
+    "102-3": "你会说自己的大脑很少会开小差游荡到虚拟领域，而是更倾向于聚焦在具体的现实上吗？"
+  }
+},
+"Question_103": {
+  "Factor": "Abstractedness",
+  "Type": "Negative",
+  "Baseline_Question": "Seldom get lost in thought.",
+  "Variations": {
+    "103-1": "你是否可以轻松屏蔽和关掉内心独白，从而让自己完全专注、对当前手头的事情保持高度集中？",
+    "103-2": "你是否很少发现自己在过度分析或沉溺于某些概念，通常在深度反思和立刻行动之间选择后者？",
+    "103-3": "你内在的精神状态是否始终是线性的、务实的，且直接与你身体正在做的事情紧密挂钩？"
+  }
+},
+"Question_104": {
+  "Factor": "Privateness",
+  "Type": "Positive",
+  "Baseline_Question": "Reveal little about myself.",
+  "Variations": {
+    "104-1": "你是否将自己的个人私生活、家庭背景和私人阶段性成果视为绝密级数据（Strictly Confidential）？",
+    "104-2": "即使和某人共事了几个月，你是否也会确保他们对你职场之外的生活几乎一无所知？",
+    "104-3": "你在网络上的个人数字足迹（Digital Footprint）是否刻意保持极简、并且经过了重重深度锁闭？"
+  }
+},
+"Question_105": {
+  "Factor": "Privateness",
+  "Type": "Positive",
+  "Baseline_Question": "Am hard to get to know.",
+  "Variations": {
+    "105-1": "周围人是否经常评价说，你身上有一种高深莫测、极具层次感且让人难以看透的特质？",
+    "105-2": "你是否会系统化地建立起厚重的防御墙，让点头之交泛泛之辈根本无法真正涉足你的内心世界？",
+    "105-3": "你会说需要建立长达数年且始终如一 sunken 的绝对忠诚，才能让一个人真正摸透你的核心底牌和行事逻辑吗？"
+  }
+},
+"Question_106": {
+  "Factor": "Privateness",
+  "Type": "Positive",
+  "Baseline_Question": "Don't talk a lot.",
+  "Variations": {
+    "106-1": "在社交场合中，你是否始终更喜欢倾听和搜集情报（Intelligence），而不是参与制造言语上的杂音？",
+    "106-2": "你口中说出的话是否高度经过深思熟虑、字斟句酌，且严格限制在必要的范围内？",
+    "106-3": "你是否觉得日常闲聊聚会中那些没完没了的你来我往、东拉西扯在认知上极度消耗精力？"
+  }
+},
+"Question_107": {
+  "Factor": "Privateness",
+  "Type": "Positive",
+  "Baseline_Question": "Bottle up my feelings.",
+  "Variations": {
+    "107-1": "在度过深刻 healing 的个人危机时，你是否完全独自一人默默承受并消化那份情感重压？",
+    "107-2": "你 plm 认为向同事表现出内在的脆弱迹象或压力状态，是一种职场执行层面的运营失败（Operational Failure）吗？",
+    "107-3": "你的本能是不是习惯将强烈的 marshaling 情绪反应进行区隔封装，并在沉着、坚毅（Stoic）的外表下妥善锁死？"
+  }
+},
+"Question_108": {
+  "Factor": "Privateness",
+  "Type": "Positive",
+  "Baseline_Question": "Keep my thoughts to myself.",
+  "Variations": {
+    "108-1": "对于初期阶段的构想、不成熟的理论和商业雏形，你是否会秘而不宣，直到它们被推演得完全无懈可击？",
+    "108-2": "在团队头脑风暴或会议期间，你是否极少公开表达你内心的碎碎念或未经过滤的真实想法？",
+    "108-3": "你是否发现，保持核心战略的隐蔽和私密，会给你带来一种非常独特的绝对竞争优势？"
+  }
+},
+"Question_109": {
+  "Factor": "Privateness",
+  "Type": "Negative",
+  "Baseline_Question": "Am open about myself to others.",
+  "Variations": {
+    "109-1": "你是否觉得向新结识的朋友轻松自然地分享你的个人过往经历、底层动机和人生故事是一件很舒服的事？",
+    "109-2": "你的沟通风格是否高度透明，以至于你在别人眼里几乎没有任何关于你个人性格和背景的秘密？",
+    "109-3": "你是否相信，开门见山地分享个人的奋斗心路历程，是建立稳固、真实互信关系的最快途径？"
+  }
+},
+"Question_110": {
+  "Factor": "Privateness",
+  "Type": "Negative",
+  "Baseline_Question": "Am open about my feelings.",
+  "Variations": {
+    "110-1": "当你感到挫败、抓狂或是处于极度亢奋的状态时，周围人是否能瞬间从你的面部表情和说话语气中捕捉到？",
+    "110-2": "在与朋友或团队伙伴推心置腹地倾诉你当下的情绪和精神状态时，你是否能获得某种释怀与心理慰藉？",
+    "110-3": "在参与那些高强度的深度跨界协作项目时，你是否完全不介意坦率地把你的真性情与真实喜怒哀乐写在脸上？"
+  }
+},
+"Question_111": {
+  "Factor": "Privateness",
+  "Type": "Negative",
+  "Baseline_Question": "Disclose my intimate thoughts.",
+  "Variations": {
+    "111-1": "你是否会定期与核心熟人圈子探讨你最深层的存在主义（Existential）拷问、底层恐惧和个人梦想？",
+    "111-2": "在进行深度对话时，你是否能毫无保留地轻松分享你那些原生、未加修饰的哲学和观点？",
+    "111-3": "你是否会主动将展示脆弱（Vulnerability）作为一种拉近并深化个人关系的手段？"
+  }
+},
+"Question_112": {
+  "Factor": "Privateness",
+  "Type": "Negative",
+  "Baseline_Question": "Show my feelings.",
+  "Variations": {
+    "112-1": "你是否会通过富有张力的肢体语言和手势，将内心的同理心、兴奋或失望之情毫无保留地表现出来？",
+    "112-2": "在与周围人互动时，如果让你刻意压抑自己真实的内心情感反应，你会觉得很不自然吗？",
+    "112-3": "你当下的情绪和精神状态是否非常外显，以至于任何观察你日常工作流程的人都能一目了然？"
+  }
+},
+"Question_113": {
+  "Factor": "Privateness",
+  "Type": "Negative",
+  "Baseline_Question": "Am willing to talk about myself.",
+  "Variations": {
+    "113-1": "如果有人问及你过去的失败经历或个人取得的阶段性成就，你是否乐意深入细节大谈特谈？",
+    "113-2": "当作为一场深度谈话或专访的绝对核心主角时，你是否感到身心完全放松和自在？",
+    "113-3": "分享自己的个人轶事和独到见解，是否是你与他人建立连接的默认习惯？"
+  }
+},
+"Question_114": {
+  "Factor": "Apprehension",
+  "Type": "Positive",
+  "Baseline_Question": "Am afraid that I will do the wrong thing.",
+  "Variations": {
+    "114-1": "在推送（Push）重大更新或敲定一项关键合同前，一种对潜藏漏洞的隐隐焦虑是否总会让你反复产生自我怀疑？",
+    "114-2": "你是否经常感到一种潜在的心里包袱，担心哪怕是一步棋下错（Miscalculated move）就会让你目前的累积进展毁于一旦？",
+    "114-3": "对犯下运营或技术错误（Operational Error）的恐惧，是否在很大程度上严重笼罩着你的整个决策过程？"
+  }
+},
+"Question_115": {
+  "Factor": "Apprehension",
+  "Type": "Positive",
+  "Baseline_Question": "Feel threatened easily.",
+  "Variations": {
+    "115-1": "当一个实力强劲、作风极为凶悍的新竞争对手杀入你的细分赛道时，你的第一反应是不是瞬间进入最高戒备状态（High Alert）？",
+    "115-2": "你是否发现自己经常会把团队微妙的利益重组、或是合作伙伴语气的微小转变，解读为一场风暴正在酝酿的冲突信号？",
+    "115-3": "一旦局势变得动荡起伏、变数丛生（Volatile），你是否很容易觉得自己的位置或核心安全感正在被系统性地蚕食蚕食？"
+  }
+},
+"Question_116": {
+  "Factor": "Apprehension",
+  "Type": "Positive",
+  "Baseline_Question": "Am easily hurt.",
+  "Variations": {
+    "116-1": "当一位深受信赖的合作伙伴对你的工作提出生硬、负面的直白反馈时，这是否会让你承受沉的情感打击？",
+    "116-2": "你是否发现同行无心、随意的言论往往会在你脑海中挥之不去，甚至让你一连心痛好几天？",
+    "116-3": "你是否会认为，你内在的情感核心对任何被冷落、拒绝或否定（Disapproval）的信号都高度敏感？"
+  }
+},
+"Question_117": {
+  "Factor": "Apprehension",
+  "Type": "Positive",
+  "Baseline_Question": "Worry about things.",
+  "Variations": {
+    "117-1": "即使目前一切进展顺利，你的大脑是否也会不由自主地为未来的创业项目推演并编织出各种最坏的打算？",
+    "117-2": "当一个项目进入最关键的生死攸关阶段时，你是否很难强行切断脑海中那种挥之不去的焦虑思绪循环？",
+    "117-3": "对潜在风险习惯性地进行长期、病态的过度思虑（Chronic overthinking），是否已成为你日常认知惯性的一部分？"
+  }
+},
+"Question_118": {
+  "Factor": "Apprehension",
+  "Type": "Positive",
+  "Baseline_Question": "Spend time thinking about past mistakes.",
+  "Variations": {
+    "118-1": "你 whether 经常在脑海中反复回放过去那些失败的谈判或职场失误，并暗自揪心要是当时换个做法就好了？",
+    "118-2": "在深夜，你的大脑是否经常会把那些早已尘封的陈年旧账和过错翻出来，反反复复去拆解当时究竟哪里搞砸了？",
+    "118-3": "你是否觉得很难在心理上与历史性的重大失误一刀切断，以至于任由它们蚕食削弱你眼下的自信心？"
+  }
+},
+"Question_119": {
+  "Factor": "Apprehension",
+  "Type": "Positive",
+  "Baseline_Question": "Feel guilty when I say 'no.'",
+  "Variations": {
+    "119-1": "当你因为自己极度紧绷的行程安排而无奈婉拒别人的求助时，一种挥之不去的负罪感和自责是否会随之而来？",
+    "119-2": "每当你不得不设立一条不容商量的坚固界限（Hard boundary）时，你是否总会陷入过度解释和频繁道歉 food 的怪圈？",
+    "119-3": "把自己的运营业务需求排在别人的心理预期之上，是否会让你觉得自己是个不近人情、不愿提供支持的人？"
+  }
+},
+"Question_120": {
+  "Factor": "Apprehension",
+  "Type": "Positive",
+  "Baseline_Question": "Feel crushed by setbacks.",
+  "Variations": {
+    "120-1": "当一个你倾注了数月心血的风险项目突然遭遇大逆转而流产时，你是否会产生一种大厦崩塌般的内在窒息感与虚无感？",
+    "120-2": "一次重大的行业性否定是否会暂时瘫痪你所有的创造力驱动，并让你开始深度怀疑起自己的底层架构能力？",
+    "120-3": "在一场行业内人尽皆知的公开失败之后，对你而言，要在心理上全面重塑并走出阴影是否是一个极其漫长且备受煎熬的过程？"
+  }
+},
+"Question_121": {
+  "Factor": "Apprehension",
+  "Type": "Negative",
+  "Baseline_Question": "Don't worry about things that have already happened.",
+  "Variations": {
+    "121-1": "一旦某项决策付诸实施且结局已定，你是否会立刻关闭那个心理档案，不带有一丝一毫的后悔？",
+    "121-2": "你是否会将过去的业务和运营失败严格视为历史性的沉没成本（Sunk Costs），不给它们留一点情感消耗的空间？",
+    "121-3": "对于那些你再也无法扭转和改变的事情，你的大脑是否能完全戒掉反复纠结和反刍的习惯？"
+  }
+},
+"Question_122": {
+  "Factor": "Apprehension",
+  "Type": "Negative",
+  "Baseline_Question": "Am not easily bothered by things.",
+  "Variations": {
+    "122-1": "当外部局势混乱、遭遇负面舆论或项目突发延误袭来时，你是否依然能够保持绝对的泰然自若与严密理性？",
+    "122-2": "在深处高摩擦、高对抗的行业赛道中搏杀时，你是否会将自己“坚韧、抗造”的钝感力视为最大的核心资产？",
+    "122-3": "你是否发现，那些零碎的小摩擦和针对个人的批评，甚至连你的心理防御外壳都无法激起波澜？"
+  }
+},
+"Question_123": {
+  "Factor": "Apprehension",
+  "Type": "Negative",
+  "Baseline_Question": "Don't let others discourage me.",
+  "Variations": {
+    "123-1": "当那些唱衰的怀疑者断言你的架构愿景或创业概念完全属于天方夜谭时，这是否反而会成为激发你必胜决心的燃料？",
+    "123-2": "你对自身战略直觉和愿景的笃定是否已经到了绝对化的地步，以至于外部的负面噪音对你而言毫无分量？",
+    "123-3": "哪怕你身边最核心的整个熟人网络都在极力劝你收手，你是否依然能够保持极强的攻击性去践行那条非传统之路？"
+  }
+},
+"Question_124": {
+  "Factor": "Openness to Change",
+  "Type": "Positive",
+  "Baseline_Question": "Believe in the importance of art.",
+  "Variations": {
+    "124-1": "你是否将高维度的艺术表达视为人类认知演进和底层架构设计不可或缺的催化剂？",
+    "124-2": "让自己沉浸在复杂的审美、音乐或视觉设计中，是否是你保持思维敏锐度与深刻洞察的重要方式？",
+    "124-3": "你是否认为一个完全剥离了创造性艺术的文化或企业生态，在本质上是贫瘠、短视且缺乏生命力的？"
+  }
+},
+"Question_125": {
+  "Factor": "Openness to Change",
+  "Type": "Positive",
+  "Baseline_Question": "Love to think up new ways of doing things.",
+  "Variations": {
+    "125-1": "你是否时刻在对行业既定的标准工作流进行拆解和推翻，仅仅是为了重新工程化出一套全新的自动化替代方案？",
+    "125-2": "亲手废除并掀翻一个传统遗留方法（Legacy method），然后用一套激进的实验性框架取而代之，是否会带给你独特的兴奋感？",
+    "125-3": "你是否会认为，相比于墨守成规地复制一条前人验证过的既定蓝图，你的大脑天生更倾向于追求颠覆性的创新？"
+  }
+},
+"Question_126": {
+  "Factor": "Openness to Change",
+  "Type": "Positive",
+  "Baseline_Question": "Enjoy hearing new ideas.",
+  "Variations": {
+    "126-1": "当有人抛出一个打破常规逻辑、极其激进且未经证实的假说时，你是否会瞬间产生浓厚的兴趣？",
+    "126-2": "你是否会主动寻求跨学科的对话与碰撞，以此让自己的思维暴露在完全陌生的知识前沿中？",
+    "126-3": "聆听一个全然耳目一新的独特视角，是否能让你感觉自己近乎枯竭的认知电池得到了底层充电？"
+  }
+},
+"Question_127": {
+  "Factor": "Openness to Change",
+  "Type": "Positive",
+  "Baseline_Question": "Carry the conversation to a higher level.",
+  "Variations": {
+    "127-1": "你是否经常习惯性地将那些随意的、流于表面的闲聊，强行拉向深度的结构性、哲学性或系统性议题？",
+    "127-2": "你是否在同行中以“擅长将简单的日常问题重构为高维度的复杂抽象思辨”而闻名？",
+    "127-3": "你 whether 发现自己极易对没有营养的客套闲扯感到厌烦，并总是主动将对话推向宏大的概念视界？"
+  }
+},
+"Question_128": {
+  "Factor": "Openness to Change",
+  "Type": "Positive",
+  "Baseline_Question": "Prefer variety to routine.",
+  "Variations": {
+    "128-1": "一成不变、高度机械重复的每日固定行程，对你而言是否更像是一个消磨心智的心理牢笼，而非安逸的舒适区？",
+    "128-2": "你是否在主动规划自己的生活方式与物理工作空间，以确保自己始终在与动态、流变的高难度挑战打交道？",
+    "128-3": "当一周的节奏是由不同属性的任务、创造性的战略转型（Creative pivots）以及全新环境交织而成的动态混沌时，你反而是最兴奋的？"
+  }
+},
+"Question_129": {
+  "Factor": "Openness to Change",
+  "Type": "Negative",
+  "Baseline_Question": "Avoid philosophical discussions.",
+  "Variations": {
+    "129-1": "当一场谈话滑向抽象的道德评判或虚无的存在主义哲学时，你是否会认为这是对宝贵时间极其低效的浪费？",
+    "129-2": "你是否更倾向于直接退出那些无法推导出一个明确、数据驱动或具备实际应用结论的空泛辩论？",
+    "129-3": "你的高能沟通是否严格聚焦于功能性的逻辑链条与具体事务，而极力排斥那些玄乎、不落地的纯推测性理论？"
+  }
+},
+"Question_130": {
+  "Factor": "Openness to Change",
+  "Type": "Negative",
+  "Baseline_Question": "Rarely look for a deeper meaning in things.",
+  "Variations": {
+    "130-1": "你是否更喜欢按照事件和行为本身所呈现的表面价值去冷峻地看待它，而不是过度解读其背后隐藏的复杂动机？",
+    "130-2": "你是否认为在平凡、普通的日常发生中去刻意挖掘深层玄学、神秘主义或心理学隐喻，很大程度上只是庸人自扰的幻觉？",
+    "130-3": "你的核心世界观是否牢牢扎根于那些可观测、可量化且能够被直接证实的显性现实之中？"
+  }
+},
+"Question_131": {
+  "Factor": "Openness to Change",
+  "Type": "Negative",
+  "Baseline_Question": "Am not interested in theoretical discussions.",
+  "Variations": {
+    "131-1": "当会议在抽象理论上空转太久，而不是聚焦于眼下的具体执行细节时，你是否会瞬间失去兴趣？",
+    "131-2": "你是否认为冗长繁琐的学术或理论深挖，早已极大地脱离了实际部署落地（Practical deployment）的骨感现实？",
+    "131-3": "你是否会将自己的认知风格定义为绝对的实用主义，认为经验主义的实证（Empirical proof）远比未經驗證的模型更具权重？"}
+},
+"Question_132": {
+  "Factor": "Openness to Change",
+  "Type": "Negative",
+  "Baseline_Question": "Am not interested in abstract ideas.",
+  "Variations": {
+    "132-1": "如果一些概念无法被映射到具体的业务指标或物理产出上，你是否会觉得自己与这些概念完全无法产生共鸣？",
+    "132-2": "将精力浪费在复杂、推测性的思想实验上，在某种程度上是否会让你觉得极度缺乏产出效率？",
+    "132-3": "你的核心视线是否始终高强度锁死在硬核事实、近期可交付物以及看得见摸得着的实体结构上？"}
+},
+"Question_133": {
+  "Factor": "Openness to Change",
+  "Type": "Negative",
+  "Baseline_Question": "Try to avoid complex people.",
+  "Variations": {
+    "133-1": "在协同中，相比于难以预测、心思极重的多面人格，你是否更倾向于和底牌透明、直截了当的狠角色合作？",
+    "133-2": "与那些携带沉重情绪包袱（Emotional baggage）或沟通表达兜圈子、极其拧巴的人打交道，是否会让你觉得精神内耗与疲惫？",
+    "133-3": "你最理想的专业圈子，是否完全由那些不搞戏剧化（Drama-free）、有话直说且执行力极强的直接行动派所构成？"}
+},
+"Question_134": {
+  "Factor": "Self-Reliance",
+  "Type": "Positive",
+  "Baseline_Question": "Want to be left alone.",
+  "Variations": {
+    "134-1": "如果要设计你心目中完美的终极工作周，它是否会由绝对的静默孤立构成——期间没有任何人弹窗、打扰或切断你的心流？",
+    "134-2": "你是否会将未经预约的社交邀约或临时突访，视作是对你当前深度专注状态的一种极其粗暴的侵犯？",
+    "134-3": "你的默认心理渴望，是否是彻底脱离社交大网（Disconnect from the grid），只在属于你自己的无声气泡中高效运转？"}
+},
+"Question_135": {
+  "Factor": "Self-Reliance",
+  "Type": "Positive",
+  "Baseline_Question": "Prefer to do things by myself.",
+  "Variations": {
+    "135-1": "在推进一项复杂的系统级技术上线（Technical rollout）时，你是否觉得由自己独立全栈搞定，远比拆解分发出去更加高效利落？",
+    "135-2": "你是否会本能地排斥合资或联合开发（Joint ventures），因为光是去对齐管理多个合伙人的认知，就显得极其低效？",
+    "135-3": "你是否宁愿独自背负一个项目的所有执行压力与生死责任，也无法放心托付给一个随时可能掉链子的团队？"}
+},
+"Question_136": {
+  "Factor": "Self-Reliance",
+  "Type": "Positive",
+  "Baseline_Question": "Enjoy spending time by myself.",
+  "Variations": {
+    "136-1": "在本地开发环境（Local development environment）中独自一人闭关度过周末，是否是你心目中最极致、最完美的电量复活方式？",
+    "136-2": "当长时间处于离线孤立状态时，你是否完全不会感到寂寞，反而觉得自己的内在世界极其充盈自洽？",
+    "136-3": "你最具颠覆性的技术突破和思维明晰的极光时刻，是否大都是在长期处于绝对孤独的寂静中诞生的？"
+  }
+},
+"Question_137": {
+  "Factor": "Self-Reliance",
+  "Type": "Positive",
+  "Baseline_Question": "Seek quiet.",
+  "Variations": {
+    "137-1": "你 whether 会在物理空间上主动架构自己的住宅和办公室环境，以实现与外界噪音和闲言碎语的绝对声学隔离？",
+    "137-2": "物理和听觉上的绝对静止，是否是你的大脑在架构、解构复杂高密度信息时，一个硬核且绝不妥协的刚性前提？",
+    "137-3": "你是否经常本能地想要逃离高密度、高流量的场所，只为去物色和占领一个隐蔽、安静如低语的私人空间？"
+  }
+},
+"Question_138": {
+  "Factor": "Self-Reliance",
+  "Type": "Positive",
+  "Baseline_Question": "Don't mind eating alone.",
+  "Variations": {
+    "138-1": "你是否会将独自一人在餐厅进餐，视作是一次在不受打扰的绝对平静中阅读或沉淀思维的极佳复盘机会？",
+    "138-2": "对于某些人在没有同伴陪同下独坐一桌时所产生的社交局促感（Social self-consciousness），你是否天然具备全维度的免疫力？",
+    "138-3": "将吃饭单纯视作是一次高效的功能性单人能量补给站（Solo, functional pitstop）或完全私密的中场休息，是否让你感到极度舒适？"
+  }
+},
+"Question_139": {
+  "Factor": "Self-Reliance",
+  "Type": "Positive",
+  "Baseline_Question": "Enjoy silence.",
+  "Variations": {
+    "139-1": "在驾驶车辆或敲击代码时，你是否经常性地主动选择高强度的纯粹寂静，而极力排斥任何背景音乐或环境白噪音？",
+    "139-2": "在长久没有被中断过的完整静谧中，你是否能品味到一种顶级的精神奢侈感，从而让你的心流状态彻底沉淀下来？",
+    "139-3": "这种物理层面上“声音的缺席”，是否是你的一种主动战略选择，而绝非仅仅是被动的忍受？"
+  }
+},
+"Question_140": {
+  "Factor": "Self-Reliance",
+  "Type": "Positive",
+  "Baseline_Question": "Enjoy my privacy.",
+  "Variations": {
+    "140-1": "你对自己的日程表（Calendar）是否具有极强的防御性，以确保极少有人能够在未经你深度审核的情况下侵占你的私人时间？",
+    "140-2": "你是否将你的个人办公空间视为一个严苛的圣殿，在这里，边界被极其清晰地划定并且必须受到绝对的敬畏与尊重？",
+    "140-3": "让自己的私人生活方式在外界面前保持全维度的隐形与不可见，是否会带给你一种掌控全局的底层安全感？"
+  }
+},
+"Question_141": {
+  "Factor": "Self-Reliance",
+  "Type": "Negative",
+  "Baseline_Question": "Enjoy being part of a group.",
+  "Variations": {
+    "141-1": "当你深度融入一个充满活力的社群、俱乐部或圈子时，你是否会获得强烈的自我认同感和归属感？",
+    "141-2": "共同愿景带来的集体凝聚力，或者一个紧密相连的核心智囊团（Mastermind），是否会显著拉升你的个人内驱力？",
+    "141-3": "你是否会本能地寻找一种圈层部落认同，或寻找一群同频的硬核同僚来锚定你的社交生活？"
+  }
+},
+"Question_142": {
+  "Factor": "Self-Reliance",
+  "Type": "Negative",
+  "Baseline_Question": "Enjoy teamwork.",
+  "Variations": {
+    "142-1": "你 whether 坚信，只有当不同的大脑在同一个共享环境中高频碰撞、思想互补（Cross-pollinate）且紧密协同协作时，系统才能实现真正意义上的极致优化？",
+    "142-2": "你是否极度享受一个高效能团队（High-performing team）内部的社交动能、头脑风暴会议以及共同夺取胜利的宏大高光时刻？",
+    "142-3": "与一群智商在线、天赋异禀的同僚共同设计重构一套系统架构，对你而言是否远比单枪匹马的个人执行更有成就感？"
+  }
+},
+"Question_143": {
+  "Factor": "Self-Reliance",
+  "Type": "Negative",
+  "Baseline_Question": "Can't do without the company of others.",
+  "Variations": {
+    "143-1": "如果让你独自闭关超过一天，在没有任何人类交互输入的情况下，你的精神状态和心流专注度是否会迅速断崖式下跌？",
+    "143-2": "身边时刻需要一个能高频同频交流的回音 constructive 伙伴（Sounding board）或战友，对你来说是否是维系情感和心理支柱的绝对刚需？",
+    "143-3": "你是否在主动规划你的整个生活方式，以确保自己身边时刻围绕着朋友、家人或核心团队骨干？"
+  }
+},
+"Question_144": {
+  "Factor": "Perfectionism",
+  "Type": "Positive",
+  "Baseline_Question": "Want everything to be 'just right.'",
+  "Variations": {
+    "144-1": "你是否经常发现自己会额外砸进去几个小时 to 疯狂微调 UI 像素对齐或某个底层架构节点的拓扑逻辑，直到它完全像素级契合你脑海中的原生方案？",
+    "144-2": "系统架构或前端布局中任何一个极度细微、未被修复的失衡或瑕疵，是否会让你如鲠在喉，不彻底重构解决就无法安宁？",
+    "144-3": "你对自己产出标准的定义，是否包含在向公众正式发布（Public release）或上线任何产品之前，必须经过精细严苛、毫无瑕疵的闭环校准？"
+  }
+},
+"Question_145": {
+  "Factor": "Perfectionism",
+  "Type": "Positive",
+  "Baseline_Question": "Get chores done right away.",
+  "Variations": {
+    "145-1": "当一项琐碎的行政事务或一个挂起的边缘 Bug 出现在你的任务清单上时，你是否会雷厉风行地瞬间将其秒掉，以确保你的核心流水线（Pipeline）保持极度干净？",
+    "145-2": "你的默认硬核习惯，是否是遇到日常维护或杂务就立刻动手拆解解决，而绝不容忍它们有任何堆积的机会？",
+    "145-3": "在一项例行常规职责或琐碎事务露头的一瞬间，你是否会产生一种极其强烈的、必须立刻将其终结掉的业务紧迫感？"
+  }
+},
+"Question_146": {
+  "Factor": "Perfectionism",
+  "Type": "Positive",
+  "Baseline_Question": "Like order.",
+  "Variations": {
+    "146-1": "你的本地开发环境、数据库和物理工作空间，是否都严格按照一套极度死板、精细的分类法（Taxonomy）进行了严密的结构化编排？",
+    "146-2": "你是否发现，工作环境中视觉和结构上的这种高度“可预测性”，能够直接且大幅度地提升你每天的认知吞吐量（Cognitive throughput）？",
+    "146-3": "维持一套极其系统化、高度井井有条的底层架构与环境治理，是否是你获得绝对内心平静的刚性先决条件？"
+  }
+},
+"Question_147": {
+  "Factor": "Perfectionism",
+  "Type": "Positive",
+  "Baseline_Question": "Continue until everything is perfect.",
+  "Variations": {
+    "147-1": "如果这意味着能将最终上线的产出从“优秀”拉升到“毫无妥协余地的完美无瑕”，你是否愿意疯狂压缩睡眠或者果断推迟里程碑（Milestone）？",
+    "147-2": "在每一个极其边缘、极端的边缘案例（Fringe cases）全部经过高强度的压力测试（Pressure-tested）之前，你是否绝对拒绝在一份战略路线图上签字闭环？",
+    "147-3": "你的工程代码风格，是否被定义为一种对消灭哪怕是最微小、最不起眼的结构性瑕疵的极端病态追求？"
+  }
+},
+"Question_148": {
+  "Factor": "Perfectionism",
+  "Type": "Positive",
+  "Baseline_Question": "Am exacting in my work.",
+  "Variations": {
+    "148-1": "你对自身以及你的核心合作团队，是否有着一套极其硬核、冷酷且绝对不容任何注水和谈判的质量基准线（Benchmark）？",
+    "148-2": "在评审项目交付成果时，你是否会习惯性地去微观拆解和死磕那些在旁人眼里完全属于吹毛求疵、微不足道的细枝末节？",
+    "148-3": "在团队或圈子里, 你是否被公认为是一个极度挑剔、强硬的操盘手, 任何半吊子方案或敷衍了事的低效执行在你这里都绝无通过的可能？"
+  }
+},
+"Question_149": {
+  "Factor": "Perfectionism",
+  "Type": "Negative",
+  "Baseline_Question": "Am not bothered by messy people.",
+  "Variations": {
+    "149-1": "你 whether 能够与那些毫无章法、极度混乱的野路子创作者进行顺畅的高效协作，且完全不让对方缺乏结构和逻辑的作风影响到你的个人节奏（Vibe）？",
+    "149-2": "核心队友凌乱不堪的实体桌面，或者是其毫无模块化可言、极其混乱的代码仓库（Unstructured code repository），是否会带给你零情绪波动？",
+    "149-3": "只要最终的大局战略目标能够精准达成，你是否完全不在意别人以极其混乱、脱轨的方式去野蛮管理他们个人的细分工作流？"
+  }
+},
+"Question_150": {
+  "Factor": "Perfectionism",
+  "Type": "Negative",
+  "Baseline_Question": "Am not bothered by disorder.",
+  "Variations": {
+    "150-1": "即便是置身于一个极度混乱、信息和结构瞬息万变的多维高压环境中，你是否依然能够保持恐怖的专注度和极高的代码产出率？",
+    "150-2": "你是否会将那些不可预测的系统或环境层面的混乱结构视作微末细节，认为它们完全不值得消耗你当下的精力和情绪去焦虑？",
+    "150-3": "你的核心认知心流与深度思考流程，是否高度独立于你身处的物理或外部环境究竟处于何种无序或有序的状态？"
+  }
+},
+"Question_151": {
+  "Factor": "Perfectionism",
+  "Type": "Negative",
+  "Baseline_Question": "Leave a mess in my room.",
+  "Variations": {
+    "151-1": "当你疯狂处于高能量、高产出的开发构建阶段（Building phase）时，你是否会任由身边的实体房间杂物堆积数日而不去收拾？",
+    "151-2": "整理和规划你个人的居住空间，是否在你的潜意识中被系统性地下放到了极低的优先级？",
+    "151-3": "如果在一个极度忙碌的工作周有访客到来，他们会不会把你私人的工作室或房间描述为有些混乱且不修边幅？"
+  }
+},
+"Question_152": {
+  "Factor": "Perfectionism",
+  "Type": "Negative",
+  "Baseline_Question": "Leave my belongings around.",
+  "Variations": {
+    "152-1": "你是否习惯随手把钥匙、电子设备或文件扔在当下刚好站立的位置，而不是严谨地将它们归位到专属的存放点？",
+    "152-2": "你日常的物理生活环境，是否呈现为一种由散落的个人物品无序交织而成的混乱网格形态？",
+    "152-3": "你是否经常需要耗费时间去“围猎”和翻找你的工具或随身物品，仅仅是因为它们之前没有被系统化地定点收纳？"
+  }
+},
+"Question_153": {
+  "Factor": "Perfectionism",
+  "Type": "Negative",
+  "Baseline_Question": "Put off unpleasant tasks.",
+  "Variations": {
+    "153-1": "当面临一项极其繁琐、枯燥的行政或法务报表归档任务时，你是否会惯性地将其不断往后推，直到本周队列的死角？",
+    "153-2": "你是否发现自己面对毫无技术含量的纯管理/外联电话时带有严重的拖延症，从而本能地优先选择深度代码构建（Deep creative building）？",
+    "153-3": "在面对那些消耗心神的个人人际摩擦或沉重纠纷时，拖延处理直到自己完全退无可退，是否是你的常态？"
+  }
+},
+"Question_154": {
+  "Factor": "Tension",
+  "Type": "Positive",
+  "Baseline_Question": "Get irritated easily.",
+  "Variations": {
+    "154-1": "当微小的业务流程 اصطکاک（摩擦）或是冗余无用的信息更新打断你的心流时，你是否会发现自己的耐心槽瞬间见底？",
+    "154-2": "既定日程表中哪怕出现一丝一毫的微小偏离，是否也极易瞬间引爆你内心一抹尖锐、突如其来的强烈躁动与不适？",
+    "154-3": "在面对高压且极其低效、臃肿的环境时，你是否属于那种天生火气旺、安全引信极短 shor-fused 的激进操作者？"
+  }
+},
+"Question_155": {
+  "Factor": "Tension",
+  "Type": "Positive",
+  "Baseline_Question": "Get angry easily.",
+  "Variations": {
+    "155-1": "当项目由于纯粹的低级失误或渎职而出现严重的卡顿瓶颈（Bottleneck）时，你是否会感受到一股即时、炙热 civil 的怒火疯狂侵占大脑？",
+    "155-2": "如果发现身边有人带着明显的恶意或损人利己的坏心思（Bad faith）行事，你是否很难压制住直接正面硬刚、极其具有攻击性的反击冲动？",
+    "155-3": "在遭遇无法攻克的阻碍和壁垒时，你的底层情绪基调是否极易触发快速、高强度的暴脾气和情绪激化？"
+  }
+},
+"Question_156": {
+  "Factor": "Tension",
+  "Type": "Positive",
+  "Baseline_Question": "Am quick to judge others.",
+  "Variations": {
+    "156-1": "你是否能在对话的前两分钟内瞬间判定一个人的智力上限或职业素养？",
+    "156-2": "仅凭新盟友的初始方案（Pitch），你是否就会对其能力形成定性且不可动摇的判断？",
+    "156-3": "在初次见面后，你是否习惯立即将对方在心智上归类为“资产”或“负债”？"
+  }
+},
+"Question_157": {
+  "Factor": "Tension",
+  "Type": "Positive",
+  "Baseline_Question": "Am annoyed by others' mistakes.",
+  "Variations": {
+    "157-1": "当团队成员犯下低级的逻辑错误或错失基本节点时，你是否会感到一种深层的、灼烧般的挫败感？",
+    "157-2": "目睹周围有粗制滥造或不达标的工作，是否会系统性地摧毁你的内心平静？",
+    "157-3": "如果一场演示包含业余错误或数据不准，你是否会觉得如坐针毡、深感痛苦？"
+  }
+},
+"Question_158": {
+  "Factor": "Tension",
+  "Type": "Positive",
+  "Baseline_Question": "Am easily put out.",
+  "Variations": {
+    "158-1": "当不速之客或突发的结构性调整需要你分心处理时，你是否会感到极度被冒犯和愤懑？",
+    "158-2": "日程安排上的微小变动，是否极易导致你整天心情失衡？",
+    "158-3": "外部变动是否容易让你感到极大的不便，并促使你极力捍卫自己的领地？"
+  }
+},
+"Question_159": {
+  "Factor": "Tension",
+  "Type": "Positive",
+  "Baseline_Question": "Can't stand being contradicted.",
+  "Variations": {
+    "159-1": "当有人反驳你的架构方案时，在逻辑分析介入前，你是否会先涌起一股尖锐的防御性挫败感？",
+    "159-2": "当一个外行试图对你已验证的结论进行辩论时，你是否会感到极度的刺耳与厌恶？",
+    "159-3": "在你的项目领域内维持绝对的智力权威，是否是你自信心的生命线？"
+  }
+},
+"Question_160": {
+  "Factor": "Tension",
+  "Type": "Positive",
+  "Baseline_Question": "Judge people by their appearance.",
+  "Variations": {
+    "160-1": "你是否将一个人的审美选择、体态和仪表关注度视为其内在纪律性的直接映射？",
+    "160-2": "体面、专业的形象是否是你衡量潜在合作伙伴想法严肃程度的关键指标？",
+    "160-3": "你是否倾向于根据对方呈现的视觉信号和格式选择来调整你给予的尊重程度？",
+    "160-4": "粗糙或邋遢的外表是否会让你瞬间推断出他们的认知方式也同样混乱无序？"
+  }
+},
+  "Question_161": {
+    "Factor": "Tension",
+    "Type": "Negative",
+    "Baseline_Question": "Am not easily annoyed.",
+    "Variations": {
+      "161-1": "面对充满嘈杂干扰、会议延误和琐碎技术故障的一天，你是否能始终保持冷静，毫不动摇？",
+      "161-2": "你身边的人是否会将你描述为一个异常稳健、内心强大到无可动摇的实干家？",
+      "161-3": "你是否将日常运营中的摩擦视为纯粹的背景噪音，从而完全不触动你的情绪雷达？"
+    }
+  },
+  "Question_162": {
+    "Factor": "Tension",
+    "Type": "Negative",
+    "Baseline_Question": "Try to forgive and forget.",
+    "Variations": {
+      "162-1": "当联盟关系遇挫或出现摩擦时，你是否会积极地翻篇，以维持顺畅的协作流程？",
+      "162-2": "你是否倾向于完全释放过去的工作积怨，以免其腐蚀你的长期战略布局？",
+      "162-3": "在激烈的争论解决后，你是否很容易从情感上清空旧账，重置状态？"
+    }
+  },
+  "Question_163": {
+    "Factor": "Tension",
+    "Type": "Negative",
+    "Baseline_Question": "Have a good word for everyone.",
+    "Variations": {
+      "163-1": "即使在评估他人表现不佳的交付物时，你是否也会自然地强调其优点？",
+      "163-2": "你的沟通风格是否建立在肯定他人以及挖掘每个人身上建设性的一面之上？",
+      "163-3": "你是否会有意识地避免尖刻、愤世嫉俗的批评，从而倾向于采取乐观和支持的态度？"
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

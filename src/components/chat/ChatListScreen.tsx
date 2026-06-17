@@ -40,7 +40,7 @@ export default function ChatListScreen() {
         name: m.full_name,
         avatarUrl: m.profile_picture_url,
         lastMessage: idx === 0 ? "That sounds wonderful! I've been feeling that Pluto transit too." : "Are you looking for something casual or cosmic?",
-        timestamp: idx === 0 ? 'Just now' : '2h ago',
+        timestamp: idx === 0 ? t('time.justNow', 'Just now') : t('time.hoursAgo', '{hours}h ago').replace('{hours}', '2'),
         unreadCount: idx === 0 ? 2 : 0,
         status: idx === 0 ? null : 'read',
         isTyping: idx === 0

@@ -10,7 +10,19 @@ socialRouter.get("/matches", (req, res) => res.json({ matches: [
   { id: '5', full_name: 'Nova Starling', compatibility: 97, location: 'Miami, FL', age: 26, bio: 'Fiery and passionate. I\'ll bring the spark if you bring the grounding.', profile_picture_url: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400&q=80', sun_sign: 'Aries', moon_sign: 'Sagittarius' },
 ] }));
 
-socialRouter.get("/me", (req, res) => res.json({ id: "me", full_name: "Cosmic Explorer", profile_picture_url: "" }));
+socialRouter.get("/me", (req, res) => res.json({ 
+  user: {
+    id: "me", 
+    full_name: "Cosmic Explorer", 
+    profile_picture_url: "",
+    sun_sign: 'Leo',
+    moon_sign: 'Cancer',
+    ascendant_sign: 'Scorpio',
+    life_path_number: 7,
+    bio: '',
+    photos: []
+  }
+}));
 socialRouter.get("/wallet/:id", (req, res) => res.json({ balance: 1500 }));
 socialRouter.get("/bounties", (req, res) => res.json({ items: [] }));
 socialRouter.get("/admin/bounties", (req, res) => res.json({ items: [] }));

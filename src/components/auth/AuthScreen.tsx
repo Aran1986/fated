@@ -7,6 +7,8 @@ import SocialLoginGroup from './SocialLoginGroup';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useAuth } from '../../hooks/useAuth';
 
+import LanguageDropdown from '../ui/LanguageDropdown';
+
 export default function AuthScreen() {
   const navigate = useNavigate();
   const { t } = useLanguage();
@@ -57,6 +59,9 @@ export default function AuthScreen() {
 
   return (
     <div className="flex flex-col min-h-screen p-6 relative pb-[80px]">
+      <div className="absolute top-4 right-4 z-50">
+        <LanguageDropdown />
+      </div>
       <div className="absolute top-0 inset-x-0 h-64 bg-mystic-purple/10 blur-[100px] pointer-events-none rounded-full" />
       
       <motion.div 

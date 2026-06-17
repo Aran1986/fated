@@ -1,0 +1,1637 @@
+{
+  "Question_1": {
+    "Factor": "Warmth",
+    "Type": "Positive",
+    "Baseline_Question": "Know how to comfort others.",
+    "Variations": {
+      "1-1": "Quand un ami traverse une période difficile, savez-vous naturellement quoi lui dire pour qu'il se sente mieux ?",
+      "1-2": "Vous considérez-vous comme la personne de confiance dans votre entourage quand quelqu'un a besoin d'un soutien émotionnel ?",
+      "1-3": "Trouvez-vous facile de calmer les gens lorsqu'ils sont visiblement dépassés ou angoissés ?"
+    }
+  },
+  "Question_2": {
+    "Factor": "Warmth",
+    "Type": "Positive",
+    "Baseline_Question": "Enjoy bringing people together.",
+    "Variations": {
+      "2-1": "Êtes-vous généralement celui ou celle qui propose et organise les sorties de groupe ou las retrouvailles entre amis ?",
+      "2-2": "L'idée d'organiser un rassemblement et de connecter différents cercles sociaux vous enthousiasme-t-elle ?",
+      "2-3": "Aimez-vous sincèrement être le pont qui unit des personnes qui se connaissent peu ?"
+    }
+  },
+  "Question_3": {
+    "Factor": "Warmth",
+    "Type": "Positive",
+    "Baseline_Question": "Feel others' emotions.",
+    "Variations": {
+      "3-1": "Avez-vous souvent l'impression que votre propre humeur change rapidement en absorbant l'énergie d'une pièce ?",
+      "3-2": "Pouvez-vous immédiatement ressentir la tension ou la tristesse inexprimée chez quelqu'un dès qu'il entre ?",
+      "3-3": "Quand un proche souffre profondément, ressentez-vous cette douleur presque comme si c'était la vôtre ?"
+    }
+  },
+  "Question_4": {
+    "Factor": "Warmth",
+    "Type": "Positive",
+    "Baseline_Question": "Take an interest in other people's lives.",
+    "Variations": {
+      "4-1": "Quand vous prenez des nouvelles de quelqu'un, êtes-vous curieux d'en savoir plus sur sa vie personnelle et ses anecdotes ?",
+      "4-2": "Retenez-vous naturellement les petits détails de la vie des gens, même si vous ne les avez rencontrés que brièvement ?",
+      "4-3": "Préférez-vous les conversations profondes sur ce que vivent les gens plutôt que les discussions superficielles ?"
+    }
+  },
+  "Question_5": {
+    "Factor": "Warmth",
+    "Type": "Positive",
+    "Baseline_Question": "Cheer people up.",
+    "Variations": {
+      "5-1": "Votre premier réflexe est-il d'essayer de détendre l'atmosphère quand vous remarquez que l'ambiance d'un groupe s'est refroidie ?",
+      "5-2": "Aimez-vous utiliser l'humour ou une énergie positive pour changer les idées de quelqu'un qui a des soucis ?",
+      "5-3": "Arrivez-vous facilement à trouver un côté positif lorsque quelqu'un se plaint d'une mauvaise journée ?"
+    }
+  },
+  "Question_6": {
+    "Factor": "Warmth",
+    "Type": "Positive",
+    "Baseline_Question": "Make people feel at ease.",
+    "Variations": {
+      "6-1": "Les personnes qui viennent de vous rencontrer vous disent-elles souvent que vous êtes très accessible et facile à aborder ?",
+      "6-2": "Essayez-vous activement d'intégrer les nouveaux venus pour qu'ils se sentent à l'aise dans un groupe déjà formé ?",
+      "6-3": "Diriez-vous que votre simple présence dissipe naturellement la gêne ou l'anxiété dans les interactions sociales ?"
+    }
+  },
+  "Question_7": {
+    "Factor": "Warmth",
+    "Type": "Positive",
+    "Baseline_Question": "Take time out for others.",
+    "Variations": {
+      "7-1": "Mettriez-vous volontiers votre emploi du temps chargé entre parenthèses si un ami vous appelait pour se confier ou demander de l'aide ?",
+      "7-2": "Sacrifiez-vous fréquemment votre temps libre personnel pour aider quelqu'un dans ses tâches ou ses projets ?",
+      "7-3": "Est-il normal pour vous de laisser de côté vos activités urgentes juste pour être présent pour quelqu'un qui en a besoin ?"
+    }
+  },
+  "Question_8": {
+    "Factor": "Warmth",
+    "Type": "Negative",
+    "Baseline_Question": "Don't like to get involved in other people's problems.",
+    "Variations": {
+      "8-1": "Pensez-vous fermement que chacun devrait gérer ses histoires personnelles sans y mêler les autres ?",
+      "8-2": "Quand quelqu'un commence à s'épancher sur ses problèmes complexes, votre premier réflexe est-il de changer de sujet ?",
+      "8-3": "Vous sentez-vous dépassé et vidé d'énergie lorsque vous êtes entraîné dans les conflits personnels de votre entourage ?"
+    }
+  },
+  "Question_9": {
+    "Factor": "Warmth",
+    "Type": "Negative",
+    "Baseline_Question": "Am not really interested in others.",
+    "Variations": {
+      "9-1": "Êtes-vous globalement indifférent aux nouvelles du quotidien, aux relations ou aux histoires des connaissances occasionnelles ?",
+      "9-2": "En toute honnêteté, préférez-vous vous concentrer pleinement sur vos propres objectifs plutôt que sur ce que font les autres ?",
+      "9-3": "Voyez-vous souvent les interactions sociales comme une obligation nécessaire plutôt que comme un réel plaisir ?"
+    }
+  },
+  "Question_10": {
+    "Factor": "Warmth",
+    "Type": "Negative",
+    "Baseline_Question": "Try not to think about the needy.",
+    "Variations": {
+      "10-1": "Évitez-vous intentionnellement de lire les actualités déprimantes ou les appels aux dons car vous estimez que ce n'est pas votre rôle ?",
+      "10-2": "Pensez-vous que trop se focaliser sur les difficultés sociales ou les personnes démunies ne fait que polluer votre propre concentration ?",
+      "10-3": "Quand vous croisez des personnes en difficulté dans la rue, trouvez-vous préférable de simplement détourner le regard et continuer ?"
+    }
+  },
+"Question_11": {
+  "Factor": "Reasoning",
+  "Type": "Positive",
+  "Baseline_Question": "Make insightful remarks.",
+  "Variations": {
+    "11-1": "Lors de discussions complexes, vous surprenez-vous souvent à souligner un angle mort que les autres ont complètement manqué ?",
+    "11-2": "Les gens font-ils souvent remarquer à quel point vos observations sont profondes ou inspirantes ?",
+    "11-3": "Lorsque vous analysez une situation, vos conclusions surprennent-elles généralement les gens par leur précision ?"
+  }
+},
+"Question_12": {
+  "Factor": "Reasoning",
+  "Type": "Positive",
+  "Baseline_Question": "Know the answers to many questions.",
+  "Variations": {
+    "12-1": "Vos amis se tournent-ils souvent vers vous comme vers une source fiable de faits ou de connaissances diverses lorsque des doutes surgissent ?",
+    "12-2": "Trouvez-vous que vous pouvez participer avec assurance à des conversations sur des sujets très variés ?",
+    "12-3": "Êtes-vous généralement la personne qui tranche un débat sur un événement historique ou un détail factuel ?"
+  }
+},
+"Question_13": {
+  "Factor": "Reasoning",
+  "Type": "Positive",
+  "Baseline_Question": "Tend to analyze things.",
+  "Variations": {
+    "13-1": "Lorsque quelque chose d'inattendu se produit, votre premier réflexe est-il de décortiquer les mécanismes de sa cause ?",
+    "13-2": "Aimez-vous examiner de près les schémas et les systèmes sous-jacents plutôt que de simplement accepter les choses telles quelles ?",
+    "13-3": "Diriez-vous que votre esprit est constamment en train de décoder en amont les événements et les décisions qui vous entourent ?"
+  }
+},
+"Question_14": {
+  "Factor": "Reasoning",
+  "Type": "Positive",
+  "Baseline_Question": "Use my brain.",
+  "Variations": {
+    "14-1": "Recherchez-vous activement des défis intellectuels qui vous obligent à réfléchir profondément et à élaborer des stratégies ?",
+    "14-2": "Diriez-vous que vous vous fiez beaucoup plus au calcul logique qu'à l'intuition pour résoudre un problème ?",
+    "14-3": "Préférez-vous les tâches qui exigent un effort mental rigoureux aux routines répétitives et machinales ?"
+  }
+},
+"Question_15": {
+  "Factor": "Reasoning",
+  "Type": "Positive",
+  "Baseline_Question": "Learn quickly.",
+  "Variations": {
+    "15-1": "Lorsqu'on vous présente un outil logiciel complexe ou un système logique, saisissez-vous généralement ses mécanismes fondamentaux en quelques minutes ?",
+    "15-2": "Trouvez-vous que vous pouvez synthétiser de nouveaux concepts inconnus bien plus rapidement que la moyenne ?",
+    "15-3": "Avez-vous toujours été capable d'acquérir des compétences complexes sans avoir besoin d'un entraînement long et répétitif ?"
+  }
+},
+"Question_16": {
+  "Factor": "Reasoning",
+  "Type": "Positive",
+  "Baseline_Question": "Counter others' arguments.",
+  "Variations": {
+    "16-1": "Quand quelqu'un présente une théorie bancale, pouvez-vous repérer instantanément les failles logiques et formuler un contre-argument ?",
+    "16-2": "Aimez-vous la joute intellectuelle que représente le fait de décortiquer et de débattre d'un point de vue faible ?",
+    "16-3": "Êtes-vous doué pour utiliser las propres prémisses d'un adversaire afin de démontrer les failles de sa conclusion ?"
+  }
+},
+"Question_17": {
+  "Factor": "Reasoning",
+  "Type": "Positive",
+  "Baseline_Question": "Reflect on things before acting.",
+  "Variations": {
+    "17-1": "Préférez-vous cartographier tous les scénarios possibles et les implications à long terme avant de prendre une décision majeure ?",
+    "17-2": "L'impulsivité est-elle une chose à laquelle vous cédez rarement parce que vous prenez toujours le temps de la réflexion avant un grand choix ?",
+    "17-3": "Lorsqu'une opportunité soudaine se présente, prenez-vous le temps de l'évaluer plutôt que de foncer tête baissée ?"
+  }
+},
+"Question_18": {
+  "Factor": "Reasoning",
+  "Type": "Positive",
+  "Baseline_Question": "Weigh the pros against the cons.",
+  "Variations": {
+    "18-1": "Prenez-vous régulièrement l'habitude de poser par écrit ou de structurer mentalement les avantages et los risques d'un choix avant de le finaliser ?",
+    "18-2": "Décririez-vous votre processus de prise de décision comme une évaluation froide des concessions mutuelles ?",
+    "18-3": "Trouvez-vous facile de rester objectif en détachant vos sentiments des risques impliqués dans un projet ?"
+  }
+},
+"Question_19": {
+  "Factor": "Reasoning",
+  "Type": "Negative",
+  "Baseline_Question": "Consider myself an average person.",
+  "Variations": {
+    "19-1": "Avez-vous l'impression que votre approche cognitive et vos habitudes de résolution de problèmes sont globalement calquées sur celles du grand public ?",
+    "19-2": "En ce qui concerne la capacité intellectuelle brute, vous considérez-vous comme occupant un juste milieu tout à fait standard ?",
+    "19-3": "Trouvez-vous rassurant de savoir que vos schémas de pensée reflètent ceux de la population générale ?"
+  }
+},
+"Question_20": {
+  "Factor": "Reasoning",
+  "Type": "Negative",
+  "Baseline_Question": "Get confused easily.",
+  "Variations": {
+    "20-1": "Face à un flot soudain de données contradictoires, trouvez-vous que votre concentration se fragmente rapidement ?",
+    "20-2": "Les explications très abstraites et mal structurées vous laissent-elles souvent complètement désorienté ?",
+    "20-3": "Avez-vous du mal à garder le fil de vos pensées lorsque une situation dynamique change sans préavis ?"
+  }
+},
+"Question_21": {
+  "Factor": "Reasoning",
+  "Type": "Negative",
+  "Baseline_Question": "Know that I am not a special person.",
+  "Variations": {
+    "21-1": "Agissez-vous en partant du principe que vos perspectives uniques ne sont pas si différentes de celles de n'importe qui d'autre ?",
+    "21-2": "Pensez-vous que s'attribuer une intelligence rare n'est généralement qu'une illusion ?",
+    "21-3": "Acceptez-vous parfaitement le fait que vos capacités mentales soient tout à fait standard dans l'ordre général des choses ?"
+  }
+},
+"Question_22": {
+  "Factor": "Reasoning",
+  "Type": "Negative",
+  "Baseline_Question": "Have a poor vocabulary.",
+  "Variations": {
+    "22-1": "Vous surprenez-vous souvent à chercher vos mots parce que votre lexique interne vous semble un peu restreint ?",
+    "22-2": "Préférez-vous exprimer vos pensées en utilisant des formulations simples et quotidiennes plutôt qu'une terminologie complexe ?",
+    "22-3": "Vous sentez-vous parfois limité dans votre capacité à formuler par écrit des idées très nuancées ?"
+  }
+},
+"Question_23": {
+  "Factor": "Reasoning",
+  "Type": "Negative",
+  "Baseline_Question": "Skip difficult words while reading.",
+  "Variations": {
+    "23-1": "Lorsqu'un article technique ou un livre est dense, avez-vous tendance à survoler les termes inconnus para maintenir votre élan ?",
+    "23-2": "Trouvez-vous fastidieux de chercher des définitions au milieu d'une phrase, préférant deviner le sens d'après le contexte général ?",
+    "23-3": "Est-il normal pour vous d'ignorer le jargon archaïque ou hautement spécialisé lorsque vous lisez dans un but informatif ?"
+  }
+},
+"Question_24": {
+  "Factor": "Emotional Stability",
+  "Type": "Positive",
+  "Baseline_Question": "Seldom feel blue.",
+  "Variations": {
+    "24-1": "Diriez-vous que votre état émotionnel de base reste constamment stable et résilient, même pendant les périodes creuses ?",
+    "24-2": "Trouvez-vous que les sentiments de tristesse injustifiée ou de mélancolie sont incroyablement rares dans votre quotidien ?",
+    "24-3": "Est-il facile pour vous de maintenir un état d'esprit régulier et productif sans être freiné par des baisses soudaines de moral ?"
+  }
+},
+"Question_25": {
+  "Factor": "Emotional Stability",
+  "Type": "Positive",
+  "Baseline_Question": "Feel comfortable with myself.",
+  "Variations": {
+    "25-1": "Êtes-vous sincèrement en paix avec vos défauts et vos excentricités lorsque vous réfléchissez à qui vous êtes ?",
+    "25-2": "Votre estime de vous-même est-elle largement indépendante de la validation externe ou des critiques d'autrui ?",
+    "25-3": "Lorsque vous vous retrouvez seul avec vos pensées, éprouvez-vous un profond sentiment de confort intérieur et de stabilité ?"
+  }
+},
+"Question_26": {
+  "Factor": "Emotional Stability",
+  "Type": "Positive",
+  "Baseline_Question": "Readily overcome setbacks.",
+  "Variations": {
+    "26-1": "Lorsqu'un plan majeur s'effondre, pouvez-vous rapidement passer à autre chose et vous concentrer sur la solution sans ressasser l'échec ?",
+    "26-2": "Voyez-vous les obstacles professionnels ou personnels comme des défis temporaires plutôt que comme des crises définitives ?",
+    "26-3": "Votre temps de récupération après une déception très stressante est-il remarquablement court ?"
+  }
+},
+"Question_27": {
+  "Factor": "Emotional Stability",
+  "Type": "Positive",
+  "Baseline_Question": "Am relaxed most of the time.",
+  "Variations": {
+    "27-1": "Évoluez-vous dans des environnements à enjeux élevés avec un calme et une sérénité qui rassurent votre entourage ?",
+    "27-2": "L'inquiétude chronique ou la tension physique sont-elles des choses que vous ressentez rarement lors d'une journée type ?",
+    "27-3": "Trouvez-vous facile de déconnecter votre esprit et de vous reposer profondément à la fin de la journée de travail ?"
+  }
+},
+"Question_28": {
+  "Factor": "Emotional Stability",
+  "Type": "Positive",
+  "Baseline_Question": "Am not easily frustrated.",
+  "Variations": {
+    "28-1": "Face à des dysfonctionnements système répétitifs ou à des lenteurs bureaucratiques, gardez-vous votre sang-froid sans perdre patience ?",
+    "28-2": "Faut-il une quantité énorme de frictions pour que vous vous sentiez réellement irritable ou agacé ?",
+    "28-3": "Êtes-vous capable de gérer une exécution incompétente autour de vous sans laisser cela perturber votre paix intérieure ?"
+  }
+},
+"Question_29": {
+  "Factor": "Emotional Stability",
+  "Type": "Negative",
+  "Baseline_Question": "Have frequent mood swings.",
+  "Variations": {
+    "29-1": "Trouvez-vous que votre énergie intérieure et votre humeur changent de manière imprévisible du matin au soir ?",
+    "29-2": "Un événement mineur ou trivial peut-il basculer radicalement votre état d'esprit de très motivé à complètement vidé ?",
+    "29-3": "Votre entourage a-t-il parfois du mal à anticiper vos réactions émotionnelles au cours d'une journée ?"
+  }
+},
+"Question_30": {
+  "Factor": "Emotional Stability",
+  "Type": "Negative",
+  "Baseline_Question": "Often feel blue.",
+  "Variations": {
+    "30-1": "Ressentez-vous souvent un nuage lourd et inexplicable de mélancolie planer sur vos pensées ?",
+    "30-2": "Est-il fréquent que vous ressentiez un profond sentiment d'insatisfaction ou un coup de blues même lorsque tout va bien ?",
+    "30-3": "Avez-vous du mal à vous extirper d'un état d'esprit pessimiste une fois que celui-ci s'est installé ?"
+  }
+},
+"Question_31": {
+  "Factor": "Emotional Stability",
+  "Type": "Negative",
+  "Baseline_Question": "Dislike myself.",
+  "Variations": {
+    "31-1": "Lorsque vous faites le bilan de votre vie, vous surprenez-vous souvent à vous focaliser uniquement sur vos défauts et vos erreurs ?",
+    "31-2": "Nourrissez-vous un sentiment persistant de frustration vis-à-vis de la personne que vous êtes devenue ?",
+    "31-3": "Est-il difficile pour vous de ressentir une fierté sincère pour vos réussites à cause d'une autocritique interne ?"
+  }
+},
+"Question_32": {
+  "Factor": "Emotional Stability",
+  "Type": "Negative",
+  "Baseline_Question": "Feel desperate.",
+  "Variations": {
+    "32-1": "Quand les problèmes s'accumulent, vous sentez-vous parfois totalement piégé, comme s'il n'y avait aucune issue possible ?",
+    "32-2": "Éprouvez-vous parfois le sentiment soudain et envahissant que l'avenir ne vous réserve que très peu d'espoir ?",
+    "32-3": "Le poids de vos responsabilités actuelles vous donne-t-il parfois l'impression que tout échappe à votre contrôle ?"
+  }
+},
+"Question_33": {
+  "Factor": "Emotional Stability",
+  "Type": "Negative",
+  "Baseline_Question": "Am easily discouraged.",
+  "Variations": {
+    "33-1": "Si votre première tentative sur un projet suscite des critiques, votre premier réflexe est-il d'abandonner complètement l'idée ?",
+    "33-2": "Le manque de validation immédiate vous fait-il perdre tout intérêt pour un objectif qui vous passionnait auparavant ?",
+    "33-3": "De petites remarques négatives de la part d'autrui ont-elles le pouvoir de saper complètement votre confiance en vous ?"
+  }
+},
+"Question_34": {
+  "Factor": "Dominance",
+  "Type": "Positive",
+  "Baseline_Question": "Take charge.",
+  "Variations": {
+    "34-1": "Lorsqu'un projet de groupe tourne au chaos ou manque de direction, intervenez-vous naturellement pour attribuer les rôles et guider le travail ?",
+    "34-2": "Les gens se tournent-ils instinctivement vers vous pour trancher lorsqu'une crise exige une action immédiate ?",
+    "34-3": "Êtes-vous à l'aise pour prendre des décisions à enjeux élevés au nom de toute une équipe sans vous remettre en question ?"
+  }
+},
+"Question_35": {
+  "Factor": "Dominance",
+  "Type": "Positive",
+  "Baseline_Question": "Want to be in charge.",
+  "Variations": {
+    "35-1": "Lorsque vous intégrez une nouvelle entreprise ou un comité, votre objectif intime est-il de vous positionner à terme aux commandes ?",
+    "35-2": "Éprouvez-vous une profonde satisfaction professionnelle lorsque vous détenez l'autorité ultime sur l'orientation d'un projet ?",
+    "35-3": "Préféreriez-vous assumer la pleine responsabilité du leadership plutôt que d'exécuter la stratégie de quelqu'un d'autre ?"
+  }
+},
+"Question_36": {
+  "Factor": "Dominance",
+  "Type": "Positive",
+  "Baseline_Question": "Say what I think.",
+  "Variations": {
+    "36-1": "Lorsque votre opinion contredit le consensus général, l'exprimez-vous clairement sans chercher à l'édulcorer ?",
+    "36-2": "Les gens vous connaissent-ils comme quelqu'un qui privilégie la vérité brute et la transparence directe aux hochements de tête polis ?",
+    "36-3": "Êtes-vous parfaitement à l'aise avec la friction sociale qui pourrait survenir lorsque vous affichez votre perspective honnête ?"
+  }
+},
+"Question_37": {
+  "Factor": "Dominance",
+  "Type": "Positive",
+  "Baseline_Question": "Am not afraid of providing criticism.",
+  "Variations": {
+    "37-1": "Si un collègue ou un partenaire fournit un travail médiocre, êtes-vous à l'aise pour lui signaler ses défauts spécifiques directement en face ?",
+    "37-2": "Priorisez-vous l'optimisation structurelle et la qualité du produit plutôt que le maintien d'un faux sentiment d'harmonie ?",
+    "37-3": "Lorsqu'une stratégie vous semble fondamentalement biaisée, contestez-vous ses concepteurs sans hésitation ?"
+  }
+},
+"Question_38": {
+  "Factor": "Dominance",
+  "Type": "Positive",
+  "Baseline_Question": "Take control of things.",
+  "Variations": {
+    "38-1": "Structurez-vous activement votre environnement et vos opérations de manière à laisser très peu de variables au pur hasard ?",
+    "38-2": "Quand une situation commence à s'écarter de la feuille de route initiale, intervenez-vous rapidement pour la redresser ?",
+    "38-3": "Décririez-vous votre style opérationnel comme très direct (hands-on) et directif lors de la gestion d'un déploiement ?"
+  }
+},
+"Question_39": {
+  "Factor": "Dominance",
+  "Type": "Positive",
+  "Baseline_Question": "Can take strong measures.",
+  "Variations": {
+    "39-1": "Si un projet est en train d'échouer, êtes-vous capable de procéder à des coupes budgétaires ou humaines froides et impitoyables pour sauver l'activité centrale ?",
+    "39-2": "Êtes-vous prêt à imposer des politiques strictes et impopulaires si vous savez qu'elles sont vitales pour la survie à long terme ?",
+    "39-3": "Lorsque des défis dynamiques exigent des décisions de pivot agressives, les exécutez-vous sans hésitation émotionnelle ?"
+  }
+},
+"Question_40": {
+  "Factor": "Dominance",
+  "Type": "Negative",
+  "Baseline_Question": "Wait for others to lead the way.",
+  "Variations": {
+    "40-1": "Dans un nouvel environnement, préférez-vous vous mettre en retrait et observer la hiérarchie établie avant de vous impliquer ?",
+    "40-2": "Trouvez-vous plus confortable de suivre un guide opérationnel bien défini conçu par quelqu'un d'autre ?",
+    "40-3": "Votre premier réflexe est-il de laisser une personne plus extravertie ou expressive prendre le rôle de coordinateur dans un groupe ?"
+  }
+},
+"Question_41": {
+  "Factor": "Dominance",
+  "Type": "Negative",
+  "Baseline_Question": "Never challenge things.",
+  "Variations": {
+    "41-1": "Acceptez-vous généralement los protocoles d'entreprise ou les normes sociales existantes parce que les contester vous semble inefficace ?",
+    "41-2": "Lorsqu'une figure d'autorité formule une exigence discutable, votre réflexe habituel est-il de vous y conformer et de passer à autre chose ?",
+    "41-3": "Trouvez-vous que préserver la paix sociale a généralement plus de valeur que de prouver qu'un système hérité a tort ?"
+  }
+},
+"Question_42": {
+  "Factor": "Dominance",
+  "Type": "Negative",
+  "Baseline_Question": "Let others make the decisions.",
+  "Variations": {
+    "42-1": "Lors de la planification de coentreprises ou d'itinéraires de groupe, êtes-vous parfaitement disposé à laisser les autres mener la danse ?",
+    "42-2": "Évitez-vous activement de devenir le goulot d'étranglement en déléguant les approbations finales à vos pairs ?",
+    "42-3": "L'idée de devoir faire des choix pour un grand groupe de personnes vous semble-t-elle plus épuisante qu'exaltante ?"
+  }
+},
+"Question_43": {
+  "Factor": "Dominance",
+  "Type": "Negative",
+  "Baseline_Question": "Let myself be pushed around.",
+  "Variations": {
+    "43-1": "Vous surprenez-vous parfois à accepter une charge de travail supplémentaire ou des conditions défavorables juste pour éviter une confrontation tendue ?",
+    "43-2": "Face à des personnalités très agressives, avez-vous tendance à céder du terrain pour écourter l'interaction ?",
+    "43-3": "Avez-vous historiquement laissé des personnes plus dominantes dicter les conditions de vos projets collaboratifs ?"
+  }
+},
+"Question_44": {
+  "Factor": "Liveliness",
+  "Type": "Positive",
+  "Baseline_Question": "Am the life of the party.",
+  "Variations": {
+    "44-1": "Lorsque vous arrivez dans un événement social, l'énergie générale et le volume sonore de la pièce augmentent-ils de manière notable ?",
+    "44-2": "Vous retrouvez-vous naturellement au centre de l'attention, racontant des histoires captivantes à un cercle d'auditeurs ?",
+    "44-3": "Vos amis vous décriraient-ils comme le catalyseur dynamique capable de transformer une soirée ordinaire en un moment mémorable ?"
+  }
+},
+"Question_45": {
+  "Factor": "Liveliness",
+  "Type": "Positive",
+  "Baseline_Question": "Love large parties.",
+  "Variations": {
+    "45-1": "Vous sentez-vous pleinement ressourcé et inspiré lorsque vous êtes immergé dans un festival ou un rassemblement massif et très dynamique ?",
+    "45-2": "L'idée d'un lieu social chaotique et bondé vous semble-t-elle être le moyen idéal de passer votre week-end ?",
+    "45-3": "Sourd l'intensité des stimulations sensorielles brutes et non filtrées inhérentes aux grandes foules, parvenez-vous à vous épanouir ?"
+  }
+},
+"Question_46": {
+  "Factor": "Liveliness",
+  "Type": "Positive",
+  "Baseline_Question": "Joke around a lot.",
+  "Variations": {
+    "46-1": "Votre style de communication par défaut est-il truffé de reparties spirituelles, de sarcasme et de taquineries amicales ?",
+    "46-2": "Trouvez-vous difficile de rester purement sérieux pendant de longues périodes sans insérer un mot d'esprit ?",
+    "46-3": "Êtes-vous constamment à l'affût d'une opportunité dans vos conversations pour placer une chute percutante et drôle ?"
+  }
+},
+"Question_47": {
+  "Factor": "Liveliness",
+  "Type": "Positive",
+  "Baseline_Question": "Enjoy being part of a loud crowd.",
+  "Variations": {
+    "47-1": "Le rugissement d'un stade ou l'ambiance d'une salle de concert survoltée vous procurent-ils une intense décharge d'adrénaline ?",
+    "47-2": "Trouvez-vous du réconfort et une forme d'anonymat à vous fondre dans une marée humaine bruyante et enthousiaste ?",
+    "47-3": "Êtes-vous attiré par les environnements à haut niveau de décibels où l'énergie collective devient presque palpable ?"
+  }
+},
+"Question_48": {
+  "Factor": "Liveliness",
+  "Type": "Positive",
+  "Baseline_Question": "Amuse my friends.",
+  "Variations": {
+    "48-1": "Vos conversations de groupe ou vos sorties reposent-elles en grande partie sur vous pour divertir tout le monde et faire rire ?",
+    "48-2": "Tirez-vous une fierté de votre capacité à détendre une atmosphère lourde grâce à une observation ou une imitation bien sentie ?",
+    "48-3": "Êtes-vous souvent perçu comme le boute-en-train ou l'atout comique de vos principaux réseaux sociaux ?"
+  }
+},
+"Question_49": {
+  "Factor": "Liveliness",
+  "Type": "Positive",
+  "Baseline_Question": "Act wild and crazy.",
+  "Variations": {
+    "49-1": "Lors d'une soirée, êtes-vous enclin à abandonner complètement vos inhibitions pour faire quelque chose de hautement spontané ?",
+    "49-2": "Votre entourage a-t-il déjà décrit votre façon de faire la fête comme imprévisible ou sans aucun filtre ?",
+    "49-3": "Aimez-vous enfreindre occasionnellement les règles de l'étiquette sociale conventionnelle, juste pour le frisson ?"
+  }
+},
+"Question_50": {
+  "Factor": "Liveliness",
+  "Type": "Negative",
+  "Baseline_Question": "Seldom joke around.",
+  "Variations": {
+    "50-1": "Préférez-vous que vos interactions professionnelles et personnelles restent strictement terre-à-terre, pragmatiques et axées sur un objectif ?",
+    "50-2": "Trouvez-vous que l'humour potache ou les plaisanteries incessantes sont plutôt déconcentrants lorsque vous essayez d'accomplir une tâche ?",
+    "50-3": "Votre tempérament naturel est-il plutôt sérieux, réservé et analytique que d'humeur badine ?"
+  }
+},
+"Question_51": {
+  "Factor": "Liveliness",
+  "Type": "Negative",
+  "Baseline_Question": "Don't like crowded events.",
+  "Variations": {
+    "51-1": "Le fait d'être entouré par une foule immense de personnes inconnues vous donne-t-il l'impression d'être vidé socialement ou claustrophobe ?",
+    "51-2": "Refuseriez-vous activement une invitation dans un club bondé ou un défilé au profit d'une pièce calme ?",
+    "51-3": "Trouvez-vous que les environnements sociaux à forte affluence brisent systématiquement votre tranquillité d'esprit ?"
+  }
+},
+"Question_52": {
+  "Factor": "Liveliness",
+  "Type": "Negative",
+  "Baseline_Question": "Am the last to laugh at a joke.",
+  "Variations": {
+    "52-1": "Quand quelqu'un raconte une blague populaire, vous surprenez-vous à analyser sa logique plutôt qu'à réagir immédiatement ?",
+    "52-2": "Trouvez-vous souvent que les ressorts comiques ou les mèmes grand public ne résonnent pas avec votre sens de l'humour ?",
+    "52-3": "Êtes-vous généralement celui qui affiche un sourire poli au lieu d'éclater de rire au milieu d'un groupe ?"
+  }
+},
+"Question_53": {
+  "Factor": "Liveliness",
+  "Type": "Negative",
+  "Baseline_Question": "Dislike loud music.",
+  "Variations": {
+    "53-1": "Trouvez-vous les basses à haut volume ou les systèmes audio tonitruants sincèrement irritants plutôt qu'excitants ?",
+    "53-2": "En entrant dans un lieu où la musique est assourdissante, votre premier réflexe est-il de chercher un coin plus calme pour discuter ?",
+    "53-3": "Préférez-vous la clarté acoustique et les environnements sonores maîtrisés à la musique de club lourde et omniprésente ?"
+  }
+},
+"Question_54": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Positive",
+  "Baseline_Question": "Believe laws should be strictly enforced.",
+  "Variations": {
+    "54-1": "Avez-vous le sentiment qu'un système ou une société s'effondre rapidement lorsque les protocoles légaux et les réglementations ne sont pas rigidement appliqués ?",
+    "54-2": "Pensez-vous que l'indulgence envers les petits manquements à la conformité finit par conduire à une défaillance systémique généralisée ?",
+    "54-3": "Préférez-vous vivre dans un environnement où l'application des règles est prévisible, stricte et sans compromis ?"
+  }
+},
+"Question_55": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Positive",
+  "Baseline_Question": "Try to follow the rules.",
+  "Variations": {
+    "55-1": "Lorsqu'on vous confie un ensemble de directives administratives, votre premier réflexe est-il d'y adapter précisément votre flux de travail ?",
+    "55-2": "Ressentez-vous un inconfort interne ou une friction lorsque vous vous écartez des procédures opérationnelles standard ?",
+    "55-3": "Vous décririez-vous comme quelqu'un qui vérifie systématiquement les exigences de conformité قبل de lancer un projet ?"
+  }
+},
+"Question_56": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Positive",
+  "Baseline_Question": "Believe in one true religion.",
+  "Variations": {
+    "56-1": "Avez-vous la conviction que derrière toute philosophie humaine, il n'existe qu'une seule et unique vérité spirituelle absolue ?",
+    "56-2": "L'idée d'un relativisme moral et spirituel vous semble-t-elle fondamentalement erronée ou chaotique ?",
+    "56-3": "Votre vision du monde est-elle ancrée dans un système de croyances spécifique et fondateur que vous considérez comme non négociable ?"
+  }
+},
+"Question_57": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Positive",
+  "Baseline_Question": "Respect authority.",
+  "Variations": {
+    "57-1": "Vous en remettez-vous naturellement à l'expertise et à la position des dirigeants établis ou des directeurs institutionnels ?",
+    "57-2": "Pensez-vous que la reconnaissance et le maintien de la hiérarchie organisationnelle soient essentiels à l'efficacité opérationnelle ?",
+    "57-3": "Votre premier réflexe est-il de soutenir les décisions des hauts responsables lorsqu'un défi collectif se présente ?"
+  }
+},
+"Question_58": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Positive",
+  "Baseline_Question": "Like to stand during the national anthem.",
+  "Variations": {
+    "58-1": "Ressentez-vous un sentiment authentique de devoir solennel et d'alignement lorsque vous participez à des protocoles civiques ou nationaux traditionnels ?",
+    "58-2": "Le fait d'honorer le patrimoine collectif et les symboles de la communauté est-il une chose à laquelle vous accordez une importance personnelle ?",
+    "58-3": "Appréciez-vous la structure partagée et le respect que représentent les cérémonies communautaires formelles ?"
+  }
+},
+"Question_59": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Negative",
+  "Baseline_Question": "Resist authority.",
+  "Variations": {
+    "59-1": "Lorsqu'un manager ou un organisme de direction exige votre conformité sans donner de raison logique solide, vous rebiffez-vous instinctivement ?",
+    "59-2": "Vous surprenez-vous à vous demander constamment si les réglementations institutionnelles servent réellement un objectif valable ?",
+    "59-3": "Avez-vous historiquement acquis la réputation d'être quelqu'un de plutôt difficile à gérer pour la direction supérieure traditionnelle ?"
+  }
+},
+"Question_60": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Negative",
+  "Baseline_Question": "Break rules.",
+  "Variations": {
+    "60-1": "Si une restriction d'entreprise ou sociale fait obstacle à l'optimisation, cela vous convient-il parfaitement de la contourner ?",
+    "60-2": "Traitez-vous les directives opérationnelles comme de simples suggestions plutôt que comme des frontières rigides à ne pas franchir ?",
+    "60-3": "Diriez-vous que vos avancées les plus réussies ont découlé du fait d'avoir délibérément ignoré les règles standard du jeu ?"
+  }
+},
+"Question_61": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Negative",
+  "Baseline_Question": "Use swear words.",
+  "Variations": {
+    "61-1": "Votre langage quotidien et informel est-il assez imagé et sans filtre lorsque vous vous défoulez ou plaisantez ?",
+    "61-2": "Trouvez-vous que l'étiquette linguistique formelle est souvent trop restrictive pour une communication authentique et dynamique ?",
+    "61-3": "Êtes-vous à l'aise avec l'usage de jurons ou d'expressions crues pour insister sur un point dans un cadre détendu ?"
+  }
+},
+"Question_62": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Negative",
+  "Baseline_Question": "Oppose authority.",
+  "Variations": {
+    "62-1": "Considérez-vous la plupart des structures de pouvoir établies et des hiérarchies d'entreprise avec un scepticisme inhérent ?",
+    "62-2": "Êtes-vous souvent attiré par des mouvements ou des stratégies qui visent à décentraliser ou à démanteler le contrôle pyramidal ?",
+    "62-3": "Éprouvez-vous une réelle satisfaction à contester ouvertement le discours imposé par les figures officielles ?"
+  }
+},
+"Question_63": {
+  "Factor": "Rule-Consciousness",
+  "Type": "Negative",
+  "Baseline_Question": "Know how to get around the rules.",
+  "Variations": {
+    "63-1": "Êtes-vous particulièrement doué pour repérer les zones grises et les failles cachées dans les réglementations denses ou les bases de code ?",
+    "63-2": "Face à un blocage administratif, parvenez-vous généralement à concevoir un contournement astucieux qui vous maintient en conformité sur le papier ?",
+    "63-3": "Tirez-vous une fierté du fait de savoir exactement comment jouer avec le système pour atteindre vos objectifs opérationnels ?"
+  }
+},
+"Question_64": {
+  "Factor": "Social Boldness",
+  "Type": "Positive",
+  "Baseline_Question": "Feel comfortable around people.",
+  "Variations": {
+    "64-1": "Évoluez-vous dans divers milieux sociaux avec une aisance et une confiance naturelle qui vous font vous sentir immédiatement à l'aise ?",
+    "64-2": "La friction ou la gêne sociale est-elle une chose que vous éprouvez rarement, même en rencontrant de parfaits inconnus ?",
+    "64-3": "Trouvez-vous que votre énergie interne reste stable et posée lorsque vous naviguez au sein de réseaux inconnus ?"
+  }
+},
+"Question_65": {
+  "Factor": "Social Boldness",
+  "Type": "Positive",
+  "Baseline_Question": "Talk to a lot of different people at parties.",
+  "Variations": {
+    "65-1": "Lors d'une soirée de networking ou dans un lieu de socialisation, avez-vous tendance à naviguer entre plusieurs groupes distincts plutôt que de rester avec un seul ?",
+    "65-2": "Aimez-vous recueillir une grande variété de points de vue et de contacts au cours d'un seul événement à forte affluence ?",
+    "65-3": "Est-il facile pour vous de briser la glace avec des personnes issues de milieux professionnels ou culturels radicalement différents ?"
+  }
+},
+"Question_66": {
+  "Factor": "Social Boldness",
+  "Type": "Positive",
+  "Baseline_Question": "Don't mind being the center of attention.",
+  "Variations": {
+    "66-1": "Lorsque les projecteurs se tournent inopinément vers vous lors d'une réunion, restez-vous de marbre et gérez-vous la situation ?",
+    "66-2": "L'idée de présenter vos projets devant un public critique et de haut niveau vous semble-t-elle plus stimulante qu'effrayante ?",
+    "66-3": "Êtes-vous parfaitement à l'aise lorsque vos actions ou déclarations deviennent le principal sujet de discussion d'un groupe ?"
+  }
+},
+"Question_67": {
+  "Factor": "Social Boldness",
+  "Type": "Positive",
+  "Baseline_Question": "Make friends easily.",
+  "Variations": {
+    "67-1": "Trouvez-vous que les simples connaissances se transforment rapidement en relations authentiques et de confiance en peu de temps ?",
+    "67-2": "Établir un contact et une alchimie immédiats avec de nouvelles personnes est-il une chose qui se fait presque sans effort chez vous ?",
+    "67-3": "Diriez-vous que votre réseau se développe de manière organique sans que vous ayez à forcer ou à sur-analyser les liens sociaux ?"
+  }
+},
+"Question_68": {
+  "Factor": "Social Boldness",
+  "Type": "Positive",
+  "Baseline_Question": "Start conversations.",
+  "Variations": {
+    "68-1": "Si vous êtes assis à côté d'un inconnu lors d'un long vol ou dans un salon, engagez-vous naturellement la conversation ?",
+    "68-2": "Préfériez-vous prendre l'initiative du dialogue initial plutôt que d'attendre que l'autre personne vous salue ?",
+    "68-3": "Trouver un sujet captivant pour lancer une discussion est-il une chose qui vous vient instantanément à l'esprit ?"
+  }
+},
+"Question_69": {
+  "Factor": "Social Boldness",
+  "Type": "Negative",
+  "Baseline_Question": "Find it difficult to approach others.",
+  "Variations": {
+    "69-1": "Éprouvez-vous souvent une légère hésitation interne ou analysez-vous trop vos premiers mots avant d'aller vers quelqu'un ?",
+    "69-2": "Initier le contact avec une personne d'un rang élevé ou un inconnu s'apparente-t-il à un défi mental de taille ?",
+    "69-3": "Préférez-vous être officiellement présenté par une connaissance commune plutôt que d'aborder quelqu'un directement ?"
+  }
+},
+"Question_70": {
+  "Factor": "Social Boldness",
+  "Type": "Negative",
+  "Baseline_Question": "Often feel uncomfortable around others.",
+  "Variations": {
+    "70-1": "Vous surprenez-vous fréquemment à scruter les interactions sociales à la recherche de signes subtils de jugement ou d'exclusion ?",
+    "70-2": "Y a-t-il un sentiment persistant de gêne ou de conscience de soi qui pèse sur votre esprit lorsque vous traversez une pièce bondée ?",
+    "70-3": "Avez-vous souvent l'impression de devoir jouer un rôle épuisant ou de porter un masque lorsque vous interagissez avec de grands groupes ?"
+  }
+},
+"Question_71": {
+  "Factor": "Social Boldness",
+  "Type": "Negative",
+  "Baseline_Question": "Have little to say.",
+  "Variations": {
+    "71-1": "Dans les grands débats de groupe, vous surprenez-vous à retenir vos pensées parce que vous ne vous sentez pas obligé de prendre la parole ?",
+    "71-2": "Préférez-vous souvent agir en observateur silencieux, laissant les autres occuper l'espace de parole avec leurs commentaires ?",
+    "71-3": "Décririez-vous votre style de conversation comme hautement minimaliste, ne parlant que lorsque cela est absolument nécessaire ?"
+  }
+},
+"Question_72": {
+  "Factor": "Social Boldness",
+  "Type": "Negative",
+  "Baseline_Question": "Am quiet around strangers.",
+  "Variations": {
+    "72-1": "Tant que vous n'avez pas complètement cerné les intentions et l'énergie d'une personne, avez-vous tendance à garder des réponses brèves et sur la réserve ?",
+    "72-2": "Les personnes qui ne vous connaissent pas bien interprètent-elles souvent votre réserve initiale comme de la froideur ou du désintérêt ?",
+    "72-3": "Votre niveau d'énergie de base est-il nettement plus bas lorsque vous vous trouvez en dehors de votre cercle restreint et de confiance ?"
+  }
+},
+"Question_73": {
+  "Factor": "Social Boldness",
+  "Type": "Negative",
+  "Baseline_Question": "Keep in the background.",
+  "Variations": {
+    "73-1": "Lors de grands événements professionnels ou de rassemblements sociaux, cherchez-vous délibérément un endroit discret pour éviter de vous faire remarquer ?",
+    "73-2": "Vous sentez-vous plus en sécurité en agissant dans l'ombre, là où vous pouvez exécuter vos tâches sans la pression du regard des autres ?",
+    "73-3": "Éviter le radar social est-il une stratégie que vous planifiez activement lorsque vous assistez à des événements à forte affluence ?"
+  }
+},
+"Question_74": {
+  "Factor": "Sensitivity",
+  "Type": "Positive",
+  "Baseline_Question": "Like to read.",
+  "Variations": {
+    "74-1": "Vous évadez-vous fréquemment dans des textes denses, qu'il s'agisse d'ouvrages documentaires approfondis, de science-fiction au monde complexe ou de biographies ?",
+    "74-2": "Consacrer une soirée calme à une séance de lecture profonde et ininterrompue est-il l'un de vos moyens préférés pour vous ressourcer ?",
+    "74-3": "Trouvez-vous que l'exploration par le texte apporte une profondeur cognitive que les contenus vidéo ne peuvent tout simplement pas égaler ?"
+  }
+},
+"Question_75": {
+  "Factor": "Sensitivity",
+  "Type": "Positive",
+  "Baseline_Question": "Enjoy discussing movies and books with others.",
+  "Variations": {
+    "75-1": "Aimez-vous décortiquer les sous-entendus cachés, les arcs narratifs des personnages et les structures thématiques d'un récit avec vos amis ?",
+    "75-2": "Débattre de l'exécution structurelle ou de l'ambiguïté morale d'une histoire est-il un point fort de vos interactions intellectuelles ?",
+    "75-3": "Trouvez-vous que l'analyse d'une œuvre médiatique ou d'un livre avec d'autres personnes révèle des aspects fascinants sur le fonctionnement de leur esprit ?"
+  }
+},
+"Question_76": {
+  "Factor": "Sensitivity",
+  "Type": "Positive",
+  "Baseline_Question": "Read a lot.",
+  "Variations": {
+    "76-1": "L'absorption de volumes massifs d'informations écrites, d'articles ou de littérature est-elle pour vous une habitude quotidienne et constante ?",
+    "76-2": "Diriez-vous que votre consommation annuelle de livres ou votre volume de traitement de documents est nettement plus élevé que la moyenne ?",
+    "76-3": "Vous surprenez-vous constamment à suivre simultanément plusieurs livres, flux d'actualités ou publications techniques ?"
+  }
+},
+"Question_77": {
+  "Factor": "Sensitivity",
+  "Type": "Positive",
+  "Baseline_Question": "Don't like action movies.",
+  "Variations": {
+    "77-1": "Trouvez-vous que les superproductions sans cervelle regorgeant d'explosions sont quelque peu ennuyeuses ou conceptuellement vides ?",
+    "77-2": "Préférez-vous un thriller psychologique captivant au développement lent ou un drame complexe au cinéma d'action riche en adrénaline ?",
+    "77-3": "Le conflit physique constant et bruyant à l'écran perd-il rapidement sa valeur narrative à vos yeux ?"
+  }
+},
+"Question_78": {
+  "Factor": "Sensitivity",
+  "Type": "Positive",
+  "Baseline_Question": "Cry during movies.",
+  "Variations": {
+    "78-1": "Lorsqu'un dénouement cinématographique brillant capture une tragédie ou un triomphe profond, vous sentez-vous visiblement ému ?",
+    "78-2": "La mort d'un personnage, portée par une bande-son magistrale et émotionnellement bouleversante, brise-t-elle facilement vos défenses analytiques ?",
+    "78-3": "Êtes-vous enclin à vous investir profondément dans les situations fictives difficiles des personnages à l'écran ?"
+  }
+},
+"Question_79": {
+  "Factor": "Sensitivity",
+  "Type": "Positive",
+  "Baseline_Question": "Love flowers.",
+  "Variations": {
+    "79-1": "Avez-vous une profonde appréciation pour la symétrie organique, les compositions botaniques vibrantes et le design naturel ?",
+    "79-2": "L'introduction de plantes fraîches ou d'une esthétique botanique dans votre espace de travail améliore-t-elle visiblement votre état d'esprit ?",
+    "79-3": "Vous surprenez-vous à vous arrêter pour admirer la beauté structurelle complexe de la flore naturelle ?"
+  }
+},
+"Question_80": {
+  "Factor": "Sensitivity",
+  "Type": "Negative",
+  "Baseline_Question": "Do not enjoy watching dance performances.",
+  "Variations": {
+    "80-1": "Avez-vous du mal à trouver du sens ou une résonance émotionnelle dans une chorégraphie physique abstraite et non verbale ?",
+    "80-2": "Lorsque vous regardez un spectacle de danse, votre esprit se concentre-t-il entièrement sur la précision technique plutôt que sur l'expression artistique ?",
+    "80-3": "Trouvez-vous le théâtre physique hautement dramatique quelque peu déroutant ou difficile à cerner ?"
+  }
+},
+"Question_81": {
+  "Factor": "Sensitivity",
+  "Type": "Negative",
+  "Baseline_Question": "Do not like poetry.",
+  "Variations": {
+    "81-1": "Trouvez-vous que les vers hautement métaphoriques et non linéaires sont un moyen inefficace ou trop énigmatique de communiquer un concept ?",
+    "81-2": "La lecture de poésie abstraite ressemble-t-elle plus à un exercice de décodage fastidieux qu'à une expérience agréable ?",
+    "81-3": "Êtes-vous fortement enclin à préférer une prose concrète et claire aux strophes rythmiques et symboliques ?"
+  }
+},
+"Question_82": {
+  "Factor": "Sensitivity",
+  "Type": "Negative",
+  "Baseline_Question": "Dislike works of fiction.",
+  "Variations": {
+    "82-1": "Avez-vous du mal à vous intéresser à des scénarios inventés, préférant les données, les dynamiques du monde réel et les faits historiques concrets ?",
+    "82-2": "Lorsque vous choisissez un média, votre choix par défaut se porte-t-il toujours sur des ouvrages documentaires, des analyses techniques approfondies ou des récits historiques ?",
+    "82-3": "Investir du temps dans un univers purement fictionnel vous semble-t-il peu productif par rapport à l'apprentissage de la réalité tangible ?"
+  }
+},
+"Question_83": {
+  "Factor": "Sensitivity",
+  "Type": "Negative",
+  "Baseline_Question": "Rarely notice my emotional reactions.",
+  "Variations": {
+    "83-1": "Avez-vous tendance à analyser votre environnement de manière si logique que vos changements d'humeur sous-jacents passent totalement inaperçus ?",
+    "83-2": "Si l'on vous demande ce que vous ressentez face à un changement soudain, votre réponse immédiate est-elle d'évaluer la logistique plutôt que votre humeur ?",
+    "83-3": "Décririez-vous votre introspection comme étant fortement axée sur le suivi de vos actions et de vos pensées plutôt que sur l'examen de vos émotions ?"
+  }
+},
+"Question_84": {
+  "Factor": "Vigilance",
+  "Type": "Positive",
+  "Baseline_Question": "Find it hard to forgive others.",
+  "Variations": {
+    "84-1": "Lorsqu'un partenaire ou un collègue trahit votre confiance, fermez-vous définitivement ce chapitre plutôt que d'offrir une seconde chance ?",
+    "84-2": "Pensez-vous que laisser passer une trahison passée ne fait qu'inciter les gens à reproduire exactement le même schéma ?",
+    "84-3": "Est-il très difficile pour vous de rétablir une véritable relation avec quelqu'un qui a déjà agi de mauvaise foi ?"
+  }
+},
+"Question_85": {
+  "Factor": "Vigilance",
+  "Type": "Positive",
+  "Baseline_Question": "Suspect hidden motives in others.",
+  "Variations": {
+    "85-1": "Lorsque quelqu'un dans votre entourage professionnel se montre étonnamment généreux, cherchez-vous immédiatement ses motivations cachées ?",
+    "85-2": "Votre instinct vous pousse-t-il par défaut à supposer que la plupart des gens jouent un jeu stratégique à long terme et axé sur leurs propres intérêts ?",
+    "85-3": "Traitez-vous systématiquement les interactions excessivement polies comme de potentiels signaux d'alarme ou des écrans de fumée ?"
+  }
+},
+"Question_86": {
+  "Factor": "Vigilance",
+  "Type": "Positive",
+  "Baseline_Question": "Am wary of others.",
+  "Variations": {
+    "86-1": "Maintenez-vous une distance hautement calculée lorsque vous partagez des détails sensibles avec des alliances fraîchement formées ?",
+    "86-2": "Décririez-vous votre style opérationnel comme consistant à garder votre garde haute tant qu'une personne n'a pas été minutieusement évaluée ?",
+    "86-3": "Avez-vous le sentiment que naviguer dans le monde des affaires avec une posture ouverte et sans protection constitue un risque massif ?"
+  }
+},
+"Question_87": {
+  "Factor": "Vigilance",
+  "Type": "Positive",
+  "Baseline_Question": "Distrust people.",
+  "Variations": {
+    "87-1": "Opérez-vous en partant du principe qu'un système ne fonctionnera en toute sécurité que si vous vérifiez vous-même chaque point de données ?",
+    "87-2": "Lorsqu'il s'agit d'une exécution à enjeux élevés, trouvez-vous incroyablement difficile de vous fier aveuglément à la parole d'une autre personne ?",
+    "87-3": "Votre confiance est-elle une chose qui doit être méticuleusement méritée au fil des années plutôt qu'accordée d'emblée ?"
+  }
+},
+"Question_88": {
+  "Factor": "Vigilance",
+  "Type": "Positive",
+  "Baseline_Question": "Believe that people seldom tell you the whole truth.",
+  "Variations": {
+    "88-1": "Traitez-vous la plupart des explications informelles comme des versions hautement édulcorées et filtrées de ce qui s'est réellement passé dans les coulisses ?",
+    "88-2": "Filtrez-vous constamment les déclarations des gens à travers le prisme du scepticisme, en supposant que des faits essentiels vous sont cachés ?",
+    "88-3": "Pensez-vous qu'omettre des détails dérangeants est un paramètre par défaut chez l'individu moyen ?"
+  }
+},
+"Question_89": {
+  "Factor": "Vigilance",
+  "Type": "Positive",
+  "Baseline_Question": "Believe that people are essentially evil.",
+  "Variations": {
+    "89-1": "Avez-vous le sentiment que sous le vernis superficiel de la civilité, la nature humaine est entièrement dictée par des instincts froids et prédateurs ?",
+    "89-2": "Si tous les garde-fous sociaux et les lois s'effondraient demain, pensez-vous que la plupart des individus deviendraient immédiatement destructeurs ?",
+    "89-3": "Êtes-vous convaincu qu'au fond, la malice et l'intérêt personnel constituent l'architecture centrale du comportement humain ?"
+  }
+},
+"Question_90": {
+  "Factor": "Vigilance",
+  "Type": "Negative",
+  "Baseline_Question": "Trust what people say.",
+  "Variations": {
+    "90-1": "Lorsque quelqu'un vous donne sa version d'un événement, votre premier réflexe est-il de la croire sur parole sans procéder à une vérification croisée ?",
+    "90-2": "Préférez-vous accorder aux gens le bénéfice du doute plutôt que de décortiquer leurs déclarations à la recherche de failles logiques ?",
+    "90-3": "Trouvez-vous facile d'accepter des assurances verbales sans exiger de documents légaux ou numériques pour les appuyer ?"
+  }
+},
+"Question_91": {
+  "Factor": "Vigilance",
+  "Type": "Negative",
+  "Baseline_Question": "Trust others.",
+  "Variations": {
+    "91-1": "Abordez-vous les nouvelles collaborations avec un esprit ouvert, en partant du principe que l'autre partie est fondamentalement honnête ?",
+    "91-2": "Déléguer un contrôle critique et de haut niveau à votre équipe est-il quelque chose que vous faites facilement sans ressentir le besoin de faire de la microgestion ?",
+    "91-3": "Diriez-vous que vous avez une vision très optimiste de la fiabilité et de la loyauté des personnes qui composent votre réseau ?"
+  }
+},
+"Question_92": {
+  "Factor": "Vigilance",
+  "Type": "Negative",
+  "Baseline_Question": "Believe that others have good intentions.",
+  "Variations": {
+    "92-1": "Quand quelqu'un commet une erreur qui perturbe votre emploi du temps, l'attribuez-vous naturellement à un simple oubli plutôt qu'à de la malice ?",
+    "92-2": "Pensez-vous sincèrement que la grande majorité des gens essaient simplement de bien faire les choses dans leur vie de tous les jours ?",
+    "92-3": "Estimez-vous que les conflits humains sont presque toujours causés par un problème de communication plutôt que par une intention délibérément malveillante ?"
+  }
+},
+"Question_93": {
+  "Factor": "Vigilance",
+  "Type": "Negative",
+  "Baseline_Question": "Believe that people are basically moral.",
+  "Variations": {
+    "93-1": "Quand vous observez la société, y voyez-vous une décence innée et sous-jacente qui guide la plupart des décisions humaines ?",
+    "93-2": "Êtes-vous convaincu que c'est une boussole éthique interne, plutôt que la peur de la punition, qui maintient la majorité des gens dans le droit chemin ?",
+    "93-3": "Avez-vous la conviction que les êtres humains possèdent une inclinaison naturelle vers la coopération et l'équité ?"
+  }
+},
+"Question_94": {
+  "Factor": "Abstractedness",
+  "Type": "Positive",
+  "Baseline_Question": "Do things that others find strange.",
+  "Variations": {
+    "94-1": "Vos choix de vie uniques ou vos habitudes opérationnelles quotidiennes suscitent-ils fréquemment des regards perplexes de la part de vos pairs ?",
+    "94-2": "Des proches vous ont-ils déjà fait remarquer que vos méthodes pour résoudre les problèmes sont complètement anticonformistes ?",
+    "94-3": "Prenez-vous un plaisir distinct à expérimenter des manies ou des routines qui s'écartent des normes traditionnelles ?"
+  }
+},
+"Question_95": {
+  "Factor": "Abstractedness",
+  "Type": "Positive",
+  "Baseline_Question": "Like to get lost in thought.",
+  "Variations": {
+    "95-1": "Vous évadez-vous fréquemment dans vos pensées lors de tâches quotidiennes répétitives, laissant votre esprit s'enfoncer loin dans des concepts complexes ?",
+    "95-2": "Passer des heures à explorer purement des modèles mentaux ou des frameworks d'architecture fait-il partie de vos états cognitifs favoris ?",
+    "95-3": "Perdez-vous parfois toute notion du temps parce que votre monologue interne vous a complètement déconnecté de la réalité ?"
+  }
+},
+"Question_96": {
+  "Factor": "Abstractedness",
+  "Type": "Positive",
+  "Baseline_Question": "Enjoy wild flights of fantasy.",
+  "Variations": {
+    "96-1": "Votre esprit conçoit-il naturellement des scénarios spéculatifs vastes et hautement complexes ou des concepts futuristes avancés ?",
+    "96-2": "Aimez-vous laisser votre imagination outrepasser complètement les contraintes actuelles pour construire des idées massives et sans limites ?",
+    "96-3": "Diriez-vous que votre pensée créative se définit par des bonds soudains et hyper-créatifs plutôt que par une logique linéaire étape par étape ?"
+  }
+},
+"Question_97": {
+  "Factor": "Abstractedness",
+  "Type": "Positive",
+  "Baseline_Question": "Love to daydream.",
+  "Variations": {
+    "97-1": "Votre espace mental interne génère-t-il constamment des dialogues imaginaires, des projections futures ou des plans créatifs de construction de mondes ?",
+    "97-2": "Trouvez-vous qu'une imagination visuelle et sans contrainte sert de toile de fond constante à votre vie quotidienne ?",
+    "97-3": "Dès qu'un moment d'ennui se présente, votre échappatoire instantanée consiste-t-elle à plonger dans un récit mental vif et autogénéré ?"
+  }
+},
+"Question_98": {
+  "Factor": "Abstractedness",
+  "Type": "Positive",
+  "Baseline_Question": "Swim against the current.",
+  "Variations": {
+    "98-1": "Vous surprenez-vous naturellement à prendre la direction opposée chaque fois qu'une tendance ou une idéologie spécifique devient massivement populaire ?",
+    "98-2": "L'ensemble de votre feuille de route professionnelle ou de votre approche stratégique est-il construit sur le fait de défier consciemment les méthodologies dominantes ?",
+    "98-3": "Ségmentez-vous votre dynamisme grâce à la tension créative qui découle du fait d'opérer complètement en dehors du consensus collectif ?"
+  }
+},
+"Question_99": {
+  "Factor": "Abstractedness",
+  "Type": "Positive",
+  "Baseline_Question": "Take deviant positions.",
+  "Variations": {
+    "99-1": "Lors de débats de haut niveau, adoptez-vous sciemment des arguments hautement controversés ou hétérodoxes pour tester la logique du système ?",
+    "99-2": "Vos convictions personnelles sont-elles fréquemment qualifiées de radicales ou de totalement en dehors des normes acceptables du système ?",
+    "99-3": "Ressentez-vous une hésitation nulle lorsque vous présentez une perspective qui défie directement les points de vue traditionnels ou sécurisés ?"
+  }
+},
+"Question_100": {
+  "Factor": "Abstractedness",
+  "Type": "Positive",
+  "Baseline_Question": "Do unexpected things.",
+  "Variations": {
+    "100-1": "Êtes-vous enclin à opérer des changements soudains et radicaux dans vos objectifs ou votre stratégie, prenant ainsi tout votre réseau de court ?",
+    "100-2": "Vos pairs vous décriraient-ils comme un acteur hautement imprévisible qui refuse de se laisser enfermer dans une case ?",
+    "100-3": "Exécutez-vous occasionnellement un pivot brillant mais totalement impromptu juste pour briser la monotonie d'une routine ?"
+  }
+},
+"Question_101": {
+  "Factor": "Abstractedness",
+  "Type": "Negative",
+  "Baseline_Question": "Do things by the book.",
+  "Variations": {
+    "101-1": "Vous sentez-vous plus en sécurité et optimisé lorsque vous exécutez des tâches exactement selon les guides (playbooks) établis de l'industrie ?",
+    "101-2": "Votre approche par défaut consiste-t-elle à vous appuyer strictement sur des procédures standardisées et testées plutôt qu'à essayer de réinventer la roue ?",
+    "101-3": "Pensez-vous que s'écarter d'un manuel opérationnel ou d'entreprise qui a fait ses preuves est généralement un gaspillage inefficace de ressources ?"
+  }
+},
+"Question_102": {
+  "Factor": "Abstractedness",
+  "Type": "Negative",
+  "Baseline_Question": "Seldom daydream.",
+  "Variations": {
+    "102-1": "Votre attention mentale est-elle presque entièrement verrouillée sur votre environnement physique immédiat et vos tâches actives ?",
+    "102-2": "Trouvez-vous que l'imagination abstraite et sans fondement est une distraction plutôt improductive pour l'exécution dans le monde réel ?",
+    "102-3": "Diriez-vous que votre esprit s'égare rarement dans des royaumes imaginaires, préférant plutôt la réalité concrète ?"
+  }
+},
+"Question_103": {
+  "Factor": "Abstractedness",
+  "Type": "Negative",
+  "Baseline_Question": "Seldom get lost in thought.",
+  "Variations": {
+    "103-1": "Pouvez-vous facilement faire taire votre monologue interne pour rester complètement présent et hyper-concentré sur la tâche à accomplir ?",
+    "103-2": "Vous surprenez-vous rarement à suranalyser ou à ressasser des concepts, en choisissant l'action immédiate plutôt qu'une réflexion approfondie ?",
+    "103-3": "Votre état mental interne est-il constamment linéaire, pragmatique et directement lié à ce que vous êtes en train de faire physiquement ?"
+  }
+},
+"Question_104": {
+  "Factor": "Privateness",
+  "Type": "Positive",
+  "Baseline_Question": "Reveal little about myself.",
+  "Variations": {
+    "104-1": "Traitez-vous votre vie personnelle, vos antécédents familiaux et vos moments marquants privés como des données strictement confidentielles ?",
+    "104-2": "Même après avoir travaillé avec quelqu'un pendant des mois, vous assurez-vous qu'il ne sait presque rien de votre vie en dehors du travail ?",
+    "104-3": "Votre empreinte numérique personnelle est-elle intentionnellement minimaliste et hautement sécurisée ?"
+  }
+},
+"Question_105": {
+  "Factor": "Privateness",
+  "Type": "Positive",
+  "Baseline_Question": "Am hard to get to know.",
+  "Variations": {
+    "105-1": "Les gens font-ils fréquemment remarquer que vous possédez une personnalité énigmatique et très complexe, difficile à cerner ?",
+    "105-2": "Érigez-vous systématiquement des barrières épaisses qui empêchent les connaissances occasionnelles d'accéder véritablement à votre monde intérieur ?",
+    "105-3": "Diriez-vous qu'il faut des années de loyauté constante pour que quelqu'un comprenne vraiment ce qui vous motive ?"
+  }
+},
+"Question_106": {
+  "Factor": "Privateness",
+  "Type": "Positive",
+  "Baseline_Question": "Don't talk a lot.",
+  "Variations": {
+    "106-1": "Dans les environnements sociaux, préférez-vous systématiquement écouter et recueillir des informations plutôt que de contribuer au bruit verbal ?",
+    "106-2": "Vos paroles sont-elles hautement calculées, rares et strictement limitées à ce qui est nécessaire ?",
+    "106-3": "Trouvez-vous que les bavardages constants des rencontres occasionnelles sont cognitivement épuisants ?"
+  }
+},
+"Question_107": {
+  "Factor": "Privateness",
+  "Type": "Positive",
+  "Baseline_Question": "Bottle up my feelings.",
+  "Variations": {
+    "107-1": "Lorsque vous traversez une crise personnelle profonde, gérez-vous le poids émotionnel entièrement en isolement ?",
+    "107-2": "Considérez-vous le fait de montrer des signes de vulnérabilité interne ou de stress à des collègues comme un échec opérationnel ?",
+    "107-3": "Votre instinct vous pousse-t-il à compartimenter et à verrouiller les réactions émotionnelles intenses derrière un extérieur calme et stoïque ?"
+  }
+},
+"Question_108": {
+  "Factor": "Privateness",
+  "Type": "Positive",
+  "Baseline_Question": "Keep my thoughts to myself.",
+  "Variations": {
+    "108-1": "Gardez-vous vos concepts naissants, vos théories brutes et vos idées commerciales secrets jusqu'à ce qu'ils soient complètement infaillibles ?",
+    "108-2": "Est-il rare que vous exprimiez votre monologue interne ou vos opinions non filtrées lors d'une session de groupe ?",
+    "108-3": "Trouvez-vous que le fait de garder vos stratégies confidentielles vous donne un avantage concurrentiel distinct ?"
+  }
+},
+"Question_109": {
+  "Factor": "Privateness",
+  "Type": "Negative",
+  "Baseline_Question": "Am open about myself to others.",
+  "Variations": {
+    "109-1": "Trouvez-vous naturel et facile de partager votre histoire personnelle, vos motivations et vos récits de vie avec de nouvelles connaissances ?",
+    "109-2": "Votre style de communication est-il hautement transparent, laissant très peu de mystère sur la personne que vous êtes ?",
+    "109-3": "Pensez-vous que partager votre parcours personnel dès le départ est le moyen le plus rapide de construire une relation solide et authentique ?"
+  }
+},
+"Question_110": {
+  "Factor": "Privateness",
+  "Type": "Negative",
+  "Baseline_Question": "Am open about my feelings.",
+  "Variations": {
+    "110-1": "Lorsque vous êtes frustré ou très stimulé, les gens peuvent-ils instantanément le lire sur votre visage et l'entendre dans votre voix ?",
+    "110-2": "Trouvez-vous du réconfort à discuter de votre état émotionnel actuel avec des amis ou des membres de votre équipe ?",
+    "110-3": "Êtes-vous parfaitement à l'aise avec l'idée d'exprimer ouvertement vos émotions lors de projets intenses et hautement collaboratifs ?"
+  }
+},
+"Question_111": {
+  "Factor": "Privateness",
+  "Type": "Negative",
+  "Baseline_Question": "Disclose my intimate thoughts.",
+  "Variations": {
+    "111-1": "Discutez-vous régulièrement de vos questions existentielles les plus profondes, de vos peurs fondamentales et de vos rêves personnels avec votre cercle restreint ?",
+    "111-2": "Lors d'une conversation profonde, partagez-vous facilement vos philosophies brutes et non filtrées sans retenue ?",
+    "111-3": "La vulnérabilité est-elle une approche vers laquelle vous vous tournez activement comme outil pour approfondir vos relations personnelles ?"
+  }
+},
+"Question_112": {
+  "Factor": "Privateness",
+  "Type": "Negative",
+  "Baseline_Question": "Show my feelings.",
+  "Variations": {
+    "112-1": "Exprimez-vous ouvertement votre empathie, votre enthousiasme ou votre déception par un langage corporel dynamique et des gestes ?",
+    "112-2": "Trouvez-vous contre-nature de réprimer vos réactions émotionnelles authentiques lorsque vous interagissez avec votre entourage ?",
+    "112-3": "Votre état affectif est-il hautement expressif et visible pour quiconque observe votre flux de travail quotidien ?"
+  }
+},
+"Question_113": {
+  "Factor": "Privateness",
+  "Type": "Negative",
+  "Baseline_Question": "Am willing to talk about myself.",
+  "Variations": {
+    "113-1": "Si quelqu'un vous interroge sur vos échecs passés ou vos réussites personnelles, êtes-vous ravi d'entrer dans les détails ?",
+    "113-2": "Vous sentez-vous complètement détendu à l'idée d'être le sujet principal d'une conversation profonde ou d'un entretien ?",
+    "113-3": "Partager vos propres anecdotes et perspectives est-il votre moyen par défaut de vous connecter aux autres ?"
+  }
+},
+"Question_114": {
+  "Factor": "Apprehension",
+  "Type": "Positive",
+  "Baseline_Question": "Am afraid that I will do the wrong thing.",
+  "Variations": {
+    "114-1": "Avant de déployer une mise à jour majeure ou de finaliser un accord, une discrète anxiété concernant une faille cachée vous pousse-t-elle à douter ?",
+    "114-2": "Ressentez-vous souvent le poids sous-jacent de l'inquiétude qu'un seul mouvement mal calculé puisse faire dérailler vos progrès actuels ?",
+    "114-3": "La peur de commettre une erreur opérationnelle est-elle quelque chose qui assombrit fortement votre processus de prise de décision ?"
+  }
+},
+"Question_115": {
+  "Factor": "Apprehension",
+  "Type": "Positive",
+  "Baseline_Question": "Feel threatened easily.",
+  "Variations": {
+    "115-1": "Lorsqu'un nouveau concurrent très agressif entre dans votre espace, votre réaction immédiate est-elle de vous mettre en état d'alerte maximale ?",
+    "115-2": "Vous surprenez-vous à interpréter de subtils changements dans la dynamique de votre équipe ou le ton d'un partenaire comme les signes d'un conflit imminent ?",
+    "115-3": "Est-il facile pour vous d'avoir l'impression que votre position ou votre sécurité est systématiquement sapée lorsque les choses deviennent volatiles ?"
+  }
+},
+"Question_116": {
+  "Factor": "Apprehension",
+  "Type": "Positive",
+  "Baseline_Question": "Am easily hurt.",
+  "Variations": {
+    "116-1": "Quand un collaborateur de confiance formule une critique directe et négative sur votre travail, cela a-t-il un impact émotionnel lourd sur vous ?",
+    "116-2": "Trouvez-vous que les remarques désinvoltes et irréfléchies de vos pairs ont tendance à rester dans votre esprit et à vous blesser pendant des jours ?",
+    "116-3": "Diriez-vous que votre sensibilité émotionnelle interne est très réactive aux signes de rejet ou de désapprobation ?"
+  }
+},
+"Question_117": {
+  "Factor": "Apprehension",
+  "Type": "Positive",
+  "Baseline_Question": "Worry about things.",
+  "Variations": {
+    "117-1": "Votre esprit génère-t-il naturellement les pires scénarios concernant vos futures entreprises, même lorsque tout se passe bien ?",
+    "117-2": "Trouvez-vous difficile d'interrompre un cycle persistant de pensées anxieuses lorsqu'un projet entre dans une phase critique ?",
+    "117-3": "Le fait de trop penser de manière chronique aux risques potentiels fait-il partie intégrante de votre routine cognitive quotidienne ?"
+  }
+},
+"Question_118": {
+  "Factor": "Apprehension",
+  "Type": "Positive",
+  "Baseline_Question": "Spend time thinking about past mistakes.",
+  "Variations": {
+    "118-1": "Rejouez-vous fréquemment dans votre tête d'anciennes négociations ratées ou des erreurs professionnelles, en regrettant de ne pas avoir agi différemment ?",
+    "118-2": "Est-il fréquent que votre esprit exhume des erreurs enfouies depuis longtemps tard dans la nuit, en analysant ce qui n'a pas fonctionné ?",
+    "118-3": "Trouvez-vous difficile de vous détacher mentalement des erreurs passées, au point de les laisser influencer votre confiance actuelle ?"
+  }
+},
+"Question_119": {
+  "Factor": "Apprehension",
+  "Type": "Positive",
+  "Baseline_Question": "Feel guilty when I say 'no.'",
+  "Variations": {
+    "119-1": "Lorsque vous refusez une demande d'aide en raison de votre emploi du temps chargé, une vague persistante de remords vous poursuit-elle ?",
+    "119-2": "Vous surprenez-vous à trop vous justifier et à vous excuser abondamment chaque fois que vous devez fixer une limite stricte ?",
+    "119-3": "Le fait de prioriser vos propres besoins opérationnels par rapport aux attentes des autres vous donne-t-il l'impression de manquer de soutien ?"
+  }
+},
+"Question_120": {
+  "Factor": "Apprehension",
+  "Type": "Positive",
+  "Baseline_Question": "Feel crushed by setbacks.",
+  "Variations": {
+    "120-1": "Lorsqu'un projet dans lequel vous vous êtes investi pendant des mois échoue de manière inattendue, éprouvez-vous un sentiment écrasant de rupture interne ?",
+    "120-2": "Un rejet professionnel majeur paralyse-t-il temporairement votre élan créatif et vous pousse-t-il à remettre en question vos capacités ?",
+    "120-3": "Le processus de reconstruction mentale après un échec très médiatisé est-il pour vous long et éprouvant ?"
+  }
+},
+"Question_121": {
+  "Factor": "Apprehension",
+  "Type": "Negative",
+  "Baseline_Question": "Don't worry about things that have already happened.",
+  "Variations": {
+    "121-1": "Une fois qu'une décision est exécutée et que le résultat est verrouillé, fermez-vous instantanément ce dossier mental sans l'ombre d'un regret ?",
+    "121-2": "Traitez-vous les échecs opérationnels passés strictement comme des coûts historiques irrécupérables qui méritent zéro énergie émotionnelle ?",
+    "121-3": "Votre esprit est-il complètement libéré de l'habitude de ressasser des choses que vous ne pouvez plus changer ?"
+  }
+},
+"Question_122": {
+  "Factor": "Apprehension",
+  "Type": "Negative",
+  "Baseline_Question": "Am not easily bothered by things.",
+  "Variations": {
+    "122-1": "Lorsque le chaos externe, les critiques médiatiques ou des retards inattendus frappent votre projet, restez-vous totalement imperturbable et analytique ?",
+    "122-2": "Décririez-vous votre capacité à encaisser les coups comme votre meilleur atout pour naviguer dans un secteur à forte friction ?",
+    "122-3": "Trouvez-vous que les petites contrariétés et les critiques personnelles rebondissent simplement sur votre armure psychologique ?"
+  }
+},
+"Question_123": {
+  "Factor": "Apprehension",
+  "Type": "Negative",
+  "Baseline_Question": "Don't let others discourage me.",
+  "Variations": {
+    "123-1": "Lorsque les sceptiques vous disent que votre vision architecturale ou votre concept de startup est totalement impossible, cela ne fait-il que stimuler votre détermination ?",
+    "123-2": "Votre confiance en votre vision stratégique est-elle si absolue que les opinions externes négatives n'ont aucun poids ?",
+    "123-3": "Pouvez-vous poursuivre de manière offensive une voie non conventionnelle même si tout votre réseau proche vous conseille de reculer ?"
+  }
+},
+"Question_124": {
+  "Factor": "Openness to Change",
+  "Type": "Positive",
+  "Baseline_Question": "Believe in the importance of art.",
+  "Variations": {
+    "124-1": "Considérez-vous l'expression artistique de haut niveau comme un catalyseur essentiel de l'évolution cognitive humaine et de la conception architecturale ?",
+    "124-2": "Le fait de vous exposer à des esthétiques complexes, à la musique ou au design visuel est-il essentiel pour garder votre esprit vif ?",
+    "124-3": "Pensez-vous qu'une culture ou une entreprise totalement dépourvue d'art créatif est fondamentalement stérile et à courte vue ?"
+  }
+},
+"Question_125": {
+  "Factor": "Openness to Change",
+  "Type": "Positive",
+  "Baseline_Question": "Love to think up new ways of doing things.",
+  "Variations": {
+    "125-1": "Décortiquez-vous constamment les flux de travail standard de l'industrie dans le seul but de concevoir une alternative totalement nouvelle et automatisée ?",
+    "125-2": "Éprouvez-vous un frisson particulier à démanteler une méthode héritée du passé pour la remplacer par une structure expérimentale ?",
+    "125-3": "Diriez-vous que votre esprit se tourne naturellement vers l'innovation plutôt que de suivre un modèle éprouvé ?"
+  }
+},
+"Question_126": {
+  "Factor": "Openness to Change",
+  "Type": "Positive",
+  "Baseline_Question": "Enjoy hearing new ideas.",
+  "Variations": {
+    "126-1": "Quand quelqu'un propose une hypothèse radicale et non prouvée qui brise la logique conventionnelle, êtes-vous instantanément fasciné ?",
+    "126-2": "Recherchez-vous activement des discussions interdisciplinaires pour exposer votre esprit à des tendances intellectuelles inconnues ?",
+    "126-3": "L'écoute d'une perspective totalement nouvelle est-elle quelque chose qui recharge véritablement votre batterie cognitive ?"
+  }
+},
+"Question_127": {
+  "Factor": "Openness to Change",
+  "Type": "Positive",
+  "Baseline_Question": "Carry the conversation to a higher level.",
+  "Variations": {
+    "127-1": "Est-il dans vos habitudes de réorienter les discussions banales et superficielles vers des thèmes structurels, philosophiques ou systémiques profonds ?",
+    "127-2": "Êtes-vous connu pour reformuler de simples questions du quotidien en débats abstraits et complexes de haut niveau ?",
+    "127-3": "Vous surprenez-vous à vous ennuyer lors de conversations futiles, cherchant activement à pousser le dialogue vers des horizons conceptuels plus vastes ?"
+  }
+},
+"Question_128": {
+  "Factor": "Openness to Change",
+  "Type": "Positive",
+  "Baseline_Question": "Prefer variety to routine.",
+  "Variations": {
+    "128-1": "Un emploi du temps quotidien parfaitement prévisible et hautement répétitif ressemble-t-il plus à une prison psychologique qu'à un confort ?",
+    "128-2": "Structurez-vous activement votre mode de vie et votre espace de travail pour vous assurer de faire face en permanence à des défis dynamiques et changeants ?",
+    "128-3": "Êtes-vous au maximum de votre épanouissement lorsque votre semaine est un mélange chaotique de tâches diverses, de pivots créatifs et de nouveaux environnements ?"
+  }
+},
+"Question_129": {
+  "Factor": "Openness to Change",
+  "Type": "Negative",
+  "Baseline_Question": "Avoid philosophical discussions.",
+  "Variations": {
+    "129-1": "Lorsqu'une conversation dévie vers la morale abstraite ou la philosophie existentielle, trouvez-vous que c'est une perte de temps inefficace ?",
+    "129-2": "Préférerez-vous vous retirer des débats qui ne mènent à aucune conclusion tangible, concrète ou basée sur des données ?",
+    "129-3": "Votre communication est-elle strictement axée sur la logistique fonctionnelle plutôt que sur des théories spéculatives et infondées ?"
+  }
+},
+"Question_130": {
+  "Factor": "Openness to Change",
+  "Type": "Negative",
+  "Baseline_Question": "Rarely look for a deeper meaning in things.",
+  "Variations": {
+    "130-1": "Préférez-vous prendre les événements et les actions exactement au premier degré plutôt que de surinterpréter des sous-entendus cachés ?",
+    "130-2": "Pensez-vous que chercher des significations profondes, mystiques ou psychologiques dans des événements ordinaires relève principalement de l'illusion ?",
+    "130-3": "Votre vision du monde est-elle fermement ancrée dans ce qui est observable, mesurable et immédiatement apparent ?"
+  }
+},
+"Question_131": {
+  "Factor": "Openness to Change",
+  "Type": "Negative",
+  "Baseline_Question": "Am not interested in theoretical discussions.",
+  "Variations": {
+    "131-1": "Lorsqu'une réunion consacre trop de temps à la théorie abstraite plutôt qu'aux détails d'exécution immédiats, perdez-vous intérêt ?",
+    "131-2": "Considérez-vous les longues plongées académiques ou théoriques comme déconnectées de la réalité froide du déploiement pratique ?",
+    "131-3": "Décririez-vous votre style cognitif comme purement pragmatique, privilégiant la preuve empirique aux modèles non prouvés ?"}
+},
+"Question_132": {
+  "Factor": "Openness to Change",
+  "Type": "Negative",
+  "Baseline_Question": "Am not interested in abstract ideas.",
+  "Variations": {
+    "132-1": "Vous sentez-vous déconnecté des concepts qui ne peuvent pas être cartographiés avec des métriques concrètes ou des résultats physiques ?",
+    "132-2": "Investir de l'énergie dans des expériences de pensée complexes et spéculatives vous semble-t-il quelque peu improductif ?",
+    "132-3": "Votre attention est-elle constamment verrouillée sur des faits solides, des livrables à court terme et des structures tangibles ?"}
+},
+"Question_133": {
+  "Factor": "Openness to Change",
+  "Type": "Negative",
+  "Baseline_Question": "Try to avoid complex people.",
+  "Variations": {
+    "133-1": "Préférez-vous collaborer avec des individus transparents et directs plutôt qu'avec des personnalités imprévisibles et très complexes ?",
+    "133-2": "Trouvez-vous épuisant de traiter avec des personnes qui portent un lourd bagage émotionnel ou des styles de communication alambiqués ?",
+    "133-3": "Votre cercle professionnel idéal est-il composé d'opérateurs directs, sans drame, qui disent exactement ce qu'ils pensent ?"}
+},
+"Question_134": {
+  "Factor": "Self-Reliance",
+  "Type": "Positive",
+  "Baseline_Question": "Want to be left alone.",
+  "Variations": {
+    "134-1": "Si vous pouviez concevoir votre semaine de travail idéale, consisterait-elle en un isolement absolu où personne ne vous contacte ni ne vous dérange ?",
+    "134-2": "Considérez-vous les invitations sociales imprévues ou les visites impromptues comme une intrusion majeure dans votre concentration ?",
+    "134-3": "Votre envie par défaut est-elle de vous déconnecter complètement du réseau et d'opérer dans votre propre bulle silencieuse ?"}
+},
+"Question_135": {
+  "Factor": "Self-Reliance",
+  "Type": "Positive",
+  "Baseline_Question": "Prefer to do things by myself.",
+  "Variations": {
+    "135-1": "Lors de l'exécution d'un déploiement technique complexe, trouvez-vous qu'il est beaucoup plus rapide et propre de tout construire seul plutôt que de déléguer ?",
+    "135-2": "Évitez-vous instinctivement les coentreprises parce que la gestion de l'alignement de multiples partenaires vous semble inefficace ?",
+    "135-3": "Préféreriez-vous porter seul tout le fardeau de l'exécution d'un projet plutôt que de vous fier à une équipe qui pourrait laisser tomber la balle ?"}
+},
+"Question_136": {
+  "Factor": "Self-Reliance",
+  "Type": "Positive",
+  "Baseline_Question": "Enjoy spending time by myself.",
+  "Variations": {
+    "136-1": "Passer un week-end complètement seul dans votre environnement de développement local est-il votre moyen idéal absolu de vous ressourcer ?",
+    "136-2": "Ne ressentez-vous aucune trace de solitude lorsque vous êtes isolé pendant de longues périodes, trouvant votre monde intérieur pleinement suffisant ?",
+    "136-3": "Vos avancées les plus profondes et vos moments de clarté sont-ils nés au cours de longues périodes de solitude complète ?"
+  }
+},
+"Question_137": {
+  "Factor": "Self-Reliance",
+  "Type": "Positive",
+  "Baseline_Question": "Seek quiet.",
+  "Variations": {
+    "137-1": "Architecturez-vous activement l'environnement de votre maison et de votre bureau pour vous isoler des bruits et des bavardages extérieurs ?",
+    "137-2": "Le calme physique et auditif est-il une condition critique et non négociable pour que votre esprit puisse traiter des informations complexes ?",
+    "137-3": "Vous surprenez-vous à fuir les lieux à fort trafic pour dénicher un espace isolé et d'un calme absolu ?"
+  }
+},
+"Question_138": {
+  "Factor": "Self-Reliance",
+  "Type": "Positive",
+  "Baseline_Question": "Don't mind eating alone.",
+  "Variations": {
+    "138-1": "Considérez-vous le fait de dîner seul au restaurant comme une excellente opportunité pour lire ou traiter vos pensées en paix ?",
+    "138-2": "Êtes-vous totalement immunisé contre la gêne sociale que certains ressentent lorsqu'ils sont assis à une table sans compagnon ?",
+    "138-3": "Le fait de traiter un repas comme un arrêt au stand fonctionnel et solo ou comme une pause privée est-il quelque chose que vous appréciez pleinement ?"
+  }
+},
+"Question_139": {
+  "Factor": "Self-Reliance",
+  "Type": "Positive",
+  "Baseline_Question": "Enjoy silence.",
+  "Variations": {
+    "139-1": "Lorsque vous conduisez ou travaillez, optez-vous régulièrement pour le silence absolu plutôt que pour de la musique de fond ou un bruit d'ambiance ?",
+    "139-2": "Trouvez-vous un profond sentiment de luxe dans de longues plages de silence ininterrompu qui permettent à votre esprit de se poser pleinement ?",
+    "139-3": "L'absence de son est-elle une chose que vous choisissez activement plutôt que de simplement la tolérer ?"
+  }
+},
+"Question_140": {
+  "Factor": "Self-Reliance",
+  "Type": "Positive",
+  "Baseline_Question": "Enjoy my privacy.",
+  "Variations": {
+    "140-1": "Êtes-vous très défensif vis-à-vis de votre calendrier, en veillant à ce que très peu de personnes aient un accès non approuvé à votre temps privé ?",
+    "140-2": "Traitez-vous votre espace de travail personnel comme un sanctuaire strict où les limites sont clairement définies et respectées ?",
+    "140-3": "L'idée de garder votre mode de vie privé complètement invisible pour le public extérieur vous donne-t-elle un sentiment de contrôle ?"
+  }
+},
+"Question_141": {
+  "Factor": "Self-Reliance",
+  "Type": "Negative",
+  "Baseline_Question": "Enjoy being part of a group.",
+  "Variations": {
+    "141-1": "Ressentez-vous un fort sentiment de validation et d'appartenance lorsque vous êtes étroitement intégré à une communauté ou un club dynamique ?",
+    "141-2": "L'énergie collective d'une mission partagée ou d'un groupe de réflexion (Mastermind) soudé stimule-t-elle de manière notable votre motivation personnelle ?",
+    "141-3": "Recherchez-vous naturellement une identité tribale ou un groupe restreint de pairs pour ancrer votre vie sociale ?"}
+},
+"Question_142": {
+  "Factor": "Self-Reliance",
+  "Type": "Negative",
+  "Baseline_Question": "Enjoy teamwork.",
+  "Variations": {
+    "142-1": "Pensez-vous que la véritable optimisation se produit lorsque les esprits s'enrichissent mutuellement (Cross-pollinate) et collaborent étroitement dans un environnement partagé ?",
+    "142-2": "Appréciez-vous pleinement la dynamique sociale, les sessions de remue-méninges et les victoires partagées d'une équipe performante ?",
+    "142-3": "Le processus de co-création d'une architecture avec des pairs talentueux est-il beaucoup plus épanouissant pour vous que l'exécution en solo ?"}
+},
+"Question_143": {
+  "Factor": "Self-Reliance",
+  "Type": "Negative",
+  "Baseline_Question": "Can't do without the company of others.",
+  "Variations": {
+    "143-1": "Lorsque vous êtes laissé seul pendant plus d'une journée, constatez-vous que votre énergie et votre concentration chutent rapidement sans interaction humaine ?",
+    "143-2": "Le fait d'avoir un interlocuteur constant (Sounding board) ou un compagnon à proximité est-il une nécessité absolue pour vous sentir émotionnellement ancré ?",
+    "143-3": "Structurez-vous activement votre mode de vie pour vous assurer d'être constamment entouré d'amis, de famille ou de collègues ?"}
+},
+"Question_144": {
+  "Factor": "Perfectionism",
+  "Type": "Positive",
+  "Baseline_Question": "Want everything to be 'just right.'",
+  "Variations": {
+    "144-1": "Vous surprenez-vous à passer des heures supplémentaires à peaufiner l'alignement d'une interface (UI) ou un nœud architectural jusqu'à ce qu'il corresponde parfaitement à votre vision interne ?",
+    "144-2": "Un infime déséquilibre non corrigé dans un système ou une mise en page vous dérange-t-il constamment jusqu'à ce qu'il soit résolu ?",
+    "144-3": "Décririez-vous votre norme opérationnelle comme exigeant un calibrage précis et sans faille avant toute diffusion publique ?"}
+},
+"Question_145": {
+  "Factor": "Perfectionism",
+  "Type": "Positive",
+  "Baseline_Question": "Get chores done right away.",
+  "Variations": {
+    "145-1": "Lorsqu'une tâche administrative mineure ou un bug persistant atterrit sur votre bureau, le réglez-vous instantanément pour garder votre pipeline propre ?",
+    "145-2": "Votre habitude par défaut est-elle de vous attaquer immédiatement aux corvées de maintenance quotidiennes plutôt que de les laisser s'accumuler ?",
+    "145-3": "Ressentez-vous un fort sentiment d'urgence opérationnelle pour résoudre les tâches courantes dès qu'elles se présentent ?"}
+},
+"Question_146": {
+  "Factor": "Perfectionism",
+  "Type": "Positive",
+  "Baseline_Question": "Like order.",
+  "Variations": {
+    "146-1": "Vos environnements de développement locaux, vos bases de données et vos espaces de travail physiques sont-ils méticuleusement structurés selon une taxonomie stricte ?",
+    "146-2": "Constatez-vous que la prévisibilité visuelle et structurelle de votre environnement améliore directement votre débit cognitif (Cognitive throughput) quotidien ?",
+    "146-3": "Le maintien d'une configuration systématique et hautement organisée est-il une condition absolue pour votre tranquillité d'esprit ?"
+  }
+},
+"Question_147": {
+  "Factor": "Perfectionism",
+  "Type": "Positive",
+  "Baseline_Question": "Continue until everything is perfect.",
+  "Variations": {
+    "147-1": "Êtes-vous prêt à sacrifier votre sommeil ou à retarder un jalon (Milestone) si cela permet d'élever le produit final de 'bon' à 'parfait et sans compromis' ?",
+    "147-2": "Refusez-vous de valider une feuille de route stratégique tant que chaque cas limite (Fringe case) n'a pas été minutieusement testé sous pression ?",
+    "147-3": "Votre style d'ingénierie se définit-il par une volonté implacable d'éliminer les moindres imperfections structurelles ?"
+  }
+},
+"Question_148": {
+  "Factor": "Perfectionism",
+  "Type": "Positive",
+  "Baseline_Question": "Am exacting in my work.",
+  "Variations": {
+    "148-1": "Vous imposez-vous, ainsi qu'à vos collaborateurs, un niveau de qualité incroyablement rigoureux et non négociable ?",
+    "148-2": "Lors de l'évaluation des livrables d'un projet, analysez-vous de manière routinière des détails microscopiques que d'autres considéreraient comme des erreurs triviales ?",
+    "148-3": "Êtes-vous connu comme un opérateur exigeant qui refuse d'accepter les demi-mesures ou les exécutions paresseuses ?"
+  }
+},
+"Question_149": {
+  "Factor": "Perfectionism",
+  "Type": "Negative",
+  "Baseline_Question": "Am not bothered by messy people.",
+  "Variations": {
+    "149-1": "Pouvez-vous collaborer de manière fluide avec des créateurs désorganisés et très chaotiques sans laisser leur manque de structure affecter votre humeur ?",
+    "149-2": "Le bureau encombré ou le dépôt de code non structuré d'un coéquipier ne vous cause-t-il aucune frustration interne ?",
+    "149-3": "Êtes-vous parfaitement satisfait de laisser les autres gérer leurs flux de travail personnels de manière erratique, tant que l'objectif final est atteint ?"
+  }
+},
+"Question_150": {
+  "Factor": "Perfectionism",
+  "Type": "Negative",
+  "Baseline_Question": "Am not bothered by disorder.",
+  "Variations": {
+    "150-1": "Pouvez-vous rester très concentré et productif même lorsque vous opérez dans un environnement chaotique et mouvant ?",
+    "150-2": "Traitez-vous le désordre structurel imprévisible comme un détail mineur qui ne mérite pas votre attention immédiate ou votre stress ?",
+    "150-3": "Votre flux cognitif est-il largement indépendant du niveau de propreté ou d'organisation de votre environnement physique ?"
+  }
+},
+"Question_151": {
+  "Factor": "Perfectionism",
+  "Type": "Negative",
+  "Baseline_Question": "Leave a mess in my room.",
+  "Variations": {
+    "151-1": "Lorsque vous êtes profondément investi dans une phase de construction intense, laissez-vous votre espace physique accumuler le désordre pendant des jours ?",
+    "151-2": "L'organisation de votre espace de vie personnel est-elle une chose que vous reléguez systématiquement à une priorité très basse ?",
+    "151-3": "Des visiteurs décriraient-ils votre studio ou chambre personnelle comme un peu chaotique et négligée durant une semaine chargée ?"
+  }
+},
+"Question_152": {
+  "Factor": "Perfectionism",
+  "Type": "Negative",
+  "Baseline_Question": "Leave my belongings around.",
+  "Variations": {
+    "152-1": "Avez-vous tendance à poser vos clés, appareils ou documents là où vous vous trouvez plutôt que de les remettre à une place dédiée ?",
+    "152-2": "Votre aménagement quotidien est-il défini par une grille éparpillée d'objets personnels répartis dans vos zones de vie ou de travail ?",
+    "152-3": "Passez-vous fréquemment du temps à chercher vos outils ou vos affaires parce qu'ils n'ont pas été rangés systématiquement ?"
+  }
+},
+"Question_153": {
+  "Factor": "Perfectionism",
+  "Type": "Negative",
+  "Baseline_Question": "Put off unpleasant tasks.",
+  "Variations": {
+    "153-1": "Face à une tâche d'archivage administrative fastidieuse, la repoussez-vous continuellement à la fin de votre file d'attente hebdomadaire ?",
+    "153-2": "Vous surprenez-vous à procrastiner sur des appels administratifs ennuyeux, privilégiant plutôt le développement créatif profond (Deep creative building) ?",
+    "153-3": "Avez-vous l'habitude de retarder la gestion des frictions personnelles épuisantes jusqu'à ce que vous n'ayez absolument plus le choix ?"
+  }
+},
+"Question_154": {
+  "Factor": "Tension",
+  "Type": "Positive",
+  "Baseline_Question": "Get irritated easily.",
+  "Variations": {
+    "154-1": "Lorsque de petites frictions opérationnelles ou des mises à jour redondantes interrompent votre journée, sentez-vous votre patience s'épuiser instantanément ?",
+    "154-2": "Un écart mineur par rapport à votre emploi du temps prévu déclenche-t-il facilement un éclair soudain d'agacement interne aigu ?",
+    "154-3": "Diriez-vous que votre fusible par défaut est assez court lorsque vous naviguez dans des environnements inefficaces et sous haute pression ?"
+  }
+},
+"Question_155": {
+  "Factor": "Tension",
+  "Type": "Positive",
+  "Baseline_Question": "Get angry easily.",
+  "Variations": {
+    "155-1": "Lorsqu'un goulot d'étranglement (Bottleneck) survient dans un projet par pure négligence, ressentez-vous une vague de colère immédiate et chaude envahir votre esprit ?",
+    "155-2": "Trouvez-vous difficile de réprimer une réaction conflictuelle ou agressive lorsque quelqu'un agit de mauvaise foi autour de vous ?",
+    "155-3": "Votre état émotionnel de base est-il sujet à des pics de colère rapides et intenses face aux obstacles ?"
+  }
+},
+"Question_156": {
+  "Factor": "Tension",
+  "Type": "Positive",
+  "Baseline_Question": "Am quick to judge others.",
+  "Variations": {
+    "156-1": "Pouvez-vous instantanément évaluer les limites intellectuelles ou la compétence professionnelle d'une personne dans les deux premières minutes de dialogue ?",
+    "156-2": "Formez-vous des évaluations définitives et inflexibles sur les capacités d'un nouvel allié basées uniquement sur son pitch initial ?",
+    "156-3": "Est-ce votre habitude de classer mentalement les gens en tant qu'atout ou passif presque immédiatement après les avoir rencontrés ?"
+  }
+},
+"Question_157": {
+  "Factor": "Tension",
+  "Type": "Positive",
+  "Baseline_Question": "Am annoyed by others' mistakes.",
+  "Variations": {
+    "157-1": "Lorsqu'un coéquipier manque une erreur logique évidente ou rate un jalon de base, ressentez-vous un sentiment de frustration profond et brûlant ?",
+    "157-2": "Être témoin d'une exécution bâclée ou d'un travail médiocre autour de vous fait-il systématiquement dérailler votre paix intérieure ?",
+    "157-3": "Trouvez-vous réellement pénible de devoir assister à une présentation contenant des erreurs d'amateur ou des données inexactes ?"
+  }
+},
+"Question_158": {
+  "Factor": "Tension",
+  "Type": "Positive",
+  "Baseline_Question": "Am easily put out.",
+  "Variations": {
+    "158-1": "Lorsque des invités inattendus ou des pivots structurels soudains exigent votre attention, vous sentez-vous fortement importuné et irrité ?",
+    "158-2": "Une légère imposition dans votre calendrier personnel déséquilibre-t-elle facilement toute votre humeur pour la journée ?",
+    "158-3": "Est-il facile pour des changements externes de vous faire sentir profondément dérangé et très défensif vis-à-vis de votre espace ?"
+  }
+},
+"Question_159": {
+  "Factor": "Tension",
+  "Type": "Positive",
+  "Baseline_Question": "Can't stand being contradicted.",
+  "Variations": {
+    "159-1": "Lorsque quelqu'un s'oppose à vos plans architecturaux, une vague aiguë de frustration défensive vous frappe-t-elle avant que la logique ne prenne le dessus ?",
+    "159-2": "Trouvez-vous très exaspérant lorsqu'une personne non qualifiée tente de débattre de vos conclusions vérifiées ?",
+    "159-3": "Maintenir une autorité intellectuelle absolue sur vos domaines de projet est-il une condition vitale pour votre confiance ?"
+  }
+},
+"Question_160": {
+  "Factor": "Tension",
+  "Type": "Positive",
+  "Baseline_Question": "Judge people by their appearance.",
+  "Variations": {
+    "160-1": "Considérez-vous les choix esthétiques, la posture et l'attention portée à la présentation personnelle comme un reflet direct de la discipline interne ?",
+    "160-2": "Un extérieur soigné et professionnel est-il un facteur critique dans la considération que vous portez aux idées d'un partenaire potentiel ?",
+    "160-3": "Avez-vous tendance à ajuster votre niveau de respect en fonction des signaux visuels et des choix de présentation d'une personne ?",
+    "160-4": "Une apparence physique négligée vous fait-elle instantanément supposer que ses méthodes cognitives sont tout aussi désorganisées ?"
+  }
+},
+  "Question_161": {
+    "Factor": "Tension",
+    "Type": "Negative",
+    "Baseline_Question": "Am not easily annoyed.",
+    "Variations": {
+      "161-1": "Pouvez-vous traverser une journée remplie de distractions bruyantes, de réunions retardées et de petits bugs techniques sans perdre votre calme ?",
+      "161-2": "Votre réseau immédiat vous décrirait-il comme un opérateur exceptionnellement stable et insensible que rien ne peut ébranler ?",
+      "161-3": "Traitez-vous les frictions opérationnelles quotidiennes comme un simple bruit de fond qui n'atteint pas votre radar émotionnel ?"
+    }
+  },
+  "Question_162": {
+    "Factor": "Tension",
+    "Type": "Negative",
+    "Baseline_Question": "Try to forgive and forget.",
+    "Variations": {
+      "162-1": "Lorsqu'une alliance échoue ou qu'une friction survient, repartez-vous activement de zéro pour maintenir un flux de collaboration fluide ?",
+      "162-2": "Votre réflexe par défaut est-il d'abandonner complètement les rancunes professionnelles passées afin qu'elles ne corrompent pas vos stratégies à long terme ?",
+      "162-3": "Trouvez-vous facile d'effacer émotionnellement l'ardoise après la résolution d'une vive discussion ?"
+    }
+  },
+  "Question_163": {
+    "Factor": "Tension",
+    "Type": "Negative",
+    "Baseline_Question": "Have a good word for everyone.",
+    "Variations": {
+      "163-1": "Soulignez-vous naturellement les qualités positives de vos pairs, même lors de l'évaluation de leurs livrables les plus faibles ?",
+      "163-2": "Votre style de communication est-il construit autour de la validation des autres et de la recherche de quelque chose de constructif à dire sur tout le monde ?",
+      "163-3": "Évitez-vous consciemment les critiques acerbes et cyniques, préférant une approche optimiste et encourageante ?"
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -171,10 +171,10 @@ export default function MatchFeedView({ showOnlyLiked = false }: { showOnlyLiked
                     <div className="w-10 h-10 rounded-full bg-mystic-purple/20 flex items-center justify-center font-bold text-mystic-purple border border-mystic-purple/30">M</div>
                     <div>
                       <h4 className="font-bold text-sm">Mystic Luna</h4>
-                      <p className="text-[10px] text-gray-400">12 mins ago • California</p>
+                      <p className="text-[10px] text-gray-400">{t('feed.post1Time', '12 mins ago • California')}</p>
                     </div>
                   </div>
-                  <p className="text-sm text-gray-300 mb-3">The lunar eclipse tonight is going to heavily influence our communication sectors. Make sure to ground yourself today! 🌕✨</p>
+                  <p className="text-sm text-gray-300 mb-3">{t('feed.post1Text', 'The lunar eclipse tonight is going to heavily influence our communication sectors. Make sure to ground yourself today! 🌕✨')}</p>
                   <div className="rounded-xl overflow-hidden h-40 bg-black mb-3">
                     <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=500&q=70" alt="Post" className="w-full h-full object-cover opacity-80" loading="lazy" />
                   </div>
@@ -189,10 +189,10 @@ export default function MatchFeedView({ showOnlyLiked = false }: { showOnlyLiked
                     <div className="w-10 h-10 rounded-full bg-cosmic-gold/20 flex items-center justify-center font-bold text-cosmic-gold border border-cosmic-gold/30">K</div>
                     <div>
                       <h4 className="font-bold text-sm">Kai</h4>
-                      <p className="text-[10px] text-gray-400">1 hour ago • New York</p>
+                      <p className="text-[10px] text-gray-400">{t('feed.post2Time', '1 hour ago • New York')}</p>
                     </div>
                   </div>
-                  <p className="text-sm text-gray-300 mb-3">Anyone else feeling the retrograde deeply or is it just me? Could use some matcha and good vibes. 🍵</p>
+                  <p className="text-sm text-gray-300 mb-3">{t('feed.post2Text', 'Anyone else feeling the retrograde deeply or is it just me? Could use some matcha and good vibes. 🍵')}</p>
                   <div className="flex gap-4 text-gray-400 text-xs font-semibold">
                     <button className="flex items-center gap-1.5 hover:text-cosmic-gold transition-colors"><Flame className="w-4 h-4" /> 55</button>
                     <button className="flex items-center gap-1.5 hover:text-cosmic-gold transition-colors"><MessageCircle className="w-4 h-4" /> 12</button>

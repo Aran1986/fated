@@ -31,7 +31,7 @@ export default function MainLayout({
       <div className={clsx(
         "relative z-10 w-full h-full min-h-screen overflow-y-auto custom-scrollbar",
         showTopHeader && "pt-16",
-        showBottomTabs && "pb-[68px]" // Space for BottomTabs
+        showBottomTabs && "pb-[90px]" // Increased Space for BottomTabs + AdBanner
       )}>
         {children}
       </div>
