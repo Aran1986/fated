@@ -10,6 +10,8 @@ import { tokenRouter } from './tokens';
 import { winWinRouter } from './win-win';
 import { chatRouter } from './chat';
 import { notificationsRouter } from './notifications';
+import { adOracleRouter } from './ad-oracle';
+import { solanaRouter } from './solana';
 
 export const apiRouter = Router();
 
@@ -22,5 +24,7 @@ apiRouter.use("/tokens", tokenRouter);
 apiRouter.use("/win-win", winWinRouter);
 apiRouter.use("/chat", chatRouter);
 apiRouter.use("/notifications", notificationsRouter);
+apiRouter.use("/ad-oracle", adOracleRouter);
+apiRouter.use("/solana", solanaRouter);
 apiRouter.use("/", authRouter); // maps /api/register and /api/profile
 apiRouter.use("/", socialRouter); // maps /api/matches, /api/me, etc

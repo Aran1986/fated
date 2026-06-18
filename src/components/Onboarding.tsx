@@ -47,53 +47,58 @@ export default function Onboarding() {
     setStep('birth');
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.birthDate || !formData.birthTime || !formData.birthPlace) {
       alert(t('onboarding.alertMissing', "Please select your complete date and time of birth, and enter your city."));
       return;
     }
+    
+    // Quick optimistic transition to eliminate slowness
     setIsLoading(true);
-    try {
-      const res = await fetch('/api/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, email: 'test@universe.com', password: '123', refCode })
-      });
-      const data = await res.json();
-      if (data.success) {
-        localStorage.setItem('astralUserId', data.user?.id || "test_user_id");
+    
+    // Fire network request in the background
+    fetch('/api/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...formData, email: 'test@universe.com', password: '123', refCode })
+    })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          localStorage.setItem('astralUserId', data.user?.id || "test_user_id");
+          localStorage.setItem('astralDOB', formData.birthDate);
+          localStorage.setItem('astralTime', formData.birthTime);
+          if (data.signs) {
+            localStorage.setItem('astralSunSign', data.signs.sun);
+            localStorage.setItem('astralMoonSign', data.signs.moon);
+            localStorage.setItem('astralRisingSign', data.signs.rising);
+            setSigns(data.signs);
+          }
+        } else {
+          // If registration actually failed:
+          alert(data.error || "Registration failed.");
+        }
+      })
+      .catch(err => {
+        console.error(err);
+        localStorage.setItem('astralUserId', "test_user_id");
         localStorage.setItem('astralDOB', formData.birthDate);
         localStorage.setItem('astralTime', formData.birthTime);
-        if (data.signs) {
-          localStorage.setItem('astralSunSign', data.signs.sun);
-          localStorage.setItem('astralMoonSign', data.signs.moon);
-          localStorage.setItem('astralRisingSign', data.signs.rising);
-          setSigns(data.signs);
-        } else {
-          setSigns({ sun: 'scorpio', moon: 'cancer', rising: 'leo' });
-        }
-        setStep('reveal');
-      } else {
-        alert(data.error || "Registration failed.");
-      }
-    } catch (err) {
-      console.error(err);
-      // Mock continuation if api fails
-      localStorage.setItem('astralUserId', "test_user_id");
-      localStorage.setItem('astralDOB', formData.birthDate);
-      localStorage.setItem('astralTime', formData.birthTime);
-      
-      // Let's generate dummy signs based on DOB just like server does. 
-      // Assuming server failed, we can just do a very primitive fallback to avoid it being fully static!
-      // But let's just make it slightly variable:
-      const fallbackSun = formData.birthDate.includes('-03-') ? 'aries' : formData.birthDate.includes('-04-') ? 'taurus' : 'scorpio';
-      
-      setSigns({ sun: fallbackSun, moon: 'cancer', rising: 'leo' });
-      setStep('reveal');
-    } finally {
-      setIsLoading(false);
-    }
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
+
+    // Determine an immediate fallback sign based on month for instant visual
+    const monthStr = formData.birthDate.split('-')[1];
+    let fastSun = 'scorpio';
+    if (monthStr === '03' || monthStr === '04') fastSun = 'aries';
+    else if (monthStr === '05' || monthStr === '06') fastSun = 'gemini';
+    else if (monthStr === '07' || monthStr === '08') fastSun = 'leo';
+    
+    setSigns({ sun: fastSun, moon: 'cancer', rising: 'libra' });
+    setStep('reveal');
   };
 
   return (

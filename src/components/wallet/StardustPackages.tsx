@@ -1,13 +1,16 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Sparkles } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useLanguage } from '../../contexts/LanguageContext';
+import SolanaPayModal from './SolanaPayModal';
+import PaymentMethodModal from './PaymentMethodModal';
 
 export interface StardustPackage {
   id: string;
   amount: number;
   bonus: number;
   price: string;
+  priceValue: number;
   popular?: boolean;
   titleKey: string;
   descKey: string;
@@ -16,13 +19,38 @@ export interface StardustPackage {
 }
 
 const packages: StardustPackage[] = [
-  { id: '1', amount: 30, bonus: 0, price: '$1.99', titleKey: 'wallet.starter', defaultTitle: 'Starter Pack', descKey: 'wallet.starterDesc', defaultDesc: 'Basic entry tokens.' },
-  { id: '2', amount: 90, bonus: 0, price: '$4.99', popular: true, titleKey: 'wallet.standard', defaultTitle: 'Standard Pack', descKey: 'wallet.standardDesc', defaultDesc: 'Perfect for daily oracle readings.' },
-  { id: '3', amount: 220, bonus: 0, price: '$9.99', titleKey: 'wallet.premium', defaultTitle: 'Premium Pack', descKey: 'wallet.premiumDesc', defaultDesc: 'Best value for massive cosmic testing.' }
+  { id: '1', amount: 30, bonus: 0, price: '$1.99', priceValue: 1.99, titleKey: 'wallet.starter', defaultTitle: 'Starter Pack', descKey: 'wallet.starterDesc', defaultDesc: 'Basic entry tokens.' },
+  { id: '2', amount: 90, bonus: 0, price: '$4.99', priceValue: 4.99, popular: true, titleKey: 'wallet.standard', defaultTitle: 'Standard Pack', descKey: 'wallet.standardDesc', defaultDesc: 'Perfect for daily oracle readings.' },
+  { id: '3', amount: 220, bonus: 0, price: '$9.99', priceValue: 9.99, titleKey: 'wallet.premium', defaultTitle: 'Premium Pack', descKey: 'wallet.premiumDesc', defaultDesc: 'Best value for massive cosmic testing.' }
 ];
 
 export default function StardustPackages() {
   const { t } = useLanguage();
+  const [selectedPkg, setSelectedPkg] = useState<StardustPackage | null>(null);
+  const [showMethodModal, setShowMethodModal] = useState(false);
+  const [showSolanaModal, setShowSolanaModal] = useState(false);
+
+  const userId = localStorage.getItem('astralUserId') || 'guest_user';
+
+  const handleSelectPackage = (pkg: StardustPackage) => {
+    setSelectedPkg(pkg);
+    setShowMethodModal(true);
+  };
+
+  const handleSelectMethod = (method: 'paypal' | 'nowpayments' | 'solana') => {
+    setShowMethodModal(false);
+    if (method === 'solana') {
+      setShowSolanaModal(true);
+    } else {
+      alert(`Integration for ${method} is coming soon!`);
+    }
+  };
+
+  const handleCloseAll = () => {
+    setShowMethodModal(false);
+    setShowSolanaModal(false);
+    setSelectedPkg(null);
+  };
 
   return (
     <div className="space-y-4">
@@ -36,6 +64,7 @@ export default function StardustPackages() {
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: i * 0.1 }}
+            onClick={() => handleSelectPackage(pkg)}
             className={`border rounded-2xl p-4 flex justify-between items-center relative bg-[#1a1a24] ${pkg.popular ? 'border-cosmic-gold/50 shadow-[0_0_15px_rgba(255,215,0,0.15)] bg-cosmic-gold/5' : 'border-white/5 hover:border-white/20'} transition-colors cursor-pointer group`}
           >
             {pkg.popular && (
@@ -64,6 +93,20 @@ export default function StardustPackages() {
           </motion.div>
         ))}
       </div>
+
+      <PaymentMethodModal
+        isOpen={showMethodModal}
+        onClose={handleCloseAll}
+        onSelectMethod={handleSelectMethod}
+        amountUSD={selectedPkg?.priceValue || 0}
+      />
+
+      <SolanaPayModal 
+        isOpen={showSolanaModal}
+        onClose={handleCloseAll}
+        amountUSD={selectedPkg?.priceValue || 0}
+        userId={userId}
+      />
     </div>
   );
 }
