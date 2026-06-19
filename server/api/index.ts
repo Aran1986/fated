@@ -12,6 +12,7 @@ import { chatRouter } from './chat';
 import { notificationsRouter } from './notifications';
 import { adOracleRouter } from './ad-oracle';
 import { solanaRouter } from './solana';
+import { storeRouter } from './store';
 
 export const apiRouter = Router();
 
@@ -26,5 +27,6 @@ apiRouter.use("/chat", chatRouter);
 apiRouter.use("/notifications", notificationsRouter);
 apiRouter.use("/ad-oracle", adOracleRouter);
 apiRouter.use("/solana", solanaRouter);
+apiRouter.use("/store", storeRouter);
 apiRouter.use("/", authRouter); // maps /api/register and /api/profile
 apiRouter.use("/", socialRouter); // maps /api/matches, /api/me, etc

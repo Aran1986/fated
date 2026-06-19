@@ -6,7 +6,7 @@ export const chatRouter = Router();
 
 // Concept: In an AI chat, we evaluate the user's message.
 // If it fits the context of a pending Cattell question, we inject the question.
-chatRouter.post("/message", (req, res) => {
+chatRouter.post("/message", async (req, res) => {
     const { userId, message, lang = 'en' } = req.body;
     const actualUserId = userId || 'anonymous';
     
@@ -16,7 +16,7 @@ chatRouter.post("/message", (req, res) => {
     // 3. Decide if the context naturally allows asking one of those 5 questions.
     // 4. Generate a conversation response that smoothly transitions into the question.
 
-    const userLogs = coreDB.getCattellLogs(actualUserId);
+    const userLogs = await coreDB.getCattellLogs(actualUserId);
     const nextQuestion = getNextCattellQuestion(userLogs, lang);
 
     const isFa = lang.startsWith('fa') || /[\u0600-\u06FF]/.test(message);

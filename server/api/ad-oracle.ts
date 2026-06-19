@@ -90,7 +90,8 @@ User State: ${JSON.stringify(userState || {})}
     
     res.json(data);
   } catch (error: any) {
-    if (error?.status !== 503) {
+    const isRateLimit = error?.status === 429 || error?.message?.includes('429') || error?.message?.includes('Quota exceeded');
+    if (error?.status !== 503 && !isRateLimit) {
       console.error("Ad Oracle Error:", error?.message || error);
     }
     

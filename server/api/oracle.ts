@@ -6,10 +6,10 @@ import { coreDB } from '../db/core';
 export const oracleRouter = Router();
 
 // "Connecting" to the Oracle - asks a personality question to "tune the cosmic frequencies"
-oracleRouter.get("/connect", (req, res) => {
+oracleRouter.get("/connect", async (req, res) => {
     const lang = req.query.lang as string || 'en';
     const userId = req.query.userId as string || 'anonymous';
-    const userLogs = coreDB.getCattellLogs(userId);
+    const userLogs = await coreDB.getCattellLogs(userId);
     const question = getNextCattellQuestion(userLogs, lang);
 
     if (!question) {
@@ -33,9 +33,9 @@ oracleRouter.get("/connect", (req, res) => {
     }
 });
 
-oracleRouter.post("/answer", (req, res) => {
+oracleRouter.post("/answer", async (req, res) => {
   const { userId, question_core_id, variant_id, selected_score, response_latency_ms, device_battery_pct } = req.body;
-  coreDB.insertCattellLog({
+  await coreDB.insertCattellLog({
       id: Date.now().toString(),
       global_user_id: userId || 'anonymous',
       question_id: question_core_id,

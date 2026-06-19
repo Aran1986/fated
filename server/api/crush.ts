@@ -14,10 +14,10 @@ const CELEBRITIES = [
   { name: "Ryan Reynolds", traits: { "Warmth": 26, "Liveliness": 29, "Social Boldness": 27, "Privateness": 12, "Openness to Change": 25 } }
 ];
 
-crushRouter.get("/personality-question", (req, res) => {
+crushRouter.get("/personality-question", async (req, res) => {
   const lang = req.query.lang as string || 'en';
   const userId = req.query.userId as string || 'anonymous';
-  const userLogs = coreDB.getCattellLogs(userId);
+  const userLogs = await coreDB.getCattellLogs(userId);
   const question = getNextCattellQuestion(userLogs, lang);
 
   if (!question) {
@@ -27,7 +27,7 @@ crushRouter.get("/personality-question", (req, res) => {
   res.json({ question });
 });
 
-crushRouter.post("/personality-match", (req, res) => {
+crushRouter.post("/personality-match", async (req, res) => {
   const { 
     userId,
     question_core_id,
@@ -52,11 +52,11 @@ crushRouter.post("/personality-match", (req, res) => {
       interaction_context: "Crush_Personality_Match",
       timestamp: new Date().toISOString()
     };
-    coreDB.insertCattellLog(logEntry);
+    await coreDB.insertCattellLog(logEntry);
   }
 
   // 2. Fetch all logs to calculate a real user personality profile
-  const userLogs = coreDB.getCattellLogs(actualUserId);
+  const userLogs = await coreDB.getCattellLogs(actualUserId);
   const userProfile: Record<string, number> = {};
   
   // Build profile based on factors (assuming factors map to our trait names, or just aggregate)

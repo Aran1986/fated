@@ -2,10 +2,13 @@ import express from "express";
 import path from "path";
 import { createServer as createViteServer } from "vite";
 import { apiRouter } from "./server/api/index";
+import { initDatabase } from "./server/db/postgres";
 
 async function startServer() {
   const app = express();
   const PORT = 3000;
+
+  await initDatabase();
 
   app.use(express.json());
 

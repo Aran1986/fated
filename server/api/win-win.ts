@@ -18,7 +18,7 @@ const MAX_DAILY_QUESTIONS = 3;
 const TOKEN_REWARD_PER_ANSWER = 5.0; 
 const TWO_HOURS_MS = 5 * 1000; // Changed to 5 seconds for testing
 
-winWinRouter.get('/next', (req, res) => {
+winWinRouter.get('/next', async (req, res) => {
   const lang = req.query.lang as string || 'en';
   const userId = req.query.userId as string || 'anonymous';
   
@@ -40,7 +40,7 @@ winWinRouter.get('/next', (req, res) => {
   }
 
   // 1. Fetch user's previous logs from Core Master DB
-  const userLogs = coreDB.getCattellLogs(actualUserId);
+  const userLogs = await coreDB.getCattellLogs(actualUserId);
 
   // 2. Derive next unasked variant question to space them out
   const question = getNextCattellQuestion(userLogs, lang);
@@ -52,7 +52,7 @@ winWinRouter.get('/next', (req, res) => {
   res.json({ question });
 });
 
-winWinRouter.post('/submit', (req, res) => {
+winWinRouter.post('/submit', async (req, res) => {
   const { 
     userId,
     question_core_id,
@@ -97,10 +97,10 @@ winWinRouter.post('/submit', (req, res) => {
     timestamp: new Date().toISOString()
   };
   
-  coreDB.insertCattellLog(logEntry);
+  await coreDB.insertCattellLog(logEntry);
   
   // 2. Fetch all responses for this core question to check consistency
-  const allUserLogs = coreDB.getCattellLogs(actualUserId);
+  const allUserLogs = await coreDB.getCattellLogs(actualUserId);
   const consistencyReport = calculate_consistency_score(question_core_id, allUserLogs);
 
   userLimit.count += 1;
