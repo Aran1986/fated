@@ -1,22 +1,25 @@
-import { Pool, neonConfig } from '@neondatabase/serverless';
-import ws from 'ws';
+import { neon } from '@neondatabase/serverless';
 
-// Set up the websocket constructor for Neon connection in Node
-neonConfig.webSocketConstructor = ws;
-
-let pool: Pool | null = null;
+let sqlClient: ReturnType<typeof neon> | null = null;
 
 export function getDb() {
-  if (!pool) {
+  if (!sqlClient) {
     const connectionString = process.env.DATABASE_URL || process.env.POSTGRES_URL || process.env.POSTGRES_URL_NON_POOLING;
     if (!connectionString) {
       console.warn("DATABASE_URL is not set. Falling back to in-memory mocks if applicable.");
       return null;
     }
     
-    pool = new Pool({ connectionString });
+    // HTTP client, no WebSocket required - safe for Vercel Serverless/Edge
+    sqlClient = neon(connectionString);
   }
-  return pool;
+  return {
+    query: async (text: string, params?: any[]): Promise<{ rows: any[] }> => {
+      if (!sqlClient) return { rows: [] };
+      const rows = params ? await (sqlClient as any)(text, params) : await (sqlClient as any)(text);
+      return { rows: rows as any[] };
+    }
+  };
 }
 
 export async function initDatabase() {

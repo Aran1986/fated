@@ -29,7 +29,6 @@ export default function SocialLoginGroup({ onLogin }: SocialLoginGroupProps) {
     { id: 'instagram', name: 'Instagram', icon: <Instagram className="w-5 h-5 flex-shrink-0" />, color: 'bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white hover:opacity-90' },
     { id: 'github', name: 'GitHub', icon: <Github className="w-5 h-5 flex-shrink-0" />, color: 'bg-[#333] text-white hover:bg-[#242424]' },
     { id: 'telegram', name: 'Telegram', icon: <Send className="w-5 h-5 flex-shrink-0" />, color: 'bg-[#229ED9] text-white hover:bg-[#1e8ec2]' },
-    { id: 'supabase', name: 'Supabase', icon: <Database className="w-5 h-5 flex-shrink-0" />, color: 'bg-[#3ECF8E] text-[#1a1a1a] hover:bg-[#36ba7f]' },
     { id: 'vercel', name: 'Vercel', icon: <Triangle className="w-5 h-5 flex-shrink-0" fill="currentColor" />, color: 'bg-white text-black hover:bg-gray-200' },
   ];
 
