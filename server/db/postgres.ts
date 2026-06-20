@@ -1,4 +1,8 @@
-import { Pool } from 'pg';
+import { Pool, neonConfig } from '@neondatabase/serverless';
+import ws from 'ws';
+
+// Set up the websocket constructor for Neon connection in Node
+neonConfig.webSocketConstructor = ws;
 
 let pool: Pool | null = null;
 
@@ -10,10 +14,7 @@ export function getDb() {
       return null;
     }
     
-    pool = new Pool({
-      connectionString,
-      ssl: connectionString && !connectionString.includes('localhost') ? { rejectUnauthorized: false } : undefined
-    });
+    pool = new Pool({ connectionString });
   }
   return pool;
 }

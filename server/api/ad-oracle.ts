@@ -52,11 +52,11 @@ User State: ${JSON.stringify(userState || {})}
 
     const aiClient = getAi();
     if (!aiClient) {
-      throw new Error("No API key");
+      return res.json({ success: true, ad: { title: "Cosmic Ad", message: "Discover the stars with Astral.", tokenReward: 5 }});
     }
 
     const response = await aiClient.models.generateContent({
-      model: "gemini-flash-latest",
+      model: "gemini-2.5-flash",
       contents: prompt,
       config: {
         responseMimeType: "application/json",
