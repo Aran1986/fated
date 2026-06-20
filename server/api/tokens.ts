@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { TokenService } from '../services/TokenService';
+import { getDb } from '../db/postgres';
 
 export const tokenRouter = Router();
 
@@ -8,8 +9,29 @@ const getUserId = (req: any) => {
     return req.headers['x-user-id'] || req.body.userId || 'guest_user';
 };
 
-tokenRouter.get('/balance', (req, res) => {
+tokenRouter.get('/balance', async (req, res) => {
     const userId = getUserId(req);
+    const db = getDb();
+    
+    if (db) {
+        try {
+            const result = await db.query(
+                "SELECT balance FROM tokenomics_wallets WHERE global_user_id = $1",
+                [userId]
+            );
+            if (result.rows.length > 0) {
+                return res.json({ balance: result.rows[0].balance });
+            } else {
+                // Return default/airdrop balance for new users
+                return res.json({ balance: 150 });
+            }
+        } catch (e: any) {
+            console.error("Balance fetch error:", e);
+            return res.status(500).json({ error: "Database error" });
+        }
+    }
+
+    // Fallback to in-memory if DB fails or lacks config
     const balance = TokenService.getBalance(userId);
     res.json({ balance });
 });
