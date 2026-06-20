@@ -27,4 +27,14 @@ app.use("/api", apiRouter);
 // Fallback for Vercel stripping /api prefix
 app.use(apiRouter);
 
+// Global Error Handler to override Vercel's default HTML 500 error string
+app.use((err: any, req: any, res: any, next: any) => {
+  console.error("Global API Error:", err);
+  res.status(500).json({ 
+    success: false, 
+    error: "Internal Server API Error",
+    message: err?.message || String(err)
+  });
+});
+
 export default app;
