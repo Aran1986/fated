@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { seededRandom, hashString } from '../utils/crypto';
 import { getZodiacSign } from '../utils/astrology';
+import { GoogleGenAI } from '@google/genai';
 
 export const chartRouter = Router();
 
@@ -106,7 +107,6 @@ chartRouter.get("/deep", async (req, res) => {
 
   try {
     if (process.env.GEMINI_API_KEY) {
-      const { GoogleGenAI } = await import('@google/genai');
       const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
       const prompt = `You are a talented astrologer providing a "deep chart reading". 
 Provide 4 short paragraphs (Core Identity, The Shadow Self, Career Path, Romantic Destiny) based on the sun sign: ${sign}.

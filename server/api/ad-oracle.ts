@@ -3,14 +3,20 @@ import { GoogleGenAI, Type } from "@google/genai";
 
 export const adOracleRouter = Router();
 
-const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY,
-  httpOptions: {
-    headers: {
-      'User-Agent': 'aistudio-build',
-    }
+let ai: GoogleGenAI | null = null;
+function getAi() {
+  if (!ai && process.env.GEMINI_API_KEY) {
+    ai = new GoogleGenAI({
+      apiKey: process.env.GEMINI_API_KEY,
+      httpOptions: {
+        headers: {
+          'User-Agent': 'aistudio-build',
+        }
+      }
+    });
   }
-});
+  return ai;
+}
 
 let mockRotationCounter = 0;
 
@@ -44,7 +50,12 @@ Make sure the "title" is catchy, and "expires_in_seconds" is 5 so we can rotate 
 User State: ${JSON.stringify(userState || {})}
 `;
 
-    const response = await ai.models.generateContent({
+    const aiClient = getAi();
+    if (!aiClient) {
+      throw new Error("No API key");
+    }
+
+    const response = await aiClient.models.generateContent({
       model: "gemini-flash-latest",
       contents: prompt,
       config: {

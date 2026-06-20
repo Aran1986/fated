@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { seededRandom, hashString } from '../utils/crypto';
 import { getNextCattellQuestion } from '../utils/cattell';
 import { coreDB } from '../db/core';
+import { GoogleGenAI } from '@google/genai';
 
 export const crushRouter = Router();
 
@@ -117,7 +118,6 @@ crushRouter.post("/calculate", async (req, res) => {
 
   try {
     if (process.env.GEMINI_API_KEY) {
-      const { GoogleGenAI } = await import('@google/genai');
       const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
       const prompt = `You are a mystical astrologer. The user is checking compatibility with their crush.
 Crush Name: ${partnerName}
