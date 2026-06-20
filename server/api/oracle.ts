@@ -2,10 +2,10 @@ import { Router } from 'express';
 import { seededRandom, hashString } from '../utils/crypto';
 import { getNextCattellQuestion } from '../utils/cattell';
 import { coreDB } from '../db/core';
+import { GoogleGenAI } from '@google/genai';
 
 export const oracleRouter = Router();
 
-// "Connecting" to the Oracle - asks a personality question to "tune the cosmic frequencies"
 oracleRouter.get("/connect", async (req, res) => {
     const lang = req.query.lang as string || 'en';
     const userId = req.query.userId as string || 'anonymous';
@@ -49,13 +49,31 @@ oracleRouter.post("/answer", async (req, res) => {
   res.json({ success: true });
 });
 
-oracleRouter.post("/chat", (req, res) => {
+oracleRouter.post("/chat", async (req, res) => {
   const { message } = req.body;
   const locale = req.headers['user_locale'] || "en";
   const isFa = locale === "fa" || (message && /[\u0600-\u06FF]/.test(message));
 
-  const rng = seededRandom(hashString(message || "oracle"));
+  try {
+    if (process.env.GEMINI_API_KEY) {
+      const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+      const prompt = `You are a mystical, cosmic oracle. The user is asking you for guidance or a question. 
+Answer concisely (1-3 sentences) in a cryptic but insightful astrology/tarot reading style.
+User's message: "${message || 'tell me about my future'}"
+Language to respond in: ${isFa ? 'Persian (Farsi)' : 'English'}`;
+      
+      const response = await ai.models.generateContent({
+        model: 'gemini-2.5-flash',
+        contents: prompt,
+      });
+      return res.json({ response: response.text });
+    }
+  } catch (error) {
+    console.error("AI Oracle Error:", error);
+  }
 
+  // Fallback if no API key or if it fails
+  const rng = seededRandom(hashString(message || "oracle"));
   const oracleTextsFa = [
       "ستارگان در مورد این موضوع زمزمه می‌کنند، اما آینده هنوز کاملاً شکل نگرفته است. به ندای درون قلبت گوش بسپار، ای جستجوگر.",
       "سیارات همسو شده‌اند تا مسیرت را روشن کنند. بله، انرژی‌های کیهانی از این پرسش تو به شدت حمایت می‌کنند.",

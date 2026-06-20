@@ -86,7 +86,7 @@ chartRouter.post("/calendar", (req, res) => {
   }});
 });
 
-chartRouter.get("/deep", (req, res) => {
+chartRouter.get("/deep", async (req, res) => {
   const { dob, userId, locale } = req.query;
   const inputDob = (dob as string) || '1990-01-01';
   const rng = seededRandom(hashString((userId as string || 'default') + inputDob));
@@ -102,6 +102,31 @@ chartRouter.get("/deep", (req, res) => {
       Libra: 'میزان', Scorpio: 'عقرب', Sagittarius: 'قوس', Capricorn: 'جدی', Aquarius: 'دلو', Pisces: 'حوت'
     };
     signFa = farsiMap[sign] || sign;
+  }
+
+  try {
+    if (process.env.GEMINI_API_KEY) {
+      const { GoogleGenAI } = await import('@google/genai');
+      const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+      const prompt = `You are a talented astrologer providing a "deep chart reading". 
+Provide 4 short paragraphs (Core Identity, The Shadow Self, Career Path, Romantic Destiny) based on the sun sign: ${sign}.
+Language: ${isFa ? 'Persian (Farsi)' : 'English'}.
+Return EXACTLY a JSON object with these exact keys: "core", "shadow", "career", "romantic". 
+Inside each, put "title" (the title of the section in the requested language) and "content" (the generated reading paragraph).`;
+      
+      const response = await ai.models.generateContent({
+        model: 'gemini-2.5-flash',
+        contents: prompt,
+        config: { responseMimeType: "application/json" }
+      });
+      
+      if (response.text) {
+        const parsed = JSON.parse(response.text);
+        return res.json({ data: parsed });
+      }
+    }
+  } catch (err) {
+    console.error("AI Chart Error:", err);
   }
 
   const coreTexts = isFa ? [

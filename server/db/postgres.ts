@@ -1,4 +1,4 @@
-import { Pool } from '@neondatabase/serverless';
+import { Pool } from 'pg';
 
 let pool: Pool | null = null;
 
@@ -12,8 +12,7 @@ export function getDb() {
     
     pool = new Pool({
       connectionString,
-      // Neon requires SSL. The driver handles it, but it's safe to include this if needed, 
-      // however @neondatabase/serverless defaults to secure WebSocket connection if possible.
+      ssl: connectionString && !connectionString.includes('localhost') ? { rejectUnauthorized: false } : undefined
     });
   }
   return pool;

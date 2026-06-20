@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { coreDB } from '../db/core';
+import { getDb } from '../db/postgres';
 
 export const socialRouter = Router();
 
@@ -15,7 +16,6 @@ socialRouter.get("/me", async (req, res) => {
   const userId = req.query.userId as string || 'me';
   try {
     const profile = await coreDB.getSocialProfile(userId);
-    const { getDb } = await import('../db/postgres');
     const db = getDb();
     let additionalProps = {};
     if (db) {

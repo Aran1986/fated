@@ -109,11 +109,33 @@ crushRouter.post("/personality-match", async (req, res) => {
   });
 });
 
-crushRouter.post("/calculate", (req, res) => {
+crushRouter.post("/calculate", async (req, res) => {
   const { partnerName, partnerDob, locale } = req.body;
   const isFa = locale === "fa";
   const scoreRng = seededRandom(hashString(partnerName + partnerDob));
   const score = Math.floor(scoreRng() * 30 + 70); // 70 to 99
+
+  try {
+    if (process.env.GEMINI_API_KEY) {
+      const { GoogleGenAI } = await import('@google/genai');
+      const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+      const prompt = `You are a mystical astrologer. The user is checking compatibility with their crush.
+Crush Name: ${partnerName}
+Language: ${isFa ? 'Persian (Farsi)' : 'English'}.
+Write a short, engaging 2-sentence astrological compatibility reading based on the name/info. Ensure it matches the score of ${score}/100.
+Return only the text response without formatting.`;
+      
+      const response = await ai.models.generateContent({
+        model: 'gemini-2.5-flash',
+        contents: prompt,
+      });
+      if (response.text) {
+        return res.json({ score, text: response.text });
+      }
+    }
+  } catch (error) {
+    console.error("AI Crush Calculate Error:", error);
+  }
 
   const textsFa = [
     `امواج کیهانی نشان می‌دهد که فرکانس شما با این شخص در یک هارمونی خارق‌العاده قرار دارد. انرژی‌های ستارگان برای این ارتباط لبخند می‌زنند و پیوندی عمیق را وعده می‌دهند.`,
@@ -130,8 +152,5 @@ crushRouter.post("/calculate", (req, res) => {
   const texts = isFa ? textsFa : textsEn;
   const text = texts[Math.floor(scoreRng() * texts.length)];
   
-  // Simulate delay for dramatic effect
-  setTimeout(() => {
-     res.json({ score, text });
-  }, 1500);
+  res.json({ score, text });
 });
