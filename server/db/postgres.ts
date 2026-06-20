@@ -1,10 +1,10 @@
-import { Pool } from 'pg';
+import { Pool } from '@neondatabase/serverless';
 
 let pool: Pool | null = null;
 
 export function getDb() {
   if (!pool) {
-    const connectionString = process.env.POSTGRES_URL || process.env.DATABASE_URL;
+    const connectionString = process.env.DATABASE_URL || process.env.POSTGRES_URL || process.env.POSTGRES_URL_NON_POOLING;
     if (!connectionString) {
       console.warn("DATABASE_URL is not set. Falling back to in-memory mocks if applicable.");
       return null;
@@ -12,7 +12,8 @@ export function getDb() {
     
     pool = new Pool({
       connectionString,
-      ssl: connectionString && !connectionString.includes('localhost') ? { rejectUnauthorized: false } : undefined
+      // Neon requires SSL. The driver handles it, but it's safe to include this if needed, 
+      // however @neondatabase/serverless defaults to secure WebSocket connection if possible.
     });
   }
   return pool;
