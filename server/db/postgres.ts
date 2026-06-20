@@ -4,7 +4,7 @@ let pool: Pool | null = null;
 
 export function getDb() {
   if (!pool) {
-    const connectionString = process.env.DATABASE_URL;
+    const connectionString = process.env.POSTGRES_URL || process.env.DATABASE_URL;
     if (!connectionString) {
       console.warn("DATABASE_URL is not set. Falling back to in-memory mocks if applicable.");
       return null;
@@ -59,6 +59,7 @@ export async function initDatabase() {
         global_user_id VARCHAR(255) PRIMARY KEY,
         display_name VARCHAR(255) NOT NULL,
         avatar_url TEXT,
+        profile_data JSONB DEFAULT '{}'::jsonb,
         connections JSONB DEFAULT '[]'::jsonb
       );
 
