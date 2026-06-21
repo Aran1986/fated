@@ -76,7 +76,7 @@ solanaRouter.post("/create-tx", async (req, res) => {
 
     const url = encodeURL({
       recipient,
-      amount,
+      amount: amount as any,
       splToken,
       reference,
       label,
@@ -125,7 +125,7 @@ solanaRouter.post("/verify-tx", async (req, res) => {
       signatureInfo.signature,
       {
         recipient,
-        amount,
+        amount: amount as any,
         splToken,
         reference: referenceKey,
       },
