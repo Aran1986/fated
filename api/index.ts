@@ -37,4 +37,4 @@ app.use((err: any, req: any, res: any, next: any) => {
   });
 });
 
-module.exports = app;
+export default app;
