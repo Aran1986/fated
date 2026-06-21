@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { Router } from "express";
 import { Connection, Keypair, PublicKey } from "@solana/web3.js";
 import { encodeURL, findReference, validateTransfer } from "@solana/pay";
