@@ -11,7 +11,12 @@ export function getDb() {
     }
     
     // HTTP client, no WebSocket required - safe for Vercel Serverless/Edge
-    sqlClient = neon(connectionString);
+    try {
+      sqlClient = neon(connectionString);
+    } catch (error) {
+      console.error("Failed to initialize Neon client. Check DATABASE_URL:", error);
+      return null;
+    }
   }
   return {
     query: async (text: string, params?: any[]): Promise<{ rows: any[] }> => {

@@ -37,4 +37,15 @@ app.use((err: any, req: any, res: any, next: any) => {
   });
 });
 
-export default app;
+// Start the app locally if this file is executed directly
+if (require.main === module) {
+  const PORT = process.env.PORT || 3000;
+  app.listen(PORT, () => {
+    console.log(`Server listening on port ${PORT}`);
+  });
+}
+
+// Export the Express API for Vercel
+export default function handler(req: any, res: any) {
+  return app(req, res);
+}
