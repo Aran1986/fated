@@ -40,7 +40,7 @@ export default function NearbyScan() {
         if (generated.length > 0) {
           window.dispatchEvent(new CustomEvent('astral-new-match'));
         }
-      });
+      }).catch(() => setFoundMatches([]));
     }, 3000);
   };
 

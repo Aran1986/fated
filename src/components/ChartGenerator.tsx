@@ -55,12 +55,15 @@ function CalendarTab() {
   const { t, locale } = useLanguage();
 
   useEffect(() => {
-    const userId = localStorage.getItem('astralUserId') || 'anonymous';
+    const userId = localStorage.getItem('astralUserId') || 'guest_user';
     fetch('/api/chart/calendar', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ userId, locale, dateOfBirth: localStorage.getItem('astralDOB') || undefined })
-    }).then(res => res.json()).then(data => setCalendarData(data.data));
+    })
+      .then(res => res.json())
+      .then(data => setCalendarData(data.data))
+      .catch(() => {});
   }, [locale]);
 
   if (!calendarData) return <div className="text-center py-10 opacity-50"><Sparkles className="w-8 h-8 animate-spin mx-auto mb-2 text-cosmic-gold"/>{t('calendar.aligning', 'Aligning Timeline...')}</div>;
@@ -87,10 +90,13 @@ function DeepChartTab() {
   const { t, locale } = useLanguage();
 
   useEffect(() => {
-    const userId = localStorage.getItem('astralUserId') || 'anonymous';
+    const userId = localStorage.getItem('astralUserId') || 'guest_user';
     const dob = localStorage.getItem('astralDOB') || '2000-01-01';
     const time = localStorage.getItem('astralTime') || '12:00';
-    fetch(`/api/chart/deep?locale=${locale}&userId=${userId}&dob=${dob}&time=${time}`).then(res => res.json()).then(data => setDeepData(data.data));
+    fetch(`/api/chart/deep?locale=${locale}&userId=${userId}&dob=${dob}&time=${time}`)
+      .then(res => res.json())
+      .then(data => setDeepData(data.data))
+      .catch(() => {});
   }, [locale]);
 
   if (!deepData) return <div className="text-center py-10 opacity-50"><Sparkles className="w-8 h-8 animate-spin mx-auto mb-2 text-cosmic-gold"/>{t('deep.loading', 'Loading Matrix...')}</div>;
@@ -234,16 +240,25 @@ function deduplicateClientResponse(text: string): string {
 
 function OracleTab() {
   const { locale, t } = useLanguage();
-  const [messages, setMessages] = useState<{role: 'user'|'oracle', text: string, type?: 'question' | 'normal', payload?: any}[]>([]);
+  const [messages, setMessages] = useState<{role: 'user'|'oracle', text: string, type?: 'question' | 'normal', isAttunement?: boolean, payload?: any}[]>([]);
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(true);
+  const [freeMessageUsed, setFreeMessageUsed] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
+
+  const getUserId = () => localStorage.getItem('astralUserId') || 'guest_user';
+  const getUserProfile = () => ({
+    dob: localStorage.getItem('astralDOB') || '',
+    sunSign: localStorage.getItem('astralSunSign') || '',
+    moonSign: localStorage.getItem('astralMoonSign') || '',
+    risingSign: localStorage.getItem('astralRisingSign') || '',
+  });
   
   useEffect(() => {
     // Initial connect sequence
     const initConnect = async () => {
       try {
-        const userId = localStorage.getItem('astralUserId') || 'anonymous';
+        const userId = getUserId();
         const res = await fetch(`/api/oracle/connect?lang=${locale}&userId=${userId}`);
         const data = await res.json();
         
@@ -258,7 +273,7 @@ function OracleTab() {
         } else {
            setMessages([{
              role: 'oracle', 
-             text: data.message || "Welcome, seeker. I have analyzed your planetary transits. What guidance do you seek today?", 
+             text: data.message || t('oracle.welcome', "Welcome, seeker. I have analyzed your planetary transits. What guidance do you seek today?"), 
              type: 'normal' 
            }]);
         }
@@ -266,7 +281,7 @@ function OracleTab() {
         setIsTyping(false);
         setMessages([{
           role: 'oracle', 
-          text: "The stars are silent right now. Try again later.", 
+          text: t('oracle.disruption', "The stars are silent right now. Try again later."), 
           type: 'normal' 
         }]);
       }
@@ -275,31 +290,33 @@ function OracleTab() {
   }, [locale]);
 
   const sendQuestionAnswer = async (score: number, question: any) => {
+    const opt = question.options.find((o: any) => o.score === score);
+    const answerLabel = opt?.label || String(score);
+    const userId = getUserId();
+
     // Optimistic UI update
     setMessages(p => {
        const newM = [...p];
-       const opt = question.options.find((o:any) => o.score === score);
-       newM.push({ role: 'user', text: opt?.label || String(score), type: 'normal' });
-       newM.push({ role: 'oracle', text: '', type: 'normal' });
+       newM.push({ role: 'user', text: answerLabel, type: 'normal', isAttunement: true });
+       newM.push({ role: 'oracle', text: '', type: 'normal', isAttunement: true });
        return newM;
     });
     setIsTyping(true);
     
-    // In actual implementation, we might submit this answer to a separate endpoint
-    // specifically for oracle chat. We can reuse /api/crush/personality-match kinda,
-    // or just let the AI acknowledge it. 
-    // Here we'll just send it as text back to /api/oracle/chat with hidden context.
     try {
       const res = await fetch('/api/oracle/chat', {
         method: 'POST',
         headers: { 
            'Content-Type': 'application/json',
-           'user_locale': locale
+           'user_locale': locale,
+           'x-user-locale': locale
         },
         body: JSON.stringify({ 
-          message: `I answered the cosmic attunement question. (Score: ${score}, Core: ${question.question_core_id}, Variant: ${question.variant_id}) Now, let's begin my reading.`, 
-          userId: localStorage.getItem('astralUserId'), 
-          userLocale: locale 
+          message: answerLabel,
+          isAttunement: true,
+          userId,
+          userLocale: locale,
+          userProfile: getUserProfile(),
         })
       });
       // Record directly to Oracle's answer endpoint
@@ -307,25 +324,28 @@ function OracleTab() {
          method: 'POST',
          headers: { 'Content-Type': 'application/json' },
          body: JSON.stringify({
-            userId: localStorage.getItem('astralUserId'),
+            userId,
             question_core_id: question.question_core_id,
             variant_id: question.variant_id,
             selected_score: score,
             response_latency_ms: 1000,
             device_battery_pct: 100
          })
-      });
+      }).catch(() => {});
 
       const data = await res.json();
+      if (typeof data.freeMessageUsed === 'boolean') {
+        setFreeMessageUsed(data.freeMessageUsed);
+      }
       setMessages(p => {
          const newM = [...p];
-         newM[newM.length - 1].text = data.response || "Vibrations aligned. Ask me anything.";
+         newM[newM.length - 1].text = data.response || t('oracle.welcome', "Vibrations aligned. Ask me anything.");
          return newM;
       });
     } catch {
        setMessages(p => {
          const newM = [...p];
-         newM[newM.length - 1].text = "A cosmic disruption occurred.";
+         newM[newM.length - 1].text = t('oracle.disruption', "A cosmic disruption occurred.");
          return newM;
       });
     }
@@ -333,8 +353,14 @@ function OracleTab() {
   };
 
   const sendMessage = async () => {
-    if (!input.trim()) return;
+    if (!input.trim() || isTyping) return;
     const userMessage = input.trim();
+    const userId = getUserId();
+    const recentHistory = messages
+      .filter(m => m.text && m.text.trim())
+      .slice(-8)
+      .map(m => ({ role: m.role, text: m.text, isAttunement: Boolean(m.isAttunement) }));
+
     setMessages(p => [...p, { role: 'user', text: userMessage, type: 'normal' }, { role: 'oracle', text: '', type: 'normal' }]);
     setInput("");
     setIsTyping(true);
@@ -344,9 +370,16 @@ function OracleTab() {
         method: 'POST',
         headers: { 
            'Content-Type': 'application/json',
-           'user_locale': locale
+           'user_locale': locale,
+           'x-user-locale': locale
         },
-        body: JSON.stringify({ message: userMessage, userId: localStorage.getItem('astralUserId'), userLocale: locale })
+        body: JSON.stringify({
+          message: userMessage,
+          userId,
+          userLocale: locale,
+          userProfile: getUserProfile(),
+          history: recentHistory
+        })
       });
       
       window.dispatchEvent(new Event('stardust-update'));
@@ -363,18 +396,32 @@ function OracleTab() {
       }
       
       const data = await res.json();
+      if (typeof data.freeMessageUsed === 'boolean') {
+        setFreeMessageUsed(data.freeMessageUsed);
+      }
+      window.dispatchEvent(new Event('stardust-update'));
       setMessages(p => {
          const newM = [...p];
-         newM[newM.length - 1].text = data.response || "No response";
+         newM[newM.length - 1].text = data.response || t('oracle.disruption', "A cosmic disruption occurred.");
          return newM;
       });
-    } catch {}
+    } catch {
+      setMessages(p => {
+         const newM = [...p];
+         newM[newM.length - 1].text = t('oracle.disruption', "A cosmic disruption occurred.");
+         return newM;
+      });
+    }
     setIsTyping(false);
   };
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isTyping]);
+
+  const costHint = !freeMessageUsed
+    ? (locale.startsWith('fa') ? 'پیام اول رایگان است • از پیام دوم ۱ استارداست' : 'First message is free • 1 Stardust per message after')
+    : t('oracle.cost', '1 Stardust per message');
 
   return (
     <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className="flex flex-col h-[70vh] bg-black/20 border border-white/5 rounded-2xl p-4 mt-2">
@@ -385,11 +432,11 @@ function OracleTab() {
            return (
              <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                 <div className="flex flex-col gap-2 max-w-[85%]">
-                  <div className={`p-3 rounded-2xl text-sm ${m.role === 'user' ? 'bg-mystic-purple text-white shadow-md rounded-br-sm' : 'bg-white/10 text-gray-200 border border-white/5 shadow-sm rounded-bl-sm font-serif'} ${!textToShow ? 'hidden' : ''}`}>
+                  <div dir="auto" className={`p-3 rounded-2xl text-sm ${m.role === 'user' ? 'bg-mystic-purple text-white shadow-md rounded-br-sm' : 'bg-white/10 text-gray-200 border border-white/5 shadow-sm rounded-bl-sm font-serif'} ${!textToShow ? 'hidden' : ''}`}>
                      {textToShow}
                   </div>
                   {m.type === 'question' && m.payload && isLastMessage && !isTyping && (
-                     <div className="bg-white/5 p-4 rounded-xl border border-white/10 space-y-3 mt-1">
+                     <div dir="auto" className="bg-white/5 p-4 rounded-xl border border-white/10 space-y-3 mt-1">
                        <p className="text-sm font-medium text-cosmic-gold italic">{m.payload.text}</p>
                        <div className="flex flex-col gap-2">
                          {m.payload.options.map((opt:any, idx:number) => (
@@ -423,6 +470,7 @@ function OracleTab() {
        <div className="relative">
          <input 
            type="text" 
+           dir="auto"
            value={input}
            onKeyDown={e => e.key === 'Enter' && sendMessage()}
            onChange={e => setInput(e.target.value)}
@@ -433,7 +481,7 @@ function OracleTab() {
             <Send className="w-4 h-4 text-white" />
          </button>
        </div>
-       <p className="text-center text-[10px] text-gray-500 mt-2">{t('oracle.cost', '1 Stardust per message')}</p>
+       <p className="text-center text-[10px] text-gray-500 mt-2">{costHint}</p>
     </motion.div>
   );
 }

@@ -12,14 +12,13 @@ export interface StardustBalanceProps {
 }
 
 export default function StardustBalance({ className }: StardustBalanceProps) {
-  const [stardust, setStardust] = useState(100);
+  const [stardust, setStardust] = useState(150);
   const { t } = useLanguage();
   const navigate = useNavigate();
 
   useEffect(() => {
     const fetchBalance = async () => {
-       const userId = localStorage.getItem('astralUserId');
-       if (!userId) return;
+       const userId = localStorage.getItem('astralUserId') || 'guest_user';
        try {
           const res = await fetch(`/api/tokens/balance`, { headers: {'x-user-id': userId} });
           if (res.ok) {

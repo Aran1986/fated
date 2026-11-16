@@ -1,27 +1,30 @@
 import express from 'express';
-import cors from 'cors';
 import { apiRouter } from '../server/api/index';
 import { initDatabase } from '../server/db/postgres';
 
 const app = express();
 
-// Add CORS just in case
-app.use(cors({
-    origin: '*', 
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'x-user-id']
-}));
-
-// Safe body parsing - skip if Vercel already parsed it
+// CORS middleware without external dependency
 app.use((req, res, next) => {
-  if (req.body && typeof req.body === 'object' && Object.keys(req.body).length > 0) {
-    req._body = true; // Tell express.json() we already have the body
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, x-user-id');
+  if (req.method === 'OPTIONS') {
+    return res.status(204).end();
   }
   next();
 });
 
-app.use(express.json({ limit: '10mb' }));
-app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+// Safe body parsing - skip if serverless runtime already parsed it
+app.use((req, res, next) => {
+  if (req.body && typeof req.body === 'object' && Object.keys(req.body).length > 0) {
+    (req as any)._body = true;
+  }
+  next();
+});
+
+app.use(express.json({ limit: '50mb' }));
+app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 
 let isDbInitialized = false;
 
@@ -42,17 +45,15 @@ app.use("/api", apiRouter);
 app.use(apiRouter); // fallback
 
 // Global Error Handler
-app.use((err: any, req: any, res: any, next: any) => {
+app.use((err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {
   console.error("Global API Error:", err);
-  res.status(500).json({ 
-    success: false, 
-    error: "Internal Server API Error",
-    message: err?.message || String(err)
+  const status = err?.status || err?.statusCode || 500;
+  res.status(status).json({
+    success: false,
+    error: err?.message || "Internal Server API Error"
   });
 });
 
 export default function handler(req: any, res: any) {
   return app(req, res);
 }
-
-

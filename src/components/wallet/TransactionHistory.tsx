@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowUpRight, ArrowDownLeft, Sparkles } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
@@ -12,19 +12,48 @@ export interface Transaction {
 }
 
 export default function TransactionHistory() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
+  const [history, setHistory] = useState<Transaction[]>([]);
 
-  const history: Transaction[] = [
-    { id: '1', type: 'spend', amount: 10, description: t('tx.synastryConnection', 'Synastry Connection'), date: t('tx.today', 'Today') + ', 14:32' },
-    { id: '2', type: 'spend', amount: 5, description: t('tx.superMatchBoost', 'Super Match Boost'), date: t('tx.yesterday', 'Yesterday') + ', 09:12' },
-    { id: '3', type: 'purchase', amount: 550, description: t('tx.stardustPackage', 'Stardust Package') + ' (500 + 50)', date: 'Oct 12, 18:45' },
-  ];
+  useEffect(() => {
+    const fetchLedger = async () => {
+      const userId = localStorage.getItem('astralUserId') || 'guest_user';
+      try {
+        const res = await fetch('/api/tokens/ledger', { headers: { 'x-user-id': userId } });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data.ledger)) {
+          const mapped: Transaction[] = data.ledger.map((tx: any) => ({
+            id: tx.id,
+            type: tx.amount >= 0 ? 'purchase' : 'spend',
+            amount: Math.abs(tx.amount),
+            description: tx.reason,
+            date: new Date(tx.createdAt).toLocaleString(locale.startsWith('fa') ? 'fa-IR' : 'en-US', {
+              month: 'short',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit',
+            }),
+          }));
+          setHistory(mapped);
+        }
+      } catch {}
+    };
+    fetchLedger();
+    window.addEventListener('stardust-update', fetchLedger);
+    return () => window.removeEventListener('stardust-update', fetchLedger);
+  }, [locale]);
 
   return (
     <div className="bg-[#1a1a24] border border-white/5 p-5 rounded-2xl">
       <h3 className="font-semibold text-gray-300 uppercase tracking-widest text-xs mb-4">
         {t('wallet.history', 'Cosmic Ledger')}
       </h3>
+      {history.length === 0 ? (
+        <p className="text-xs text-gray-500 text-center py-4">
+          {locale.startsWith('fa') ? 'هنوز تراکنشی ثبت نشده است.' : 'No transactions recorded yet.'}
+        </p>
+      ) : (
       <div className="space-y-3">
         {history.map((tx, idx) => (
           <motion.div 
@@ -50,6 +79,7 @@ export default function TransactionHistory() {
           </motion.div>
         ))}
       </div>
+      )}
     </div>
   );
 }

@@ -1,33 +1,58 @@
 import { Router } from "express";
-import { GoogleGenAI, Type } from "@google/genai";
+import { Type, ThinkingLevel } from "@google/genai";
+import { getGeminiClient, isGeminiRateLimited, isQuotaOrRateLimitError, markGeminiRateLimited } from "../utils/gemini";
 
 export const adOracleRouter = Router();
 
-let ai: GoogleGenAI | null = null;
-function getAi() {
-  if (!ai && process.env.GEMINI_API_KEY) {
-    ai = new GoogleGenAI({
-      apiKey: process.env.GEMINI_API_KEY,
-      httpOptions: {
-        headers: {
-          'User-Agent': 'aistudio-build',
-        }
-      }
-    });
-  }
-  return ai;
-}
-
 let mockRotationCounter = 0;
+const adCache = new Map<number, { data: any; expiresAt: number }>();
+const AD_CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes per cycle slot
+
+const fallbacks = [
+  {
+    banner_type: "STORE_RECOMMENDATION",
+    priority: 1,
+    expires_in_seconds: 60,
+    content: {
+      title: "✨ 50% OFF Crystal Ball Reader",
+      cta_link: "https://store",
+      style: { bg_color: "#b45309", text_color: "#ffffff", animation_effect: "subtle-pulse" }
+    }
+  },
+  {
+    banner_type: "PAID_AD",
+    priority: 2,
+    expires_in_seconds: 60,
+    content: {
+      title: "🌟 Try Cosmic Dating App",
+      cta_link: "https://ad",
+      style: { bg_color: "#0f766e", text_color: "#ffffff", animation_effect: "none" }
+    }
+  },
+  {
+    banner_type: "CROSS_PROMO",
+    priority: 3,
+    expires_in_seconds: 60,
+    content: {
+      title: "🏋️ Try Calisthenics App",
+      cta_link: "https://cross",
+      style: { bg_color: "#4c1d95", text_color: "#ffffff", animation_effect: "subtle-pulse" }
+    }
+  }
+];
 
 adOracleRouter.post("/", async (req, res) => {
+  mockRotationCounter++;
+  const cycle = mockRotationCounter % 3;
+
+  const cached = adCache.get(cycle);
+  if (cached && cached.expiresAt > Date.now()) {
+    return res.json(cached.data);
+  }
+
   try {
-    let { userState } = req.body;
-    
-    // MOCK ROTATION for demonstration
-    mockRotationCounter++;
-    const cycle = mockRotationCounter % 3;
-    
+    let { userState } = req.body || {};
+
     if (!userState || Object.keys(userState).length <= 1) {
       if (cycle === 0) {
         userState = { activeStoreRecommendation: "Crystal Ball Reader 3000" };
@@ -37,7 +62,12 @@ adOracleRouter.post("/", async (req, res) => {
         userState = { activeCrossPromos: ["Calisthenics App", "Diet Tracker"] };
       }
     }
-    
+
+    const aiClient = getGeminiClient();
+    if (!aiClient || isGeminiRateLimited()) {
+      return res.json(fallbacks[cycle]);
+    }
+
     const prompt = `You are the Ad-Routing Oracle for our ecosystem. Based on the user's current session, state, and internal system events, you must decide what to display on the sticky Bottom Banner (AdBanner).
 
 Rules:
@@ -45,20 +75,16 @@ Rules:
 2. If no store recommendation is triggering, check the active paid ads array. If a valid ad exists, return "PAID_AD" with Priority 2. Return it with green or cyan colors.
 3. Default Fallback: If none of the above are active, return "CROSS_PROMO" with Priority 3, featuring one of our other portfolio apps (e.g., Calisthenics App). Return it with purple or blue colors.
 
-Make sure the "title" is catchy, and "expires_in_seconds" is 5 so we can rotate quickly.
+Make sure the "title" is catchy, and "expires_in_seconds" is 60.
 
 User State: ${JSON.stringify(userState || {})}
 `;
 
-    const aiClient = getAi();
-    if (!aiClient) {
-      return res.json({ success: true, ad: { title: "Cosmic Ad", message: "Discover the stars with Astral.", tokenReward: 5 }});
-    }
-
     const response = await aiClient.models.generateContent({
-      model: "gemini-2.5-flash",
+      model: "gemini-4-hydrogen",
       contents: prompt,
       config: {
+        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
         responseMimeType: "application/json",
         responseSchema: {
           type: Type.OBJECT,
@@ -95,35 +121,17 @@ User State: ${JSON.stringify(userState || {})}
 
     const text = response.text || "{}";
     const data = JSON.parse(text);
-    
-    // Force fast rotation for testing if model ignores prompt
-    data.expires_in_seconds = 8;
-    
-    res.json(data);
+    data.expires_in_seconds = 60;
+
+    adCache.set(cycle, { data, expiresAt: Date.now() + AD_CACHE_TTL_MS });
+    return res.json(data);
   } catch (error: any) {
-    const isRateLimit = error?.status === 429 || error?.message?.includes('429') || error?.message?.includes('Quota exceeded');
-    if (error?.status !== 503 && !isRateLimit) {
+    if (isQuotaOrRateLimitError(error)) {
+      markGeminiRateLimited(error);
+    } else {
       console.error("Ad Oracle Error:", error?.message || error);
     }
-    
-    // Fallback response with rotation
-    mockRotationCounter++;
-    const cycle = mockRotationCounter % 3;
-    const fallbacks = [
-      {
-        banner_type: "STORE_RECOMMENDATION", priority: 1, expires_in_seconds: 8,
-        content: { title: "✨ 50% OFF Crystal Ball Reader", cta_link: "https://store", style: { bg_color: "#b45309", text_color: "#ffffff", animation_effect: "subtle-pulse" } }
-      },
-      {
-        banner_type: "PAID_AD", priority: 2, expires_in_seconds: 8,
-        content: { title: "🌟 Try Cosmic Dating App", cta_link: "https://ad", style: { bg_color: "#0f766e", text_color: "#ffffff", animation_effect: "none" } }
-      },
-      {
-        banner_type: "CROSS_PROMO", priority: 3, expires_in_seconds: 8,
-        content: { title: "🏋️ Try Calisthenics App", cta_link: "https://cross", style: { bg_color: "#4c1d95", text_color: "#ffffff", animation_effect: "subtle-pulse" } }
-      }
-    ];
 
-    res.json(fallbacks[cycle]);
+    return res.json(fallbacks[cycle]);
   }
 });

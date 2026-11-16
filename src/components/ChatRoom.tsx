@@ -56,7 +56,7 @@ export default function ChatRoom() {
            }
         } catch {}
       }
-    });
+    }).catch(() => {});
 
     // We emulate a fake connection sequence
     setStatus('online');
@@ -142,11 +142,18 @@ export default function ChatRoom() {
     try {
       const res = await fetch('/api/chat/message', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'x-user-locale': locale,
+          'user_locale': locale
+        },
         body: JSON.stringify({
           userId: localStorage.getItem('astralUserId'),
           message: userInputText,
-          lang: locale
+          lang: locale,
+          userLocale: locale,
+          matchProfile: profile,
+          history: messages.slice(-6).map(m => ({ sender: m.sender, text: m.text }))
         })
       });
       const data = await res.json();
@@ -249,7 +256,7 @@ export default function ChatRoom() {
                   isMe ? "bg-mystic-purple text-white rounded-br-sm shadow-sm" : "bg-white/10 text-gray-100 rounded-bl-sm border border-white/5 shadow-sm"
                 )}
               >
-                <p>{msg.text}</p>
+                <p dir="auto">{msg.text}</p>
                 {msg.injectedQuestion && (
                    <div className="mt-3 bg-black/30 p-4 rounded-xl border border-white/10 space-y-3">
                      <p className="text-sm font-medium text-cosmic-gold italic">{msg.injectedQuestion.text}</p>
@@ -369,6 +376,7 @@ export default function ChatRoom() {
             </button>
             <div className="flex-1 bg-[#1a1a24] border border-white/10 rounded-2xl flex items-center min-h-[44px]">
               <textarea 
+                dir="auto"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => { if(e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(e); } }}

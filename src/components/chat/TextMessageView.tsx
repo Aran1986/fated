@@ -6,6 +6,6 @@ export interface TextMessageViewProps {
 
 export default function TextMessageView({ text }: TextMessageViewProps) {
   return (
-    <p className="whitespace-pre-wrap">{text}</p>
+    <p dir="auto" className="whitespace-pre-wrap">{text}</p>
   );
 }

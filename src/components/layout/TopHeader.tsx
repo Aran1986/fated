@@ -12,7 +12,7 @@ export default function TopHeader() {
 
   useEffect(() => {
     const fetchNotifs = async () => {
-      const userId = localStorage.getItem('astralUserId') || 'mock-user-id';
+      const userId = localStorage.getItem('astralUserId') || 'guest_user';
       try {
         const res = await fetch(`/api/notifications?userId=${userId}`);
         const data = await res.json();

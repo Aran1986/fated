@@ -23,7 +23,7 @@ export default function NotificationsScreen() {
 
   useEffect(() => {
     const fetchNotifications = async () => {
-      const userId = localStorage.getItem('astralUserId') || 'mock-user-id';
+      const userId = localStorage.getItem('astralUserId') || 'guest_user';
       try {
         const res = await fetch(`/api/notifications?userId=${userId}`);
         const data = await res.json();
@@ -44,7 +44,7 @@ export default function NotificationsScreen() {
     // Optimistic update
     setNotifications(prev => prev.map(n => n.id === notificationId ? { ...n, read: true } : n));
     
-    const userId = localStorage.getItem('astralUserId') || 'mock-user-id';
+    const userId = localStorage.getItem('astralUserId') || 'guest_user';
     try {
       await fetch('/api/notifications/read', {
         method: 'POST',
@@ -58,7 +58,7 @@ export default function NotificationsScreen() {
 
   const markAllAsRead = async () => {
     setNotifications(prev => prev.map(n => ({ ...n, read: true })));
-    const userId = localStorage.getItem('astralUserId') || 'mock-user-id';
+    const userId = localStorage.getItem('astralUserId') || 'guest_user';
     try {
       await fetch('/api/notifications/read-all', {
         method: 'POST',

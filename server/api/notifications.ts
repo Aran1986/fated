@@ -1,56 +1,97 @@
 import { Router } from "express";
 import { getDb } from "../db/postgres";
 
+export interface AppNotification {
+  id: string;
+  userId: string;
+  title: string;
+  body: string;
+  type: "system" | "red_flag_alert" | "boycott_alert" | "report_notice";
+  postId?: string;
+  read: boolean;
+  timestamp: string;
+}
+
+const dynamicNotifications: AppNotification[] = [];
+
+export function pushNotification(
+  userId: string,
+  payload: {
+    title: string;
+    body: string;
+    type: AppNotification["type"];
+    postId?: string;
+  }
+): AppNotification {
+  const notif: AppNotification = {
+    id: `notif_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+    userId: userId || "guest_user",
+    title: payload.title,
+    body: payload.body,
+    type: payload.type,
+    postId: payload.postId,
+    read: false,
+    timestamp: new Date().toISOString(),
+  };
+  dynamicNotifications.unshift(notif);
+  return notif;
+}
+
 export const notificationsRouter = Router();
 
 notificationsRouter.get("/", async (req, res) => {
-  const userId = req.query.userId as string;
-  if (!userId) {
-    return res.status(400).json({ error: "Missing userId" });
-  }
+  const userId = (req.query.userId as string) || "guest_user";
+
+  const userDynamic = dynamicNotifications.filter(
+    (n) => n.userId === userId || (userId === "guest_user" && n.userId === "mock-user-id")
+  );
 
   const db = getDb();
   if (db) {
     try {
-      // For demonstration, since we didn't add a notifications table in init, we'll try to sync or fallback
-      const result = await db.query(
-        "SELECT profile_data FROM global_social_profiles WHERE global_user_id = $1", 
+      await db.query(
+        "SELECT profile_data FROM global_social_profiles WHERE global_user_id = $1",
         [userId]
       );
-      // Dummy response based on DB successful query
-      const notifications = [
-        {
-          id: "1",
-          title: "Welcome to AstralMatcher!",
-          body: "Your cosmic journey begins. Update your profile to get more matches.",
-          type: "system",
-          read: false,
-          timestamp: new Date().toISOString()
-        }
-      ];
-      return res.json({ notifications });
     } catch (e: any) {
-      console.error('Notifications Error:', e);
-      return res.status(500).json({ error: "Database error" });
+      console.error("Notifications Error:", e);
     }
   }
 
-  res.json({ notifications: [] });
+  const welcomeNotification: AppNotification = {
+    id: "welcome_1",
+    userId,
+    title: "Welcome to AstralMatcher!",
+    body: "Your cosmic journey begins. Update your profile to get more matches.",
+    type: "system",
+    read: false,
+    timestamp: new Date(Date.now() - 3600 * 1000).toISOString(),
+  };
+
+  const notifications = [...userDynamic, welcomeNotification].sort(
+    (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
+  );
+
+  return res.json({ notifications });
 });
 
 notificationsRouter.post("/read", async (req, res) => {
-  const { userId, notificationId } = req.body;
+  const { userId, notificationId } = req.body || {};
   if (!userId) {
     return res.status(400).json({ error: "Missing userId" });
   }
-  
-  // Acknowledge read in Neon (dummy update for now)
+
+  const target = dynamicNotifications.find((n) => n.id === notificationId);
+  if (target) {
+    target.read = true;
+  }
+
   const db = getDb();
   if (db) {
     try {
-      await db.query("SELECT 1"); // Verify connection
-    } catch (e: any) {
-      return res.status(500).json({ error: "Database error" });
+      await db.query("SELECT 1");
+    } catch {
+      // non-fatal
     }
   }
 
@@ -58,10 +99,14 @@ notificationsRouter.post("/read", async (req, res) => {
 });
 
 notificationsRouter.post("/read-all", async (req, res) => {
-  const { userId } = req.body;
+  const { userId } = req.body || {};
   if (!userId) {
     return res.status(400).json({ error: "Missing userId" });
   }
+
+  dynamicNotifications.forEach((n) => {
+    if (n.userId === userId) n.read = true;
+  });
 
   res.json({ success: true });
 });

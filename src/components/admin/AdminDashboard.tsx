@@ -9,10 +9,12 @@ export default function AdminDashboard() {
   const { t } = useLanguage();
 
   const [bounties, setBounties] = useState<any[]>([]);
+  const [reports, setReports] = useState<any[]>([]);
   const navigate = useNavigate();
 
   useEffect(() => {
     fetchBounties();
+    fetchReports();
   }, []);
 
   const fetchBounties = async () => {
@@ -20,6 +22,14 @@ export default function AdminDashboard() {
       const res = await fetch('/api/admin/bounties');
       const data = await res.json();
       if (data.bounties) setBounties(data.bounties);
+    } catch(e) {}
+  };
+
+  const fetchReports = async () => {
+    try {
+      const res = await fetch('/api/feed/reports');
+      const data = await res.json();
+      if (data.reports) setReports(data.reports);
     } catch(e) {}
   };
 
@@ -90,6 +100,31 @@ export default function AdminDashboard() {
              </div>
            ))
          )}
+      </div>
+
+      <h3 className="font-bold text-gray-300 mb-4">Community Moderation Reports ({reports.length})</h3>
+      <div className="space-y-3 mb-8">
+        {reports.length === 0 ? (
+          <div className="text-gray-500 text-sm italic">No community reports submitted yet.</div>
+        ) : (
+          reports.map((rep) => (
+            <div key={rep.id} className="bg-[#1a1a24] border border-rose-500/30 p-4 rounded-2xl space-y-2">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-bold text-rose-400">Author: {rep.authorName}</span>
+                <span className="text-gray-400">Reporter: {rep.reporterName}</span>
+              </div>
+              <p className="text-xs text-gray-300 italic">Post: "{rep.postPreview}"</p>
+              <div className="text-xs text-rose-200 bg-rose-500/10 p-2.5 rounded-xl">
+                <span className="font-bold">Report Reason: </span>{rep.reason}
+              </div>
+              {rep.boycottReason && (
+                <div className="text-[11px] text-gray-400">
+                  <span className="font-semibold">Boycott Reason: </span>{rep.boycottReason}
+                </div>
+              )}
+            </div>
+          ))
+        )}
       </div>
 
       <h3 className="font-bold text-gray-300 mb-4">{t("admin.recentlyProcessed", "Recently Processed")}</h3>

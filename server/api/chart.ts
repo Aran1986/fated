@@ -1,9 +1,13 @@
 import { Router } from 'express';
 import { seededRandom, hashString } from '../utils/crypto';
 import { getZodiacSign } from '../utils/astrology';
-import { GoogleGenAI } from '@google/genai';
+import { Type, ThinkingLevel } from '@google/genai';
+import { getGeminiClient, isGeminiRateLimited, isQuotaOrRateLimitError, markGeminiRateLimited } from '../utils/gemini';
 
 export const chartRouter = Router();
+
+const deepChartCache = new Map<string, { data: any; expiresAt: number }>();
+const DEEP_CHART_CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
 
 const horoscopeTemplates = {
   daily: [
@@ -105,28 +109,78 @@ chartRouter.get("/deep", async (req, res) => {
     signFa = farsiMap[sign] || sign;
   }
 
+  const cacheKey = `${sign}:${isFa ? 'fa' : 'en'}`;
+  const cached = deepChartCache.get(cacheKey);
+  if (cached && cached.expiresAt > Date.now()) {
+    return res.json({ data: cached.data });
+  }
+
   try {
-    if (process.env.GEMINI_API_KEY) {
-      const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+    const ai = getGeminiClient();
+    if (ai && !isGeminiRateLimited()) {
       const prompt = `You are a talented astrologer providing a "deep chart reading". 
 Provide 4 short paragraphs (Core Identity, The Shadow Self, Career Path, Romantic Destiny) based on the sun sign: ${sign}.
-Language: ${isFa ? 'Persian (Farsi)' : 'English'}.
-Return EXACTLY a JSON object with these exact keys: "core", "shadow", "career", "romantic". 
-Inside each, put "title" (the title of the section in the requested language) and "content" (the generated reading paragraph).`;
+Language: ${isFa ? 'Persian (Farsi)' : 'English'}.`;
       
       const response = await ai.models.generateContent({
-        model: 'gemini-2.5-flash',
+        model: 'gemini-4-hydrogen',
         contents: prompt,
-        config: { responseMimeType: "application/json" }
+        config: {
+          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: Type.OBJECT,
+            properties: {
+              core: {
+                type: Type.OBJECT,
+                properties: {
+                  title: { type: Type.STRING },
+                  content: { type: Type.STRING }
+                },
+                required: ["title", "content"]
+              },
+              shadow: {
+                type: Type.OBJECT,
+                properties: {
+                  title: { type: Type.STRING },
+                  content: { type: Type.STRING }
+                },
+                required: ["title", "content"]
+              },
+              career: {
+                type: Type.OBJECT,
+                properties: {
+                  title: { type: Type.STRING },
+                  content: { type: Type.STRING }
+                },
+                required: ["title", "content"]
+              },
+              romantic: {
+                type: Type.OBJECT,
+                properties: {
+                  title: { type: Type.STRING },
+                  content: { type: Type.STRING }
+                },
+                required: ["title", "content"]
+              }
+            },
+            required: ["core", "shadow", "career", "romantic"]
+          }
+        }
       });
       
       if (response.text) {
         const parsed = JSON.parse(response.text);
+        deepChartCache.set(cacheKey, { data: parsed, expiresAt: Date.now() + DEEP_CHART_CACHE_TTL_MS });
         return res.json({ data: parsed });
       }
     }
-  } catch (err) {
-    console.error("AI Chart Error:", err);
+  } catch (err: any) {
+    if (isQuotaOrRateLimitError(err)) {
+      markGeminiRateLimited(err);
+    } else {
+      console.error("AI Chart Error:", err?.message || err);
+    }
   }
 
   const coreTexts = isFa ? [

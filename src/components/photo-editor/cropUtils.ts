@@ -15,18 +15,36 @@ export const getCroppedImg = (
         return reject(new Error('No 2d context'));
       }
 
-      // set canvas size to match the bounding box
-      canvas.width = pixelCrop.width;
-      canvas.height = pixelCrop.height;
+      const maxDim = 800;
+      let targetWidth = pixelCrop.width;
+      let targetHeight = pixelCrop.height;
+      if (targetWidth > maxDim || targetHeight > maxDim) {
+        const scale = maxDim / Math.max(targetWidth, targetHeight);
+        targetWidth = Math.round(targetWidth * scale);
+        targetHeight = Math.round(targetHeight * scale);
+      }
+
+      // set canvas size to match the scaled bounding box
+      canvas.width = targetWidth;
+      canvas.height = targetHeight;
 
       // apply filter
       ctx.filter = filter;
 
-      // draw image
-      ctx.translate(-pixelCrop.x, -pixelCrop.y);
-      ctx.drawImage(image, 0, 0);
+      // draw cropped & scaled image
+      ctx.drawImage(
+        image,
+        pixelCrop.x,
+        pixelCrop.y,
+        pixelCrop.width,
+        pixelCrop.height,
+        0,
+        0,
+        targetWidth,
+        targetHeight
+      );
 
-      resolve(canvas.toDataURL('image/jpeg'));
+      resolve(canvas.toDataURL('image/jpeg', 0.8));
     };
     image.onerror = (error) => reject(error);
   });

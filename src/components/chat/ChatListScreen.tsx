@@ -46,7 +46,7 @@ export default function ChatListScreen() {
         isTyping: idx === 0
       }));
       setChats(mockChats);
-    });
+    }).catch(() => setChats([]));
   }, []);
 
   const filteredChats = chats.filter(c => c.name.toLowerCase().includes(searchQuery.toLowerCase()));

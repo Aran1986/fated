@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { coreDB } from '../db/core';
 import { getDb } from '../db/postgres';
+import { TokenService } from '../services/TokenService';
 
 export const socialRouter = Router();
 
@@ -43,9 +44,89 @@ socialRouter.get("/me", async (req, res) => {
     res.json({ user: { id: "me", full_name: "Cosmic Explorer", profile_picture_url: "", sun_sign: 'Leo', moon_sign: 'Cancer', ascendant_sign: 'Scorpio', life_path_number: 7, bio: '', photos: [] }});
   }
 });
-socialRouter.get("/wallet/:id", (req, res) => res.json({ balance: 1500 }));
-socialRouter.get("/bounties", (req, res) => res.json({ items: [] }));
-socialRouter.get("/admin/bounties", (req, res) => res.json({ items: [] }));
+interface BountySubmission {
+  id: string;
+  userId: string;
+  url: string;
+  type: string;
+  reward: number;
+  status: 'pending' | 'approved' | 'rejected';
+  createdAt: number;
+}
+
+const bountyStore: BountySubmission[] = [];
+
+function detectBountyType(url: string): { type: string; reward: number } {
+  const lower = url.toLowerCase();
+  if (lower.includes('youtube.com') || lower.includes('youtu.be')) {
+    return { type: 'youtube_video', reward: 100 };
+  }
+  if (lower.includes('instagram.com/stories') || lower.includes('reddit.com')) {
+    return { type: 'ig_story', reward: 2 };
+  }
+  if (lower.includes('instagram.com') || lower.includes('tiktok.com') || lower.includes('x.com') || lower.includes('twitter.com')) {
+    return { type: 'social_post', reward: 20 };
+  }
+  return { type: 'social_post', reward: 20 };
+}
+
+socialRouter.get("/wallet/:id", (req, res) => res.json({ balance: TokenService.getBalance(req.params.id) }));
+
+socialRouter.get("/bounties", (req, res) => res.json({ bounties: bountyStore }));
+
+socialRouter.get("/bounties/:userId", (req, res) => {
+  const userBounties = bountyStore.filter(b => b.userId === req.params.userId);
+  res.json({ bounties: userBounties });
+});
+
+socialRouter.post("/bounties", (req, res) => {
+  const { userId, url } = req.body || {};
+  if (!url || typeof url !== 'string') {
+    return res.status(400).json({ error: "Please provide a valid URL." });
+  }
+  const trimmedUrl = url.trim();
+  if (!/^https?:\/\/.+/i.test(trimmedUrl)) {
+    return res.status(400).json({ error: "URL must start with http:// or https://" });
+  }
+  const actualUserId = userId || 'anonymous';
+  const duplicate = bountyStore.find(b => b.url === trimmedUrl);
+  if (duplicate) {
+    return res.status(400).json({ error: "This link has already been submitted." });
+  }
+
+  const { type, reward } = detectBountyType(trimmedUrl);
+  const submission: BountySubmission = {
+    id: `bounty_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+    userId: actualUserId,
+    url: trimmedUrl,
+    type,
+    reward,
+    status: 'pending',
+    createdAt: Date.now()
+  };
+  bountyStore.push(submission);
+  res.json({ success: true, bounty: submission });
+});
+
+socialRouter.get("/admin/bounties", (req, res) => res.json({ bounties: bountyStore }));
+
+socialRouter.post("/admin/bounties/:id/:action", (req, res) => {
+  const { id, action } = req.params;
+  const bounty = bountyStore.find(b => b.id === id);
+  if (!bounty) {
+    return res.status(404).json({ error: "Bounty not found" });
+  }
+  if (action !== 'approve' && action !== 'reject') {
+    return res.status(400).json({ error: "Invalid action" });
+  }
+  if (bounty.status === 'pending') {
+    bounty.status = action === 'approve' ? 'approved' : 'rejected';
+    if (action === 'approve') {
+      TokenService.addTransaction(bounty.userId, bounty.reward, `Social bounty approved (${bounty.type})`, 'social_share');
+    }
+  }
+  res.json({ success: true, bounty });
+});
 
 socialRouter.post("/likes/unblur", (req, res) => res.json({ success: true }));
 socialRouter.post("/nearby/unlock-location", (req, res) => res.json({ success: true }));

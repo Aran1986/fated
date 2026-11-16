@@ -2,9 +2,13 @@ import { Router } from 'express';
 import { seededRandom, hashString } from '../utils/crypto';
 import { getNextCattellQuestion } from '../utils/cattell';
 import { coreDB } from '../db/core';
-import { GoogleGenAI } from '@google/genai';
+import { generateGeminiText } from '../utils/gemini';
+import { calculateSynastry, ZODIAC_FA } from '../utils/astrology';
+import { TokenService } from '../services/TokenService';
 
 export const crushRouter = Router();
+
+const crushCache = new Map<string, { score: number; text: string; userSign: string; partnerSign: string; expiresAt: number }>();
 
 // Small celebrity database with predefined personality traits (0-30 scale for illustrative purposes)
 const CELEBRITIES = [
@@ -17,7 +21,7 @@ const CELEBRITIES = [
 
 crushRouter.get("/personality-question", async (req, res) => {
   const lang = req.query.lang as string || 'en';
-  const userId = req.query.userId as string || 'anonymous';
+  const userId = req.query.userId as string || 'guest_user';
   const userLogs = await coreDB.getCattellLogs(userId);
   const question = getNextCattellQuestion(userLogs, lang);
 
@@ -38,9 +42,8 @@ crushRouter.post("/personality-match", async (req, res) => {
     device_battery_pct
   } = req.body;
 
-  const actualUserId = userId || 'anonymous';
+  const actualUserId = userId || 'guest_user';
   
-  // 1. Log this exact answer
   if (question_core_id && variant_id) {
     const logEntry = {
       id: Date.now().toString(),
@@ -56,30 +59,20 @@ crushRouter.post("/personality-match", async (req, res) => {
     await coreDB.insertCattellLog(logEntry);
   }
 
-  // 2. Fetch all logs to calculate a real user personality profile
   const userLogs = await coreDB.getCattellLogs(actualUserId);
   const userProfile: Record<string, number> = {};
   
-  // Build profile based on factors (assuming factors map to our trait names, or just aggregate)
-  let count = 0;
   userLogs.forEach(log => {
-      // Very basic scoring: Add selected score (0,1,2). We need the factor. 
-      // For a real implementation, we would look up the factor for the question_core_id.
-      // We will simulate the lookup by using a hash of the question_id to pick a trait.
       const traits = ["Warmth", "Liveliness", "Social Boldness", "Privateness", "Openness to Change"];
       const factorIndex = Math.abs(hashString(log.question_id)) % traits.length;
       const traitName = traits[factorIndex];
-      
-      userProfile[traitName] = (userProfile[traitName] || 0) + (log.selected_score * 5); // amplify score
-      count++;
+      userProfile[traitName] = (userProfile[traitName || 'Warmth'] || 0) + (log.selected_score * 5);
   });
 
-  // Default to 15 for unseen traits
   ["Warmth", "Liveliness", "Social Boldness", "Privateness", "Openness to Change"].forEach(t => {
       if (!userProfile[t]) userProfile[t] = 15;
   });
 
-  // 3. Find closest celebrity match based on Euclidean distance
   let bestMatch = CELEBRITIES[0];
   let highestPercentage = 0;
 
@@ -89,10 +82,9 @@ crushRouter.post("/personality-match", async (req, res) => {
      for (const trait in celeb.traits) {
          const diff = Math.abs(celeb.traits[trait as keyof typeof celeb.traits] - userProfile[trait]);
          diffSum += diff;
-         maxDiffSum += 30; // approx max diff
+         maxDiffSum += 30;
      }
      
-     // 100% means 0 diff
      const matchPercentage = 100 - ((diffSum / maxDiffSum) * 100);
      if (matchPercentage > highestPercentage) {
          highestPercentage = matchPercentage;
@@ -100,57 +92,125 @@ crushRouter.post("/personality-match", async (req, res) => {
      }
   });
 
-  // Clamp percentage to look realistic 
-  const finalScore = Math.min(99, Math.max(50, Math.round(highestPercentage)));
+  const finalScore = Math.min(95, Math.max(48, Math.round(highestPercentage)));
+  const rawLocale = req.body?.locale || req.body?.userLocale || req.headers['x-user-locale'] || 'en';
+  const isFaPersonality = String(rawLocale).toLowerCase().startsWith('fa');
+  const personalityText = isFaPersonality
+    ? `بر اساس ویژگی‌های شخصیتی و روحی که از تو سنجیده شد، فرکانس درونی تو بیشترین شباهت و هماهنگی را با ${bestMatch.name} دارد.`
+    : `Based on your deeper psychological alignment, your frequency closely mirrors the essence of ${bestMatch.name}.`;
 
   res.json({
       celebName: bestMatch.name,
       score: finalScore,
-      user_measured_traits: userProfile // proving we calculated
+      text: personalityText,
+      user_measured_traits: userProfile
   });
 });
 
 crushRouter.post("/calculate", async (req, res) => {
-  const { partnerName, partnerDob, locale } = req.body;
-  const isFa = locale === "fa";
-  const scoreRng = seededRandom(hashString(partnerName + partnerDob));
-  const score = Math.floor(scoreRng() * 30 + 70); // 70 to 99
+  const { userId, partnerName, partnerDob, userDob, userSunSign, locale, userLocale } = req.body || {};
+  const actualUserId = (typeof userId === 'string' && userId.trim()) ? userId.trim() : 'guest_user';
+  const rawLocale = locale || userLocale || req.headers['x-user-locale'] || 'en';
+  const isFa = String(rawLocale).toLowerCase().startsWith('fa') || /[\u0600-\u06FF]/.test(String(partnerName || ''));
 
-  try {
-    if (process.env.GEMINI_API_KEY) {
-      const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-      const prompt = `You are a mystical astrologer. The user is checking compatibility with their crush.
-Crush Name: ${partnerName}
-Language: ${isFa ? 'Persian (Farsi)' : 'English'}.
-Write a short, engaging 2-sentence astrological compatibility reading based on the name/info. Ensure it matches the score of ${score}/100.
-Return only the text response without formatting.`;
-      
-      const response = await ai.models.generateContent({
-        model: 'gemini-2.5-flash',
-        contents: prompt,
-      });
-      if (response.text) {
-        return res.json({ score, text: response.text });
-      }
-    }
-  } catch (error) {
-    console.error("AI Crush Calculate Error:", error);
+  // 1. Check & deduct 1 Stardust token
+  const spendRes = await TokenService.spendTokensAsync(actualUserId, 1, `Crush Synastry: ${partnerName || 'Match'}`);
+  if (!spendRes.success) {
+    return res.status(402).json({
+      error: isFa
+        ? 'موجودی استارداست شما کافی نیست. برای تست سازگاری حداقل ۱ استارداست لازم است.'
+        : 'Insufficient Stardust balance. You need at least 1 Stardust to calculate alignment.',
+      balance: spendRes.balance,
+    });
   }
 
-  const textsFa = [
-    `امواج کیهانی نشان می‌دهد که فرکانس شما با این شخص در یک هارمونی خارق‌العاده قرار دارد. انرژی‌های ستارگان برای این ارتباط لبخند می‌زنند و پیوندی عمیق را وعده می‌دهند.`,
-    `چارت ستاره‌ای شما با او همگام است. هرچند که در ابتدا ممکن است چالش‌های کوچکی وجود داشته باشد، اما این تضادهاست که آتش این کشش را زنده نگه می‌دارد. سازگاری روحی بسیار بالایی دارید.`,
-    `انرژی ماهِ شما و او داستان جذابی را روایت می‌کند. پیوند شما با این شخص فراتر از یک جذابیت ساده است؛ یک هم‌ترازی ارتعاشی قوی در سطوح ناخودآگاه جریان دارد.`
-  ];
+  // 2. Compute real astrological synastry score based on both birth dates/signs
+  const synastry = calculateSynastry({
+    userDob: userDob || '',
+    userSign: userSunSign || '',
+    partnerDob: String(partnerDob || '1990-01-01'),
+    partnerName: String(partnerName || 'Crush'),
+  });
 
-  const textsEn = [
-    `The cosmic waves indicate your frequency aligns remarkably well with this person. The stellar energies smile upon this connection, promising a deep energetic bond.`,
-    `Your natal chart deeply synchronizes with theirs. Though minor challenges may exist, friction keeps the spark alive. Your spiritual compatibility is profound.`,
-    `The lunar energies between you two weave a fascinating tale. This is more than surface attraction; a strong vibrational alignment exists on a subconscious level.`
-  ];
+  const { score, userSign, partnerSign, userElement, partnerElement, aspectName } = synastry;
+  const cacheKey = `${userSign}:${partnerName}:${partnerDob}:${isFa ? 'fa' : String(rawLocale).toLowerCase()}`;
+  const cached = crushCache.get(cacheKey);
+  if (cached && cached.expiresAt > Date.now()) {
+    return res.json({
+      score: cached.score,
+      text: cached.text,
+      balance: spendRes.balance,
+      userSign: cached.userSign,
+      partnerSign: cached.partnerSign,
+    });
+  }
 
-  const texts = isFa ? textsFa : textsEn;
-  const text = texts[Math.floor(scoreRng() * texts.length)];
-  
-  res.json({ score, text });
+  const targetLanguage = isFa ? 'Persian (Farsi)' : String(rawLocale);
+  const aiText = await generateGeminiText({
+    contents: `You are a thoughtful, natural-sounding astrologer. The user is checking compatibility with their crush.
+User Sun Sign: ${userSign} (${userElement})
+Crush Name: ${partnerName}
+Crush Sun Sign: ${partnerSign} (${partnerElement})
+Astrological Aspect: ${aspectName}
+Calculated Compatibility Score: ${score}/100
+Write a warm, natural, realistic 2-sentence astrological compatibility reading in ${targetLanguage} that genuinely reflects why the score is ${score}% (highlighting harmony if high, balanced friction if mid-range, or differing rhythms if lower). Avoid clichés.`,
+    systemInstruction: isFa
+      ? 'فقط به فارسی روان، طبیعی و امروزی پاسخ بده. از لحن کتابی و تصنعی پرهیز کن و دقیقاً متناسب با درصد واقعی و نشان‌های تولد توضیح بده.'
+      : `Reply strictly in the language for locale "${targetLanguage}" with a warm, natural tone matching the real ${score}% compatibility.`,
+  });
+
+  if (aiText && (!isFa || /[\u0600-\u06FF]/.test(aiText))) {
+    crushCache.set(cacheKey, { score, text: aiText, userSign, partnerSign, expiresAt: Date.now() + 60 * 60 * 1000 });
+    return res.json({
+      score,
+      text: aiText,
+      balance: spendRes.balance,
+      userSign,
+      partnerSign,
+    });
+  }
+
+  // Realistic, score-tiered fallbacks referencing real Sun signs
+  const userSignFa = ZODIAC_FA[userSign] || userSign;
+  const partnerSignFa = ZODIAC_FA[partnerSign] || partnerSign;
+  const rng = seededRandom(hashString(`${userSign}:${partnerName}:${partnerDob}`));
+
+  let text = '';
+  if (isFa) {
+    if (score >= 80) {
+      const highFa = [
+        `بین خورشید تو در ${userSignFa} و ${partnerName} (${partnerSignFa}) هماهنگی بالایی وجود داره؛ نوعی هم‌فرکانسی که ارتباط رو هم صمیمی و هم پرانرژی می‌کنه.`,
+        `نشان ${userSignFa} و ${partnerSignFa} خیلی خوب هم‌دیگر رو تکمیل می‌کنن؛ با وجود تفاوت‌های جزئی، درک متقابل و کشش طبیعی بینتون قوی دیده می‌شه.`,
+      ];
+      text = highFa[Math.floor(rng() * highFa.length)];
+    } else if (score >= 55) {
+      const midFa = [
+        `رابطه ${userSignFa} با ${partnerSignFa} ترکیبی از کشش و چالش‌های جذابه؛ یعنی اگر برای درک سبک متفاوت ${partnerName} وقت بذارید، تعادل جالبی می‌سازید.`,
+        `تفاوت عنصر بین ${userSignFa} و ${partnerSignFa} باعث می‌شه گاهی ریتم تصمیم‌گیریتون فرق کنه، ولی همین تفاوت می‌تونه باعث رشد و جذابیت رابطه بشه.`,
+      ];
+      text = midFa[Math.floor(rng() * midFa.length)];
+    } else {
+      const lowFa = [
+        `خورشید تو در ${userSignFa} و ${partnerName} در ${partnerSignFa} ریتم و اولویت‌های متفاوتی دارن؛ این رابطه برای دوام آوردن به صبر و گفتگوی خیلی شفاف نیاز داره.`,
+        `بین انرژی ${userSignFa} و ${partnerSignFa} اصطکاک طبیعی دیده می‌شه؛ ممکنه جاذبه اولیه وجود داشته باشه، ولی سبک عاطفی و نگاهتون به زندگی فاصله داره.`,
+      ];
+      text = lowFa[Math.floor(rng() * lowFa.length)];
+    }
+  } else {
+    if (score >= 80) {
+      text = `Your ${userSign} energy and ${partnerName}'s ${partnerSign} chart line up smoothly—there's strong natural chemistry and an easy emotional rhythm between you.`;
+    } else if (score >= 55) {
+      text = `A ${userSign}–${partnerSign} pairing brings both spark and contrast. You and ${partnerName} approach things differently, which can keep things interesting if you meet halfway.`;
+    } else {
+      text = `With your ${userSign} sun alongside ${partnerName}'s ${partnerSign} placement, your pacing and instincts pull in different directions—building closeness here takes extra patience.`;
+    }
+  }
+
+  return res.json({
+    score,
+    text,
+    balance: spendRes.balance,
+    userSign,
+    partnerSign,
+  });
 });

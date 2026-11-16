@@ -76,6 +76,7 @@ export default function ChatInputPanel({ onSendMessage, onSendVoiceNote, onAttac
         ) : (
           <div className="flex-1 bg-[#1a1a24] border border-white/10 rounded-2xl flex items-center min-h-[44px]">
             <textarea 
+              dir="auto"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}

@@ -16,8 +16,7 @@ export default function WalletDashboard() {
 
   useEffect(() => {
     const fetchBalance = async () => {
-       const userId = localStorage.getItem('astralUserId');
-       if (!userId) return;
+       const userId = localStorage.getItem('astralUserId') || 'guest_user';
        try {
           const res = await fetch(`/api/tokens/balance`, { headers: {'x-user-id': userId} });
           if (res.ok) {
@@ -27,6 +26,8 @@ export default function WalletDashboard() {
        } catch {}
     };
     fetchBalance();
+    window.addEventListener('stardust-update', fetchBalance);
+    return () => window.removeEventListener('stardust-update', fetchBalance);
   }, [showWinWin]); // refresh balance when they return from win-win modal
 
   const handleTokenGained = (amount: number) => {

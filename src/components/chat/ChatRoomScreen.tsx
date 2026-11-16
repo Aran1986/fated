@@ -26,16 +26,16 @@ interface LocalMessage extends MessageData {
 export default function ChatRoomScreen() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const [profile, setProfile] = useState<any>(null);
-  const [status, setStatus] = useState('online');
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
   const [isPhotoModalOpen, setIsPhotoModalOpen] = useState(false);
   const [isOptionsModalOpen, setIsOptionsModalOpen] = useState(false);
   const [selectedMessageId, setSelectedMessageId] = useState<string | null>(null);
   const [replyingTo, setReplyingTo] = useState<LocalMessage | null>(null);
   
-  const { messages: socketMessages, isConnected, sendMessage } = useChatSocket(id);
+  const { messages: socketMessages, isConnected, isTyping, sendMessage } = useChatSocket(id, profile, locale);
+  const status = isTyping ? 'typing...' : 'online';
   const [localMessages, setLocalMessages] = useState<LocalMessage[]>([]);
   
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -52,7 +52,7 @@ export default function ChatRoomScreen() {
            }
         } catch {}
       }
-    });
+    }).catch(() => {});
   }, [id]);
 
   useEffect(() => {
@@ -129,7 +129,7 @@ export default function ChatRoomScreen() {
           );
         })}
         
-        {status === 'typing...' && (
+        {isTyping && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex w-16 bg-white/5 p-3 rounded-2xl rounded-bl-sm border border-white/5 gap-1.5 items-center">
             <span className="w-1.5 h-1.5 bg-mystic-purple rounded-full animate-bounce [animation-delay:-0.3s]"></span>
             <span className="w-1.5 h-1.5 bg-mystic-purple rounded-full animate-bounce [animation-delay:-0.15s]"></span>

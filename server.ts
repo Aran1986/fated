@@ -10,9 +10,20 @@ async function startServer() {
 
   await initDatabase();
 
-  app.use(express.json());
+  app.use(express.json({ limit: '50mb' }));
+  app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 
   app.use("/api", apiRouter);
+
+  // Ensure /api errors (such as PayloadTooLargeError or invalid JSON) always return JSON, never HTML
+  app.use("/api", (err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {
+    console.error("API Error:", err);
+    const status = err?.status || err?.statusCode || 500;
+    res.status(status).json({
+      success: false,
+      error: err?.message || "Internal Server API Error"
+    });
+  });
 
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({

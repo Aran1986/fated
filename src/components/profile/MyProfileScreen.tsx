@@ -44,12 +44,14 @@ export default function MyProfileScreen() {
   }, []);
 
   const handleSave = async () => {
-    const userId = localStorage.getItem('astralUserId');
-    await fetch('/api/profile', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userId, bio, photos })
-    });
+    const userId = localStorage.getItem('astralUserId') || 'guest_user';
+    try {
+      await fetch('/api/profile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ userId, bio, photos })
+      });
+    } catch {}
     setIsEditing(false);
   };
 

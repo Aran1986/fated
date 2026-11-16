@@ -12,7 +12,10 @@ export default function TarotDeckView() {
   const { t, locale } = useLanguage();
 
   useEffect(() => {
-    fetch(`/api/tarot/3card?locale=${locale}`).then(res => res.json()).then(data => setCards(data.spread));
+    fetch(`/api/tarot/3card?locale=${locale}`)
+      .then(res => res.json())
+      .then(data => { if (data.spread) setCards(data.spread); })
+      .catch(() => {});
   }, [locale]);
 
   const handleReveal = (index: number) => {
