@@ -26,7 +26,7 @@ export function useChatSocket(roomId: string | undefined, matchProfile?: any, lo
     const isFa = locale.startsWith('fa');
     const isAr = locale.startsWith('ar');
 
-    setTimeout(() => {
+    const timerId = setTimeout(() => {
       if (mounted) {
         const initialThem = isFa
           ? 'سلام! امتیاز هماهنگی‌مون ۹۲٪ شده، خیلی جالبه!'
@@ -39,10 +39,14 @@ export function useChatSocket(roomId: string | undefined, matchProfile?: any, lo
             ? 'نعم رأيت ذلك! طاقة جميلة ✨'
             : 'I saw that! Total cosmic alignment ✨';
 
-        setMessages([
-          { id: '1', senderId: 'them', text: initialThem, timestamp: new Date(Date.now() - 100000).toISOString() },
-          { id: '2', senderId: 'me', text: initialMe, timestamp: new Date(Date.now() - 50000).toISOString() }
-        ]);
+        setMessages((prev) =>
+          prev.length > 0 && messagesRef.current.some((m) => m.id !== '1' && m.id !== '2')
+            ? prev
+            : [
+                { id: '1', senderId: 'them', text: initialThem, timestamp: new Date(Date.now() - 100000).toISOString() },
+                { id: '2', senderId: 'me', text: initialMe, timestamp: new Date(Date.now() - 50000).toISOString() }
+              ]
+        );
       }
     }, 300);
 
@@ -57,6 +61,7 @@ export function useChatSocket(roomId: string | undefined, matchProfile?: any, lo
 
     return () => {
       mounted = false;
+      clearTimeout(timerId);
       setIsConnected(false);
       window.removeEventListener('astral-chat-message', handleNewMessage);
     };
@@ -94,7 +99,7 @@ export function useChatSocket(roomId: string | undefined, matchProfile?: any, lo
           'user_locale': locale
         },
         body: JSON.stringify({
-          userId: localStorage.getItem('astralUserId') || 'anonymous',
+          userId: localStorage.getItem('astralUserId') || 'guest_user',
           message: trimmed,
           lang: locale,
           userLocale: locale,

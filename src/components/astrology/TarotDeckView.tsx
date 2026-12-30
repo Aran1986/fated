@@ -9,6 +9,7 @@ export default function TarotDeckView() {
   const [revealed, setRevealed] = useState<Record<number, boolean>>({});
   const [interpretation, setInterpretation] = useState<string | null>(null);
   const [isInterpreting, setIsInterpreting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const { t, locale } = useLanguage();
 
   useEffect(() => {
@@ -24,22 +25,26 @@ export default function TarotDeckView() {
     setRevealed(next);
     if (Object.keys(next).length === 3 && cards.length === 3) {
       setIsInterpreting(true);
+      setErrorMsg(null);
       fetch('/api/tarot/interpret', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ cards, userId: localStorage.getItem('astralUserId'), userLocale: locale })
+        body: JSON.stringify({ cards, userId: localStorage.getItem('astralUserId') || 'guest_user', userLocale: locale })
       })
         .then(async res => {
           window.dispatchEvent(new Event('stardust-update'));
           const data = await res.json();
           if (!res.ok) {
-              alert(data.error || "Matrix Error");
+            setErrorMsg(data.error || "Matrix Error");
           } else {
-              setInterpretation(data.interpretation);
+            setInterpretation(data.interpretation);
           }
           setIsInterpreting(false);
         })
-        .catch(() => setIsInterpreting(false));
+        .catch(() => {
+          setErrorMsg(locale.startsWith('fa') ? 'خطا در دریافت تفسیر تاروت.' : 'Failed to interpret tarot reading.');
+          setIsInterpreting(false);
+        });
     }
   };
 
@@ -65,6 +70,12 @@ export default function TarotDeckView() {
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="text-center py-6 border-t border-white/10">
              <Sparkles className="w-6 h-6 animate-spin mx-auto mb-3 text-mystic-purple" />
              <p className="font-serif text-gray-400 italic">{t('tarot.interpreting', 'The Oracle is interpreting your timeline...')}</p>
+          </motion.div>
+        )}
+
+        {errorMsg && !isInterpreting && (
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="p-4 rounded-2xl bg-red-500/15 border border-red-500/30 text-red-200 text-xs text-center">
+            {errorMsg}
           </motion.div>
         )}
         

@@ -23,6 +23,7 @@ export default function Onboarding() {
     birthDate: prefillDate, birthTime: prefillTime, birthPlace: '', photoUrl: '', bio: '', fullName: prefillName || 'Test User'
   });
   const [isLoading, setIsLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [signs, setSigns] = useState({ sun: '', moon: '', rising: '' });
 
   useEffect(() => {
@@ -49,8 +50,9 @@ export default function Onboarding() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMsg(null);
     if (!formData.birthDate || !formData.birthTime || !formData.birthPlace) {
-      alert(t('onboarding.alertMissing', "Please select your complete date and time of birth, and enter your city."));
+      setErrorMsg(t('onboarding.alertMissing', "Please select your complete date and time of birth, and enter your city."));
       return;
     }
     
@@ -75,9 +77,9 @@ export default function Onboarding() {
             localStorage.setItem('astralRisingSign', data.signs.rising);
             setSigns(data.signs);
           }
+          window.dispatchEvent(new Event('stardust-update'));
         } else {
-          // If registration actually failed:
-          alert(data.error || "Registration failed.");
+          setErrorMsg(data.error || "Registration failed.");
         }
       })
       .catch(err => {
@@ -140,6 +142,12 @@ export default function Onboarding() {
                 <h1 className="font-display text-3xl font-bold mb-2">{t('onboarding.finalTitle', 'Final Alignment')}</h1>
                 <p className="text-gray-400">{t('onboarding.finalDesc', 'Enter your precise birth details to calculate your chart.')}</p>
               </div>
+
+              {errorMsg && (
+                <div className="mb-4 p-3 rounded-xl bg-red-500/15 border border-red-500/30 text-red-200 text-xs text-center">
+                  {errorMsg}
+                </div>
+              )}
 
               <BirthDataStep 
                 formData={formData}

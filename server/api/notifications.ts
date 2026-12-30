@@ -1,5 +1,4 @@
 import { Router } from "express";
-import { getDb } from "../db/postgres";
 
 export interface AppNotification {
   id: string;
@@ -13,6 +12,16 @@ export interface AppNotification {
 }
 
 const dynamicNotifications: AppNotification[] = [];
+const readNotificationIds = new Map<string, Set<string>>();
+
+function getReadSet(userId: string): Set<string> {
+  let set = readNotificationIds.get(userId);
+  if (!set) {
+    set = new Set<string>();
+    readNotificationIds.set(userId, set);
+  }
+  return set;
+}
 
 export function pushNotification(
   userId: string,
@@ -41,22 +50,16 @@ export const notificationsRouter = Router();
 
 notificationsRouter.get("/", async (req, res) => {
   const userId = (req.query.userId as string) || "guest_user";
+  const readSet = getReadSet(userId);
 
-  const userDynamic = dynamicNotifications.filter(
-    (n) => n.userId === userId || (userId === "guest_user" && n.userId === "mock-user-id")
-  );
-
-  const db = getDb();
-  if (db) {
-    try {
-      await db.query(
-        "SELECT profile_data FROM global_social_profiles WHERE global_user_id = $1",
-        [userId]
-      );
-    } catch (e: any) {
-      console.error("Notifications Error:", e);
-    }
-  }
+  const userDynamic = dynamicNotifications
+    .filter(
+      (n) => n.userId === userId || (userId === "guest_user" && n.userId === "mock-user-id")
+    )
+    .map((n) => ({
+      ...n,
+      read: n.read || readSet.has(n.id),
+    }));
 
   const welcomeNotification: AppNotification = {
     id: "welcome_1",
@@ -64,7 +67,7 @@ notificationsRouter.get("/", async (req, res) => {
     title: "Welcome to AstralMatcher!",
     body: "Your cosmic journey begins. Update your profile to get more matches.",
     type: "system",
-    read: false,
+    read: readSet.has("welcome_1"),
     timestamp: new Date(Date.now() - 3600 * 1000).toISOString(),
   };
 
@@ -77,22 +80,14 @@ notificationsRouter.get("/", async (req, res) => {
 
 notificationsRouter.post("/read", async (req, res) => {
   const { userId, notificationId } = req.body || {};
-  if (!userId) {
-    return res.status(400).json({ error: "Missing userId" });
+  if (!userId || !notificationId) {
+    return res.status(400).json({ error: "Missing userId or notificationId" });
   }
 
+  getReadSet(userId).add(notificationId);
   const target = dynamicNotifications.find((n) => n.id === notificationId);
   if (target) {
     target.read = true;
-  }
-
-  const db = getDb();
-  if (db) {
-    try {
-      await db.query("SELECT 1");
-    } catch {
-      // non-fatal
-    }
   }
 
   res.json({ success: true });
@@ -104,8 +99,13 @@ notificationsRouter.post("/read-all", async (req, res) => {
     return res.status(400).json({ error: "Missing userId" });
   }
 
+  const readSet = getReadSet(userId);
+  readSet.add("welcome_1");
   dynamicNotifications.forEach((n) => {
-    if (n.userId === userId) n.read = true;
+    if (n.userId === userId || (userId === "guest_user" && n.userId === "mock-user-id")) {
+      n.read = true;
+      readSet.add(n.id);
+    }
   });
 
   res.json({ success: true });

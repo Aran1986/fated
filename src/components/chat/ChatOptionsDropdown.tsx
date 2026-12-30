@@ -8,9 +8,19 @@ export interface ChatOptionsDropdownProps {
   isOpen: boolean;
   onClose: () => void;
   profileName: string;
+  onViewProfile?: () => void;
+  onClearHistory?: () => void;
+  onNotify?: (msg: string) => void;
 }
 
-export default function ChatOptionsDropdown({ isOpen, onClose, profileName }: ChatOptionsDropdownProps) {
+export default function ChatOptionsDropdown({
+  isOpen,
+  onClose,
+  profileName,
+  onViewProfile,
+  onClearHistory,
+  onNotify,
+}: ChatOptionsDropdownProps) {
   const [reportMode, setReportMode] = useState(false);
   const [reportReason, setReportReason] = useState("");
 
@@ -23,28 +33,32 @@ export default function ChatOptionsDropdown({ isOpen, onClose, profileName }: Ch
     onClose();
   };
 
+  const notify = (msg: string) => {
+    if (onNotify) onNotify(msg);
+  };
+
   const menuGroups = [
     {
       title: t('chat.conversation', "Conversation"),
       items: [
-        { icon: <Search className="w-4 h-4" />, label: t('chat.searchInChat', "Search in Chat"), action: () => alert("Search clicked") },
-        { icon: <BellOff className="w-4 h-4" />, label: t('chat.muteNotifications', "Mute Notifications"), action: () => alert("Muted notifications") },
-        { icon: <ImageIcon className="w-4 h-4" />, label: t('chat.chatWallpaper', "Chat Wallpaper"), action: () => alert("Change wallpaper") },
+        { icon: <Search className="w-4 h-4" />, label: t('chat.searchInChat', "Search in Chat"), action: () => notify(t('chat.searchSoon', "Chat search coming soon.")) },
+        { icon: <BellOff className="w-4 h-4" />, label: t('chat.muteNotifications', "Mute Notifications"), action: () => notify(t('chat.muted', "Notifications muted for this chat.")) },
+        { icon: <ImageIcon className="w-4 h-4" />, label: t('chat.chatWallpaper', "Chat Wallpaper"), action: () => notify(t('chat.wallpaperSoon', "Custom wallpapers coming soon.")) },
       ]
     },
     {
       title: t('chat.actions', "Actions"),
       items: [
-        { icon: <UserPlus className="w-4 h-4" />, label: t('chat.viewProfile', `View ${profileName}'s Profile`).replace('{name}', profileName), action: () => alert("Viewing profile") },
-        { icon: <Share2 className="w-4 h-4" />, label: t('chat.shareContact', "Share Contact"), action: () => alert("Shared contact") },
-        { icon: <Gift className="w-4 h-4 text-cosmic-gold" />, label: t('chat.sendCosmicGift', "Send Cosmic Gift"), action: () => alert("Sent gift") },
+        { icon: <UserPlus className="w-4 h-4" />, label: t('chat.viewProfile', `View ${profileName}'s Profile`).replace('{name}', profileName), action: () => onViewProfile?.() },
+        { icon: <Share2 className="w-4 h-4" />, label: t('chat.shareContact', "Share Contact"), action: () => { navigator.clipboard?.writeText(window.location.href).catch(() => {}); notify(t('chat.contactCopied', "Chat link copied!")); } },
+        { icon: <Gift className="w-4 h-4 text-cosmic-gold" />, label: t('chat.sendCosmicGift', "Send Cosmic Gift"), action: () => notify(t('chat.giftSoon', "Cosmic gifts coming soon.")) },
       ]
     },
     {
       title: t('chat.dangerZone', "Danger Zone"),
       items: [
-        { icon: <Eraser className="w-4 h-4 text-orange-400" />, label: t('chat.clearHistory', "Clear Chat History"), action: () => alert("Chat cleared"), danger: true },
-        { icon: <Ban className="w-4 h-4 text-red-400" />, label: t('chat.block', `Block ${profileName}`).replace('{name}', profileName), action: () => alert("Blocked user"), danger: true },
+        { icon: <Eraser className="w-4 h-4 text-orange-400" />, label: t('chat.clearHistory', "Clear Chat History"), action: () => onClearHistory?.(), danger: true },
+        { icon: <Ban className="w-4 h-4 text-red-400" />, label: t('chat.block', `Block ${profileName}`).replace('{name}', profileName), action: () => notify(t('chat.blocked', `${profileName} has been blocked.`).replace('{name}', profileName)), danger: true },
         { icon: <AlertTriangle className="w-4 h-4 text-red-500" />, label: t('chat.reportUser', "Report User"), action: () => setReportMode(true), danger: true },
       ]
     }
@@ -133,7 +147,7 @@ export default function ChatOptionsDropdown({ isOpen, onClose, profileName }: Ch
                     variant="danger" 
                     fullWidth
                     disabled={!reportReason}
-                    onClick={() => { alert(`User reported for: ${reportReason}`); handleClose(); }} 
+                    onClick={() => { notify(t('chat.reportSubmitted', `Report submitted (${reportReason}).`)); handleClose(); }} 
                    >
                      {t('chat.report.submit', "Submit Report")}
                    </Button>

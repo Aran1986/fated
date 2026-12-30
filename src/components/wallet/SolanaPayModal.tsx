@@ -50,6 +50,7 @@ export default function SolanaPayModal({ isOpen, onClose, amountUSD, userId }: S
           const data = await res.json();
           if (isMounted && data.success) {
             setStatus('success');
+            window.dispatchEvent(new Event('stardust-update'));
             if (interval) clearInterval(interval);
           }
         } catch {

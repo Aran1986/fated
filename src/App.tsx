@@ -4,7 +4,7 @@
  */
 
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
 import Onboarding from './components/Onboarding';
 import AuthScreen from './components/auth/AuthScreen';
 import ChartGenerator from './components/ChartGenerator';
@@ -25,6 +25,11 @@ import NotificationManager from './components/NotificationManager';
 
 import NotificationsScreen from './components/notifications/NotificationsScreen';
 
+function InviteRedirect() {
+  const { code } = useParams();
+  return <Navigate to={`/onboarding?ref=${encodeURIComponent(code || '')}`} replace />;
+}
+
 function AppContent() {
   const location = useLocation();
   const hiddenRoutes = ['/auth', '/onboarding', '/chat', '/wallet', '/settings', '/referrals', '/invite', '/admin', '/notifications'];
@@ -37,7 +42,7 @@ function AppContent() {
         <Route path="/" element={<Navigate to="/auth" replace />} />
         <Route path="/auth" element={<AuthScreen />} />
         <Route path="/onboarding" element={<Onboarding />} />
-        <Route path="/invite/:code" element={<Navigate to="/onboarding?ref=:code" />} />
+        <Route path="/invite/:code" element={<InviteRedirect />} />
         <Route path="/invite/chat/:code" element={<AIChatInvite />} />
         <Route path="/invite/celebrity/:code" element={<CelebrityInvite />} />
         <Route path="/referrals" element={<ReferralDashboard />} />

@@ -18,6 +18,7 @@ export default function AuthScreen() {
     fullName: '', email: '', password: ''
   });
   const [isLoading, setIsLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -34,24 +35,23 @@ export default function AuthScreen() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMsg(null);
     if (!formData.email || !formData.password || (isRegister && !formData.fullName)) {
-      alert(t('auth.alertFillAll', "Please fill out all required fields."));
+      setErrorMsg(t('auth.alertFillAll', "Please fill out all required fields."));
       return;
     }
     
     setIsLoading(true);
     try {
       if (isRegister) {
-        // Mock registration, navigate to next onboarding step
         navigate('/onboarding');
       } else {
-        // Mock login
         login("test_user_id");
         navigate('/chart');
       }
     } catch(err) {
       console.error(err);
-      alert(isRegister ? t('auth.alertFailRegister', "Registration failed.") : t('auth.alertFailLogin', "Login failed."));
+      setErrorMsg(isRegister ? t('auth.alertFailRegister', "Registration failed.") : t('auth.alertFailLogin', "Login failed."));
     } finally {
       setIsLoading(false);
     }
@@ -80,6 +80,12 @@ export default function AuthScreen() {
             {isRegister ? t('auth.subtitle', 'Create an account to align the stars.') : t('auth.login_subtitle', 'Sign in to check your daily readings.')}
           </p>
         </div>
+
+        {errorMsg && (
+          <div className="mb-4 p-3 rounded-xl bg-red-500/15 border border-red-500/30 text-red-200 text-xs text-center">
+            {errorMsg}
+          </div>
+        )}
 
         <AnimatePresence mode="wait">
           <EmailAuthForm 

@@ -43,23 +43,51 @@ authRouter.post("/register", async (req, res) => {
 });
 
 authRouter.post("/profile", async (req, res) => {
-  const { userId, ...profileData } = req.body || {};
-  if (!userId) return res.status(400).json({ success: false, error: "Missing userId" });
-  
-  const avatarUrl = profileData.profile_picture_url || (Array.isArray(profileData.photos) ? profileData.photos[0] : '') || '';
+  const { userId, ...incomingData } = req.body || {};
+  if (!userId || typeof userId !== 'string') {
+    return res.status(400).json({ success: false, error: "Missing userId" });
+  }
+
   const db = getDb();
   if (db) {
     try {
-      await db.query(
-        'UPDATE global_social_profiles SET avatar_url = $1, profile_data = $2 WHERE global_user_id = $3',
-        [avatarUrl, JSON.stringify(profileData), userId]
+      const existingRes = await db.query(
+        'SELECT display_name, avatar_url, profile_data FROM global_social_profiles WHERE global_user_id = $1',
+        [userId]
       );
-      res.json({ success: true });
+      const existingRow = existingRes.rows[0];
+      const existingData = existingRow?.profile_data
+        ? (typeof existingRow.profile_data === 'string'
+            ? JSON.parse(existingRow.profile_data)
+            : existingRow.profile_data)
+        : {};
+
+      const mergedData = { ...existingData, ...incomingData };
+      const avatarUrl =
+        incomingData.profile_picture_url ||
+        (Array.isArray(incomingData.photos) && incomingData.photos[0]) ||
+        existingRow?.avatar_url ||
+        '';
+      const displayName =
+        incomingData.full_name ||
+        existingRow?.display_name ||
+        (userId === 'guest_user' ? 'Cosmic Explorer' : 'Explorer');
+
+      await db.query(
+        `INSERT INTO global_social_profiles (global_user_id, display_name, avatar_url, profile_data)
+         VALUES ($1, $2, $3, $4)
+         ON CONFLICT (global_user_id) DO UPDATE
+         SET display_name = EXCLUDED.display_name,
+             avatar_url = EXCLUDED.avatar_url,
+             profile_data = EXCLUDED.profile_data`,
+        [userId, displayName, avatarUrl, JSON.stringify(mergedData)]
+      );
+      res.json({ success: true, profile: mergedData });
     } catch (e: any) {
       console.error('Profile update error:', e);
       res.status(500).json({ success: false, error: "Database error" });
     }
   } else {
-    res.json({ success: true });
+    res.json({ success: true, profile: incomingData });
   }
 });

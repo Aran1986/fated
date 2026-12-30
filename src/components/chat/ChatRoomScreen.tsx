@@ -33,6 +33,10 @@ export default function ChatRoomScreen() {
   const [isOptionsModalOpen, setIsOptionsModalOpen] = useState(false);
   const [selectedMessageId, setSelectedMessageId] = useState<string | null>(null);
   const [replyingTo, setReplyingTo] = useState<LocalMessage | null>(null);
+  const [likedIds, setLikedIds] = useState<Set<string>>(new Set());
+  const [deletedIds, setDeletedIds] = useState<Set<string>>(new Set());
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   
   const { messages: socketMessages, isConnected, isTyping, sendMessage } = useChatSocket(id, profile, locale);
   const status = isTyping ? 'typing...' : 'online';
@@ -40,32 +44,105 @@ export default function ChatRoomScreen() {
   
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    fetch('/api/matches').then(res => res.json()).then(data => {
-      const p = data.matches.find((m: any) => m.id === id);
-      setProfile(p);
-      if (id) {
-        try {
-           const history = JSON.parse(localStorage.getItem('chatHistory') || '[]');
-           if (!history.includes(id)) {
-              localStorage.setItem('chatHistory', JSON.stringify([id, ...history]));
-           }
-        } catch {}
-      }
-    }).catch(() => {});
-  }, [id]);
+  const showToast = (msg: string) => {
+    setToastMsg(msg);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setToastMsg(null), 2600);
+  };
 
   useEffect(() => {
-    // Map socket messages to our local format
-    const mapped = socketMessages.map(m => ({
-       id: m.id,
-       sender: m.senderId === 'me' ? 'user' : 'them',
-       text: m.text,
-       timestamp: m.timestamp
-    }));
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    let isMounted = true;
+    const loadProfile = async () => {
+      let found: any = null;
+      try {
+        const res = await fetch('/api/matches');
+        if (res.ok) {
+          const data = await res.json();
+          found = (data.matches || []).find((m: any) => m.id === id);
+        }
+      } catch {}
+
+      if (!found && id) {
+        try {
+          const userId = localStorage.getItem('astralUserId') || 'guest_user';
+          const feedRes = await fetch(`/api/feed/posts?userId=${encodeURIComponent(userId)}&lang=${encodeURIComponent(locale)}`);
+          if (feedRes.ok) {
+            const feedData = await feedRes.json();
+            const post = (feedData.posts || []).find((p: any) => p.authorId === id);
+            if (post) {
+              found = {
+                id: post.authorId,
+                full_name: post.authorName,
+                profile_picture_url: post.authorAvatar,
+                photos: [post.authorAvatar],
+                sun_sign: post.authorZodiac,
+                bio: post.content,
+                compatibility: 88,
+                age: 26,
+                location: 'Cosmic Orbit',
+              };
+            }
+          }
+        } catch {}
+      }
+
+      if (!found && id) {
+        const cleanName = id.replace(/^author_/, '').replace(/_/g, ' ');
+        found = {
+          id,
+          full_name: cleanName.replace(/\b\w/g, (c) => c.toUpperCase()) || 'Cosmic Soul',
+          profile_picture_url: `https://ui-avatars.com/api/?name=${encodeURIComponent(cleanName || 'C')}&background=4c1d95&color=fff`,
+          photos: [],
+          sun_sign: 'Libra',
+          compatibility: 86,
+          age: 26,
+          location: 'Cosmic Orbit',
+          bio: locale.startsWith('fa') ? 'عضو جامعه آسترال.' : 'Astral community member.',
+        };
+      }
+
+      if (isMounted) {
+        setProfile(found);
+      }
+      if (id) {
+        try {
+          const history = JSON.parse(localStorage.getItem('chatHistory') || '[]');
+          if (Array.isArray(history) && !history.includes(id)) {
+            localStorage.setItem('chatHistory', JSON.stringify([id, ...history]));
+          }
+        } catch {}
+      }
+    };
+
+    setLikedIds(new Set());
+    setDeletedIds(new Set());
+    loadProfile();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [id, locale]);
+
+  useEffect(() => {
+    const mapped = socketMessages
+      .filter((m) => !deletedIds.has(m.id))
+      .map((m) => ({
+        id: m.id,
+        sender: m.senderId === 'me' ? 'user' : 'them',
+        text: m.text,
+        timestamp: m.timestamp,
+        liked: likedIds.has(m.id),
+      }));
     setLocalMessages(mapped);
-    setTimeout(() => scrollToBottom(), 100);
-  }, [socketMessages]);
+    const timer = setTimeout(() => scrollToBottom(), 100);
+    return () => clearTimeout(timer);
+  }, [socketMessages, likedIds, deletedIds]);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -83,11 +160,32 @@ export default function ChatRoomScreen() {
   };
 
   const toggleLike = (msgId: string) => {
-    setLocalMessages(msgs => msgs.map(m => m.id === msgId ? { ...m, liked: !m.liked } : m));
+    setLikedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(msgId)) next.delete(msgId);
+      else next.add(msgId);
+      return next;
+    });
     setSelectedMessageId(null);
   };
 
-  if (!profile) return <div className="min-h-screen bg-astral-dark" />;
+  const deleteMessage = (msgId: string) => {
+    setDeletedIds((prev) => new Set(prev).add(msgId));
+    setSelectedMessageId(null);
+  };
+
+  const clearHistory = () => {
+    setDeletedIds(new Set(socketMessages.map((m) => m.id)));
+    showToast(locale.startsWith('fa') ? 'تاریخچه گفتگو پاک شد.' : 'Chat history cleared.');
+  };
+
+  if (!profile) {
+    return (
+      <div className="min-h-screen bg-astral-dark flex items-center justify-center">
+        <div className="w-6 h-6 border-2 border-mystic-purple border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
 
   const profilePhotos = profile.photos && profile.photos.length > 0 ? profile.photos : [profile.profile_picture_url];
 
@@ -104,10 +202,23 @@ export default function ChatRoomScreen() {
         onOptionsClick={() => setIsOptionsModalOpen(true)}
       />
 
+      <AnimatePresence>
+        {toastMsg && (
+          <motion.div
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            className="fixed top-20 left-1/2 -translate-x-1/2 z-[120] px-4 py-2 rounded-full bg-[#1a1a24] border border-mystic-purple/40 text-xs text-white shadow-xl"
+          >
+            {toastMsg}
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       <main className="flex-1 overflow-y-auto p-4 space-y-4 pb-4 w-full max-w-md mx-auto">
         <div className="text-center my-6">
           <span className="text-[10px] uppercase tracking-widest text-gray-400 font-semibold bg-white/5 px-3 py-1.5 rounded-full border border-white/5">
-            Cosmic Connection Established
+            {t('chat.established', 'Cosmic Connection Established')}
           </span>
         </div>
 
@@ -124,7 +235,7 @@ export default function ChatRoomScreen() {
               onSelect={(msgId) => setSelectedMessageId(msgId)}
               onLike={toggleLike}
               onReply={(m) => { setReplyingTo(m as any); setSelectedMessageId(null); }}
-              onDelete={(msgId) => { setLocalMessages(localMessages.filter(m => m.id !== msgId)); setSelectedMessageId(null); }}
+              onDelete={deleteMessage}
             />
           );
         })}
@@ -153,14 +264,21 @@ export default function ChatRoomScreen() {
         <ChatInputPanel 
           onSendMessage={handleSendMessage}
           onSendVoiceNote={handleSendVoiceNote}
-          onAttachClick={() => alert('Attachment/Upload mock')}
-          onVideoMessageClick={() => alert('Record Video Message')}
+          onAttachClick={() => showToast(locale.startsWith('fa') ? 'ارسال فایل به زودی فعال می‌شود.' : 'Attachments coming soon.')}
+          onVideoMessageClick={() => showToast(locale.startsWith('fa') ? 'پیام ویدیویی به زودی فعال می‌شود.' : 'Video messages coming soon.')}
         />
       </div>
       
       <ProfileModal profile={profile} isOpen={isProfileModalOpen} onClose={() => setIsProfileModalOpen(false)} />
       <PhotoCarouselModal photos={profilePhotos} isOpen={isPhotoModalOpen} onClose={() => setIsPhotoModalOpen(false)} />
-      <ChatOptionsDropdown profileName={profile?.full_name || 'User'} isOpen={isOptionsModalOpen} onClose={() => setIsOptionsModalOpen(false)} />
+      <ChatOptionsDropdown
+        profileName={profile?.full_name || 'User'}
+        isOpen={isOptionsModalOpen}
+        onClose={() => setIsOptionsModalOpen(false)}
+        onViewProfile={() => setIsProfileModalOpen(true)}
+        onClearHistory={clearHistory}
+        onNotify={showToast}
+      />
     </div>
   );
 }

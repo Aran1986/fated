@@ -29,6 +29,7 @@ export default function StardustPackages() {
   const [selectedPkg, setSelectedPkg] = useState<StardustPackage | null>(null);
   const [showMethodModal, setShowMethodModal] = useState(false);
   const [showSolanaModal, setShowSolanaModal] = useState(false);
+  const [paymentNotice, setPaymentNotice] = useState<string | null>(null);
 
   const userId = localStorage.getItem('astralUserId') || 'guest_user';
 
@@ -42,7 +43,8 @@ export default function StardustPackages() {
     if (method === 'solana') {
       setShowSolanaModal(true);
     } else {
-      alert(`Integration for ${method} is coming soon!`);
+      setPaymentNotice(`Integration for ${method} is coming soon! Please use Solana Pay for now.`);
+      setTimeout(() => setPaymentNotice(null), 4000);
     }
   };
 
@@ -57,6 +59,11 @@ export default function StardustPackages() {
       <h3 className="font-semibold text-gray-300 uppercase tracking-widest text-xs mb-2">
         {t('wallet.packages', 'Acquire Stardust')}
       </h3>
+      {paymentNotice && (
+        <div className="p-3 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-200 text-xs text-center">
+          {paymentNotice}
+        </div>
+      )}
       <div className="flex flex-col gap-3">
         {packages.map((pkg, i) => (
           <motion.div

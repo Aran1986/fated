@@ -16,12 +16,12 @@ export default function MyProfileScreen() {
   const [isEditing, setIsEditing] = useState(false);
   const [bio, setBio] = useState('');
   const [photos, setPhotos] = useState<string[]>([]);
+  const [saveNotice, setSaveNotice] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
 
   useEffect(() => {
-    const storedId = localStorage.getItem('astralUserId');
-    const userId = storedId || 'mock-user-id';
+    const userId = localStorage.getItem('astralUserId') || 'guest_user';
     
-    fetch(`/api/me?userId=${userId}`)
+    fetch(`/api/me?userId=${encodeURIComponent(userId)}`)
       .then(res => res.json())
       .then(data => {
         const userObj = data.user || data;
@@ -31,7 +31,6 @@ export default function MyProfileScreen() {
       })
       .catch(err => {
         console.error("Failed to load profile", err);
-        // Fallback profile on error
         setProfile({
           id: userId,
           sun_sign: 'Aries',
@@ -45,13 +44,25 @@ export default function MyProfileScreen() {
 
   const handleSave = async () => {
     const userId = localStorage.getItem('astralUserId') || 'guest_user';
+    setSaveNotice(null);
     try {
-      await fetch('/api/profile', {
+      const res = await fetch('/api/profile', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ userId, bio, photos })
       });
-    } catch {}
+      if (!res.ok) throw new Error('Failed to save');
+      setSaveNotice({
+        type: 'ok',
+        text: locale.startsWith('fa') ? 'تغییرات پروفایل ذخیره شد.' : 'Profile saved.'
+      });
+      setTimeout(() => setSaveNotice(null), 3000);
+    } catch {
+      setSaveNotice({
+        type: 'err',
+        text: locale.startsWith('fa') ? 'ذخیره پروفایل انجام نشد.' : 'Could not save profile.'
+      });
+    }
     setIsEditing(false);
   };
 
@@ -67,6 +78,16 @@ export default function MyProfileScreen() {
           </button>
         </div>
       </div>
+
+      {saveNotice && (
+        <div className={`px-3 py-2 rounded-xl text-xs text-center border ${
+          saveNotice.type === 'ok'
+            ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-200'
+            : 'bg-red-500/15 border-red-500/30 text-red-200'
+        }`}>
+          {saveNotice.text}
+        </div>
+      )}
       
       {/* 6 Grid Editor Gallery */}
       <ProfileGalleryEditor photos={photos} setPhotos={setPhotos} />

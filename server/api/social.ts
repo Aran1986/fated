@@ -88,7 +88,7 @@ socialRouter.post("/bounties", (req, res) => {
   if (!/^https?:\/\/.+/i.test(trimmedUrl)) {
     return res.status(400).json({ error: "URL must start with http:// or https://" });
   }
-  const actualUserId = userId || 'anonymous';
+  const actualUserId = userId || 'guest_user';
   const duplicate = bountyStore.find(b => b.url === trimmedUrl);
   if (duplicate) {
     return res.status(400).json({ error: "This link has already been submitted." });

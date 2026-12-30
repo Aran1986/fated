@@ -30,6 +30,7 @@ export default function StoreModal({ isOpen, onClose }: StoreModalProps) {
   const [showMethodModal, setShowMethodModal] = useState(false);
   const [showSolanaModal, setShowSolanaModal] = useState(false);
   const [utilityModalType, setUtilityModalType] = useState<'ARP_CASH' | 'ARP_GOLD' | null>(null);
+  const [paymentNotice, setPaymentNotice] = useState<string | null>(null);
 
   const userId = localStorage.getItem('astralUserId') || 'guest_user';
 
@@ -56,7 +57,8 @@ export default function StoreModal({ isOpen, onClose }: StoreModalProps) {
     if (method === 'solana') {
       setShowSolanaModal(true);
     } else {
-      alert(`Integration for ${method} is coming soon!`);
+      setPaymentNotice(`Integration for ${method} is coming soon! Please use Solana Pay for now.`);
+      setTimeout(() => setPaymentNotice(null), 4000);
     }
   };
 
@@ -138,6 +140,11 @@ export default function StoreModal({ isOpen, onClose }: StoreModalProps) {
             </div>
 
             <div className="flex-1 overflow-y-auto p-6 space-y-4">
+              {paymentNotice && (
+                <div className="p-3 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-200 text-xs text-center">
+                  {paymentNotice}
+                </div>
+              )}
               {loading ? (
                 <div className="flex justify-center items-center h-32 text-cosmic-gold">
                   <Loader2 className="w-8 h-8 animate-spin" />

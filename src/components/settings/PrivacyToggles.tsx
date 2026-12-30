@@ -5,9 +5,23 @@ import { useLanguage } from '../../contexts/LanguageContext';
 
 export default function PrivacyToggles() {
   const { t } = useLanguage();
-  const [incognito, setIncognito] = useState(false);
-  const [hideDistance, setHideDistance] = useState(false);
-  const [hideActiveStatus, setHideActiveStatus] = useState(false);
+  const readBool = (key: string) => {
+    try {
+      return localStorage.getItem(key) === 'true';
+    } catch {
+      return false;
+    }
+  };
+  const [incognito, setIncognito] = useState(() => readBool('privacy_incognito'));
+  const [hideDistance, setHideDistance] = useState(() => readBool('privacy_hideDistance'));
+  const [hideActiveStatus, setHideActiveStatus] = useState(() => readBool('privacy_hideActiveStatus'));
+
+  const updateToggle = (key: string, setter: (v: boolean) => void) => (val: boolean) => {
+    setter(val);
+    try {
+      localStorage.setItem(key, String(val));
+    } catch {}
+  };
 
   const Toggle = ({ label, desc, icon: Icon, state, setter }: any) => (
     <div className="flex items-center justify-between p-4 bg-[#1a1a24] border border-white/5 rounded-2xl group cursor-pointer" onClick={() => setter(!state)}>
@@ -39,21 +53,21 @@ export default function PrivacyToggles() {
             desc={t('settings.incognitoDesc', 'Hide your profile from Match Feed')} 
             icon={Ghost} 
             state={incognito} 
-            setter={setIncognito} 
+            setter={updateToggle('privacy_incognito', setIncognito)} 
           />
           <Toggle 
             label={t('settings.hideDistance', 'Hide Distance')} 
             desc={t('settings.distanceDesc', 'Do not show how far away you are')} 
             icon={MapPinOff} 
             state={hideDistance} 
-            setter={setHideDistance} 
+            setter={updateToggle('privacy_hideDistance', setHideDistance)} 
           />
           <Toggle 
             label={t('settings.hideActive', 'Hide Active Status')} 
             desc={t('settings.activeDesc', 'Do not show when you are online')} 
             icon={EyeOff} 
             state={hideActiveStatus} 
-            setter={setHideActiveStatus} 
+            setter={updateToggle('privacy_hideActiveStatus', setHideActiveStatus)} 
           />
        </div>
     </div>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowLeft, Bell, Wallet, ShieldClose, HelpCircle, LogOut, Network } from 'lucide-react';
+import { ArrowLeft, Bell, Wallet, ShieldClose, HelpCircle, LogOut, Network, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../contexts/LanguageContext';
 import PrivacyToggles from './PrivacyToggles';
@@ -7,9 +7,12 @@ import { requestNotificationPermission } from '../../utils/notifications';
 import LanguageDropdown from '../ui/LanguageDropdown';
 
 export default function SettingsScreen() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
+  const isFa = locale.startsWith('fa');
   const navigate = useNavigate();
   const [notifState, setNotifState] = useState<string>('');
+  const [statusNotice, setStatusNotice] = useState<string | null>(null);
+  const [infoModal, setInfoModal] = useState<'help' | 'safety' | null>(null);
 
   useEffect(() => {
     if ('Notification' in window) {
@@ -25,9 +28,12 @@ export default function SettingsScreen() {
   const handleNotificationRequest = async () => {
     const granted = await requestNotificationPermission();
     setNotifState(granted ? 'granted' : 'denied');
-    if (granted) {
-      alert(t('notif.enabled', 'Notifications enabled against the cosmic background.'));
-    }
+    setStatusNotice(
+      granted
+        ? t('notif.enabled', 'Notifications enabled against the cosmic background.')
+        : (isFa ? 'دسترسی اعلان‌ها مسدود یا رد شد.' : 'Notification permission was denied or unavailable.')
+    );
+    setTimeout(() => setStatusNotice(null), 3500);
   };
 
   const NavItem = ({ label, icon: Icon, onClick, danger = false, rightText }: any) => (
@@ -58,10 +64,16 @@ export default function SettingsScreen() {
         </div>
 
         <h1 className="font-display font-bold text-2xl mb-1">{t('settings.title', 'Settings')}</h1>
-        <p className="text-xs text-gray-400 mb-8 font-serif">{t('settings.subtitle', 'Configure your constellation parameters.')}</p>
+        <p className="text-xs text-gray-400 mb-6 font-serif">{t('settings.subtitle', 'Configure your constellation parameters.')}</p>
+
+        {statusNotice && (
+          <div className="mb-6 p-3 rounded-xl bg-mystic-purple/15 border border-mystic-purple/30 text-xs text-purple-100 text-center">
+            {statusNotice}
+          </div>
+        )}
 
         {/* Global Settings */}
-          <div className="space-y-4 mb-8">
+        <div className="space-y-4 mb-8">
            <h3 className="font-semibold text-gray-300 uppercase tracking-widest text-xs mb-2 pl-2">
              {t('settings.general', 'General')}
            </h3>
@@ -81,8 +93,8 @@ export default function SettingsScreen() {
              {t('settings.support', 'Support & Legal')}
            </h3>
            <div className="space-y-2">
-              <NavItem label={t('settings.help', 'Help Center')} icon={HelpCircle} />
-              <NavItem label={t('settings.safety', 'Safety Guidelines')} icon={ShieldClose} />
+              <NavItem onClick={() => setInfoModal('help')} label={t('settings.help', 'Help Center')} icon={HelpCircle} />
+              <NavItem onClick={() => setInfoModal('safety')} label={t('settings.safety', 'Safety Guidelines')} icon={ShieldClose} />
            </div>
         </div>
 
@@ -91,6 +103,49 @@ export default function SettingsScreen() {
            <NavItem danger label={t('settings.logout', 'Log Out')} icon={LogOut} onClick={handleLogout} />
         </div>
       </div>
+
+      {infoModal && (
+        <div
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setInfoModal(null)}
+        >
+          <div
+            className="w-full max-w-md bg-[#1a1a24] border border-white/10 rounded-3xl p-6 space-y-4 relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setInfoModal(null)}
+              className="absolute top-4 right-4 p-1.5 rounded-full bg-white/5 text-gray-400 hover:text-white"
+            >
+              <X className="w-4 h-4" />
+            </button>
+            <h2 className="font-display font-bold text-lg text-white">
+              {infoModal === 'help'
+                ? t('settings.help', 'Help Center')
+                : t('settings.safety', 'Safety Guidelines')}
+            </h2>
+            {infoModal === 'help' ? (
+              <div className="space-y-3 text-xs text-gray-300 leading-relaxed">
+                <p>{isFa ? '• چارت و اوراکل: اولین پیام به اوراکل رایگان است و پیام‌های بعدی ۱ استاردست مصرف می‌کنند.' : '• Chart & Oracle: Your first Oracle message is free; follow-up messages use 1 Stardust.'}</p>
+                <p>{isFa ? '• سازگاری کراش: می‌توانید نام افراد یا تاریخ تولد را وارد کنید تا درصد هماهنگی نجومی محاسبه شود.' : '• Crush Compatibility: Enter a name or birth date to calculate your astrological synastry score.'}</p>
+                <p>{isFa ? '• کسب استاردست: از بخش کیف پول (ماموریت روزانه) یا دعوت دوستان می‌توانید اعتبار رایگان بگیرید.' : '• Earn Stardust: Use the daily quest in Wallet or invite friends via Referrals for bonus Stardust.'}</p>
+              </div>
+            ) : (
+              <div className="space-y-3 text-xs text-gray-300 leading-relaxed">
+                <p>{isFa ? '• با احترام ارتباط برقرار کنید و اطلاعات حساس شخصی را با افراد ناشناس به اشتراک نگذارید.' : '• Communicate respectfully and avoid sharing sensitive personal details with strangers.'}</p>
+                <p>{isFa ? '• سیستم ۳مرحله‌ای پاسخگویی در بخش کشف کنید شامل پرچم قرمز، بایکوت و گزارش به مدیر است که هرکدام نیاز به دلیل مکتوب دارند.' : '• Discover uses a 3-step accountability flow: Red Flag → Boycott → Report, each requiring a written reason.'}</p>
+                <p>{isFa ? '• می‌توانید در تنظیمات حریم خصوصی، نمایش فاصله و وضعیت آنلاین خود را کنترل کنید.' : '• Use Privacy toggles in Settings to control your visibility, distance, and active status.'}</p>
+              </div>
+            )}
+            <button
+              onClick={() => setInfoModal(null)}
+              className="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors"
+            >
+              {isFa ? 'بستن' : 'Close'}
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

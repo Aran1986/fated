@@ -26,12 +26,15 @@ export default function ChatListScreen() {
   useEffect(() => {
     // Generate some mock chat data based on the matches
     fetch('/api/matches').then(res => res.json()).then(data => {
-      // Mock some chat history using matches data
-      const history = JSON.parse(localStorage.getItem('chatHistory') || '[]');
-      let historyMatches = data.matches.filter((m: any) => history.includes(m.id));
+      let history: string[] = [];
+      try {
+        const parsed = JSON.parse(localStorage.getItem('chatHistory') || '[]');
+        if (Array.isArray(parsed)) history = parsed;
+      } catch {}
+      let historyMatches = (data.matches || []).filter((m: any) => history.includes(m.id));
       
       // If there's no history, just show a couple of mocks for UI demonstration
-      if (historyMatches.length === 0 && data.matches.length >= 2) {
+      if (historyMatches.length === 0 && (data.matches || []).length >= 2) {
         historyMatches = [data.matches[0], data.matches[1]];
       }
 

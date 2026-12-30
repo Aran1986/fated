@@ -10,7 +10,7 @@ export default function SocialBountyDisplay() {
   const [bounties, setBounties] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
-  const userId = localStorage.getItem('astralUserId') || 'anonymous';
+  const userId = localStorage.getItem('astralUserId') || 'guest_user';
 
   useEffect(() => {
     fetchBounties();

@@ -15,38 +15,48 @@ export default function NearbyScan() {
   const [scanning, setScanning] = useState(true);
   const [foundMatches, setFoundMatches] = useState<any[]>([]);
   const [selectedProfile, setSelectedProfile] = useState<any | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const timersRef = React.useRef<Array<ReturnType<typeof setTimeout>>>([]);
+
+  useEffect(() => {
+    return () => {
+      timersRef.current.forEach((id) => clearTimeout(id));
+      timersRef.current = [];
+    };
+  }, []);
 
   const requestLocation = () => {
     setAskingPermission(true);
-    // Simulate asking permission
-    setTimeout(() => {
+    const id = setTimeout(() => {
       setAskingPermission(false);
       setHasPermission(true);
       startScan();
     }, 1000);
+    timersRef.current.push(id);
   };
 
   const startScan = () => {
     setScanning(true);
-    setTimeout(() => {
+    const id = setTimeout(() => {
       setScanning(false);
-      // Mock matches nearby
       fetch('/api/matches').then(res => res.json()).then(data => {
-        const generated = data.matches.map((m: any) => ({
+        const generated = (data.matches || []).map((m: any, idx: number) => ({
           ...m,
-          distance: (Math.random() * 5 + 0.5).toFixed(1) // random distance 0.5km to 5.5km
+          distance: (0.8 + ((idx * 1.3) % 4.5)).toFixed(1),
+          radarRadius: 78 + ((idx * 11) % 24),
         }));
         setFoundMatches(generated);
         if (generated.length > 0) {
           window.dispatchEvent(new CustomEvent('astral-new-match'));
         }
       }).catch(() => setFoundMatches([]));
-    }, 3000);
+    }, 2000);
+    timersRef.current.push(id);
   };
 
   const handleConnect = async (matchId: string) => {
-     const userId = localStorage.getItem('astralUserId');
-     if (!userId) return;
+     const userId = localStorage.getItem('astralUserId') || 'guest_user';
+     setErrorMsg(null);
      try {
        const res = await fetch('/api/nearby/unlock-location', {
          method: 'POST',
@@ -55,12 +65,13 @@ export default function NearbyScan() {
        });
        const data = await res.json();
        if (!res.ok) {
-         alert(data.error);
+         setErrorMsg(data.error || 'Could not connect.');
        } else {
-         navigate(`/profile?id=${matchId}`);
+         navigate(`/chat/${matchId}`);
        }
      } catch (e) {
        console.error(e);
+       setErrorMsg('Network error. Please try again.');
      }
   };
 
@@ -91,12 +102,17 @@ export default function NearbyScan() {
         <p className="text-sm text-gray-400">
           {scanning ? t('nearby.scanning', 'Scanning celestial frequencies nearby...') : t('nearby.desc', 'Discover energies in your immediate orbit.')}
         </p>
+        {errorMsg && (
+          <p className="mt-3 text-xs text-red-300 bg-red-500/15 border border-red-500/30 px-3 py-1.5 rounded-xl inline-block">
+            {errorMsg}
+          </p>
+        )}
       </div>
 
       <RadarCanvas>
         {!scanning && foundMatches.map((match, i) => {
-          const angle = (i * 120) * (Math.PI / 180);
-          const radius = 80 + Math.random() * 20;
+          const angle = (i * 72) * (Math.PI / 180);
+          const radius = match.radarRadius || 85;
           const x = Math.cos(angle) * radius;
           const y = Math.sin(angle) * radius;
           const isActive = selectedProfile?.id === match.id;
