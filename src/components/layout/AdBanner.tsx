@@ -8,16 +8,20 @@ export default function AdBanner() {
   const [adData, setAdData] = useState<any>(null);
 
   useEffect(() => {
-    let timeoutId: any;
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
     let isMounted = true;
+    let inFlight = false;
 
     const fetchAd = async () => {
+      if (!isMounted || inFlight) return;
+      inFlight = true;
       try {
         const res = await fetch('/api/ad-oracle', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ userState: { pathname: window.location.pathname } })
         });
+        if (!res.ok) throw new Error(`Ad oracle HTTP ${res.status}`);
         const data = await res.json();
         if (isMounted) {
           setAdData(data);
@@ -25,10 +29,12 @@ export default function AdBanner() {
           if (expiresIn < 10) expiresIn = 10;
           timeoutId = setTimeout(fetchAd, expiresIn * 1000);
         }
-      } catch (err) {
+      } catch {
         if (isMounted) {
-          timeoutId = setTimeout(fetchAd, 15000);
+          timeoutId = setTimeout(fetchAd, 60000);
         }
+      } finally {
+        inFlight = false;
       }
     };
 
@@ -36,7 +42,7 @@ export default function AdBanner() {
 
     return () => {
       isMounted = false;
-      clearTimeout(timeoutId);
+      if (timeoutId) clearTimeout(timeoutId);
     };
   }, []);
 

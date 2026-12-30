@@ -50,15 +50,42 @@ export function markGeminiRateLimited(err: any, model = 'gemini-4-hydrogen'): vo
   modelCooldownUntil.set(model, Date.now() + cooldownMs);
 }
 
+export function withTimeout<T>(promise: Promise<T>, ms: number, label = 'operation'): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => {
+      const err: any = new Error(`${label} timed out after ${ms}ms`);
+      err.code = 'ETIMEDOUT';
+      reject(err);
+    }, ms);
+    promise.then(
+      (value) => {
+        clearTimeout(timer);
+        resolve(value);
+      },
+      (error) => {
+        clearTimeout(timer);
+        reject(error);
+      }
+    );
+  });
+}
+
+function isTimeoutError(err: any): boolean {
+  const msg = String(err?.message || '');
+  return err?.code === 'ETIMEDOUT' || err?.name === 'AbortError' || msg.includes('timed out');
+}
+
 export async function generateGeminiText(options: {
   contents: string;
   systemInstruction?: string;
   responseMimeType?: string;
   responseSchema?: any;
+  timeoutMs?: number;
 }): Promise<string | null> {
   const ai = getGeminiClient();
   if (!ai) return null;
 
+  const perModelTimeoutMs = options.timeoutMs ?? 9000;
   const candidateModels: Array<{ model: string; thinkingLevel?: ThinkingLevel }> = [
     { model: 'gemini-4-hydrogen', thinkingLevel: ThinkingLevel.LOW },
     { model: 'gemini-3.1-flash-lite', thinkingLevel: ThinkingLevel.MINIMAL },
@@ -82,11 +109,15 @@ export async function generateGeminiText(options: {
         config.responseSchema = options.responseSchema;
       }
 
-      const response = await ai.models.generateContent({
-        model: candidate.model,
-        contents: options.contents,
-        config,
-      });
+      const response = await withTimeout(
+        ai.models.generateContent({
+          model: candidate.model,
+          contents: options.contents,
+          config,
+        }),
+        perModelTimeoutMs,
+        `Gemini ${candidate.model}`
+      );
 
       const text = response.text?.trim();
       if (text) return text;
@@ -94,6 +125,9 @@ export async function generateGeminiText(options: {
       const status = err?.status || err?.code;
       if (isQuotaOrRateLimitError(err)) {
         markGeminiRateLimited(err, candidate.model);
+      } else if (isTimeoutError(err)) {
+        console.warn(`Gemini Timeout (${candidate.model}):`, err?.message || err);
+        modelCooldownUntil.set(candidate.model, Date.now() + 60 * 1000);
       } else if (status === 404 || status === 400) {
         // Model unsupported/unavailable on this key; cool down and try next model
         modelCooldownUntil.set(candidate.model, Date.now() + 10 * 60 * 1000);

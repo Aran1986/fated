@@ -17,25 +17,52 @@ export default function StardustBalance({ className }: StardustBalanceProps) {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const fetchBalance = async () => {
-       const userId = localStorage.getItem('astralUserId') || 'guest_user';
-       try {
-          const res = await fetch(`/api/tokens/balance`, { headers: {'x-user-id': userId} });
-          if (res.ok) {
-             const data = await res.json();
-             setStardust(data.balance);
+    let isMounted = true;
+    let inFlight = false;
+    let nextAllowedAt = 0;
+    let backoffMs = 15000;
+
+    const fetchBalance = async (force = false) => {
+      if (!isMounted || inFlight) return;
+      if (!force && (document.hidden || Date.now() < nextAllowedAt)) return;
+
+      inFlight = true;
+      const userId = localStorage.getItem('astralUserId') || 'guest_user';
+      try {
+        const res = await fetch(`/api/tokens/balance`, { headers: { 'x-user-id': userId } });
+        if (res.ok) {
+          const data = await res.json();
+          if (isMounted && typeof data.balance === 'number') {
+            setStardust(data.balance);
           }
-       } catch {}
+          backoffMs = 15000;
+          nextAllowedAt = 0;
+        } else {
+          nextAllowedAt = Date.now() + backoffMs;
+          backoffMs = Math.min(backoffMs * 2, 120000);
+        }
+      } catch {
+        nextAllowedAt = Date.now() + backoffMs;
+        backoffMs = Math.min(backoffMs * 2, 120000);
+      } finally {
+        inFlight = false;
+      }
     };
 
-    fetchBalance();
-    const intervalId = setInterval(fetchBalance, 3000);
-    const handleUpdate = () => fetchBalance();
+    fetchBalance(true);
+    const intervalId = setInterval(() => fetchBalance(false), 15000);
+    const handleUpdate = () => fetchBalance(true);
+    const handleVisibility = () => {
+      if (!document.hidden) fetchBalance(false);
+    };
 
     window.addEventListener('stardust-update', handleUpdate);
+    document.addEventListener('visibilitychange', handleVisibility);
     return () => {
+      isMounted = false;
       clearInterval(intervalId);
       window.removeEventListener('stardust-update', handleUpdate);
+      document.removeEventListener('visibilitychange', handleVisibility);
     };
   }, []);
 

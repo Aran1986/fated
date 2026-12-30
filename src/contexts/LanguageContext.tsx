@@ -23,18 +23,21 @@ const dicts: Record<string, Record<string, string>> = {
 
 type LanguageContextType = {
   locale: string;
+  direction: "rtl" | "ltr";
   setLocale: (l: string) => void;
   t: (key: string, fallback?: string) => string;
 };
 
 export const LanguageContext = createContext<LanguageContextType>({
   locale: "en",
+  direction: "ltr",
   setLocale: () => {},
   t: (key: string, fallback?: string) => fallback || key,
 });
 
 export const LanguageProvider = ({ children }: { children: React.ReactNode }) => {
   const [locale, setLocale] = useState<string>("en");
+  const direction: "rtl" | "ltr" = ["fa", "ar"].includes(locale) ? "rtl" : "ltr";
 
   useEffect(() => {
     const saved = localStorage.getItem("preferred_lang");
@@ -52,8 +55,8 @@ export const LanguageProvider = ({ children }: { children: React.ReactNode }) =>
   useEffect(() => {
     localStorage.setItem("preferred_lang", locale);
     document.documentElement.lang = locale;
-    document.documentElement.dir = ["fa", "ar"].includes(locale) ? "rtl" : "ltr";
-  }, [locale]);
+    document.documentElement.dir = direction;
+  }, [locale, direction]);
 
   const t = (key: string, fallback?: string) => {
     return dicts[locale]?.[key] || 
@@ -63,7 +66,7 @@ export const LanguageProvider = ({ children }: { children: React.ReactNode }) =>
   };
 
   return (
-    <LanguageContext.Provider value={{ locale, setLocale, t }}>
+    <LanguageContext.Provider value={{ locale, direction, setLocale, t }}>
       {children}
     </LanguageContext.Provider>
   );

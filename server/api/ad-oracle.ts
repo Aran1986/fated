@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { Type, ThinkingLevel } from "@google/genai";
-import { getGeminiClient, isGeminiRateLimited, isQuotaOrRateLimitError, markGeminiRateLimited } from "../utils/gemini";
+import { Type } from "@google/genai";
+import { generateGeminiText } from "../utils/gemini";
 
 export const adOracleRouter = Router();
 
@@ -63,11 +63,6 @@ adOracleRouter.post("/", async (req, res) => {
       }
     }
 
-    const aiClient = getGeminiClient();
-    if (!aiClient || isGeminiRateLimited()) {
-      return res.json(fallbacks[cycle]);
-    }
-
     const prompt = `You are the Ad-Routing Oracle for our ecosystem. Based on the user's current session, state, and internal system events, you must decide what to display on the sticky Bottom Banner (AdBanner).
 
 Rules:
@@ -80,58 +75,55 @@ Make sure the "title" is catchy, and "expires_in_seconds" is 60.
 User State: ${JSON.stringify(userState || {})}
 `;
 
-    const response = await aiClient.models.generateContent({
-      model: "gemini-4-hydrogen",
+    const responseText = await generateGeminiText({
       contents: prompt,
-      config: {
-        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-        responseMimeType: "application/json",
-        responseSchema: {
-          type: Type.OBJECT,
-          properties: {
-            banner_type: {
-              type: Type.STRING,
-              description: "Must be STORE_RECOMMENDATION, PAID_AD, or CROSS_PROMO"
-            },
-            priority: {
-              type: Type.NUMBER,
-              description: "1 to 3"
-            },
-            content: {
-              type: Type.OBJECT,
-              properties: {
-                title: { type: Type.STRING },
-                cta_link: { type: Type.STRING },
-                style: {
-                  type: Type.OBJECT,
-                  properties: {
-                    bg_color: { type: Type.STRING },
-                    text_color: { type: Type.STRING },
-                    animation_effect: { type: Type.STRING }
-                  }
+      timeoutMs: 6000,
+      responseMimeType: "application/json",
+      responseSchema: {
+        type: Type.OBJECT,
+        properties: {
+          banner_type: {
+            type: Type.STRING,
+            description: "Must be STORE_RECOMMENDATION, PAID_AD, or CROSS_PROMO"
+          },
+          priority: {
+            type: Type.NUMBER,
+            description: "1 to 3"
+          },
+          content: {
+            type: Type.OBJECT,
+            properties: {
+              title: { type: Type.STRING },
+              cta_link: { type: Type.STRING },
+              style: {
+                type: Type.OBJECT,
+                properties: {
+                  bg_color: { type: Type.STRING },
+                  text_color: { type: Type.STRING },
+                  animation_effect: { type: Type.STRING }
                 }
               }
-            },
-            expires_in_seconds: { type: Type.NUMBER }
+            }
           },
-          required: ["banner_type", "priority", "content", "expires_in_seconds"]
-        }
+          expires_in_seconds: { type: Type.NUMBER }
+        },
+        required: ["banner_type", "priority", "content", "expires_in_seconds"]
       }
     });
 
-    const text = response.text || "{}";
-    const data = JSON.parse(text);
+    if (!responseText) {
+      adCache.set(cycle, { data: fallbacks[cycle], expiresAt: Date.now() + 60 * 1000 });
+      return res.json(fallbacks[cycle]);
+    }
+
+    const data = JSON.parse(responseText);
     data.expires_in_seconds = 60;
 
     adCache.set(cycle, { data, expiresAt: Date.now() + AD_CACHE_TTL_MS });
     return res.json(data);
   } catch (error: any) {
-    if (isQuotaOrRateLimitError(error)) {
-      markGeminiRateLimited(error);
-    } else {
-      console.error("Ad Oracle Error:", error?.message || error);
-    }
-
+    console.error("Ad Oracle Error:", error?.message || error);
+    adCache.set(cycle, { data: fallbacks[cycle], expiresAt: Date.now() + 60 * 1000 });
     return res.json(fallbacks[cycle]);
   }
 });

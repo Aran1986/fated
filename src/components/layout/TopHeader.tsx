@@ -11,19 +11,24 @@ export default function TopHeader() {
   const [isStoreOpen, setIsStoreOpen] = useState(false);
 
   useEffect(() => {
+    let isMounted = true;
     const fetchNotifs = async () => {
       const userId = localStorage.getItem('astralUserId') || 'guest_user';
       try {
-        const res = await fetch(`/api/notifications?userId=${userId}`);
+        const res = await fetch(`/api/notifications?userId=${encodeURIComponent(userId)}`);
+        if (!res.ok) return;
         const data = await res.json();
-        if (data.notifications) {
+        if (isMounted && data.notifications) {
           setUnreadCount(data.notifications.filter((n: any) => !n.read).length);
         }
-      } catch (err) {
+      } catch {
         // fail silently
       }
     };
     fetchNotifs();
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   return (

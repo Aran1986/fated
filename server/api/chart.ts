@@ -1,8 +1,8 @@
 import { Router } from 'express';
 import { seededRandom, hashString } from '../utils/crypto';
 import { getZodiacSign } from '../utils/astrology';
-import { Type, ThinkingLevel } from '@google/genai';
-import { getGeminiClient, isGeminiRateLimited, isQuotaOrRateLimitError, markGeminiRateLimited } from '../utils/gemini';
+import { Type } from '@google/genai';
+import { generateGeminiText } from '../utils/gemini';
 
 export const chartRouter = Router();
 
@@ -116,71 +116,61 @@ chartRouter.get("/deep", async (req, res) => {
   }
 
   try {
-    const ai = getGeminiClient();
-    if (ai && !isGeminiRateLimited()) {
-      const prompt = `You are a talented astrologer providing a "deep chart reading". 
+    const prompt = `You are a talented astrologer providing a "deep chart reading". 
 Provide 4 short paragraphs (Core Identity, The Shadow Self, Career Path, Romantic Destiny) based on the sun sign: ${sign}.
 Language: ${isFa ? 'Persian (Farsi)' : 'English'}.`;
-      
-      const response = await ai.models.generateContent({
-        model: 'gemini-4-hydrogen',
-        contents: prompt,
-        config: {
-          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-          responseMimeType: "application/json",
-          responseSchema: {
+
+    const responseText = await generateGeminiText({
+      contents: prompt,
+      timeoutMs: 9000,
+      responseMimeType: "application/json",
+      responseSchema: {
+        type: Type.OBJECT,
+        properties: {
+          core: {
             type: Type.OBJECT,
             properties: {
-              core: {
-                type: Type.OBJECT,
-                properties: {
-                  title: { type: Type.STRING },
-                  content: { type: Type.STRING }
-                },
-                required: ["title", "content"]
-              },
-              shadow: {
-                type: Type.OBJECT,
-                properties: {
-                  title: { type: Type.STRING },
-                  content: { type: Type.STRING }
-                },
-                required: ["title", "content"]
-              },
-              career: {
-                type: Type.OBJECT,
-                properties: {
-                  title: { type: Type.STRING },
-                  content: { type: Type.STRING }
-                },
-                required: ["title", "content"]
-              },
-              romantic: {
-                type: Type.OBJECT,
-                properties: {
-                  title: { type: Type.STRING },
-                  content: { type: Type.STRING }
-                },
-                required: ["title", "content"]
-              }
+              title: { type: Type.STRING },
+              content: { type: Type.STRING }
             },
-            required: ["core", "shadow", "career", "romantic"]
+            required: ["title", "content"]
+          },
+          shadow: {
+            type: Type.OBJECT,
+            properties: {
+              title: { type: Type.STRING },
+              content: { type: Type.STRING }
+            },
+            required: ["title", "content"]
+          },
+          career: {
+            type: Type.OBJECT,
+            properties: {
+              title: { type: Type.STRING },
+              content: { type: Type.STRING }
+            },
+            required: ["title", "content"]
+          },
+          romantic: {
+            type: Type.OBJECT,
+            properties: {
+              title: { type: Type.STRING },
+              content: { type: Type.STRING }
+            },
+            required: ["title", "content"]
           }
-        }
-      });
-      
-      if (response.text) {
-        const parsed = JSON.parse(response.text);
-        deepChartCache.set(cacheKey, { data: parsed, expiresAt: Date.now() + DEEP_CHART_CACHE_TTL_MS });
-        return res.json({ data: parsed });
+        },
+        required: ["core", "shadow", "career", "romantic"]
       }
+    });
+
+    if (responseText) {
+      const parsed = JSON.parse(responseText);
+      deepChartCache.set(cacheKey, { data: parsed, expiresAt: Date.now() + DEEP_CHART_CACHE_TTL_MS });
+      return res.json({ data: parsed });
     }
   } catch (err: any) {
-    if (isQuotaOrRateLimitError(err)) {
-      markGeminiRateLimited(err);
-    } else {
-      console.error("AI Chart Error:", err?.message || err);
-    }
+    console.error("AI Chart Parse Error:", err?.message || err);
   }
 
   const coreTexts = isFa ? [

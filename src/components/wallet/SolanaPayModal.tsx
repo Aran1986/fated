@@ -33,26 +33,36 @@ export default function SolanaPayModal({ isOpen, onClose, amountUSD, userId }: S
   }, [isOpen, tokenType, amountUSD]);
 
   useEffect(() => {
-    let interval: any;
+    let interval: ReturnType<typeof setInterval> | undefined;
+    let isMounted = true;
+    let inFlight = false;
     if (qrUrl && status === 'pending' && !warning) {
       interval = setInterval(async () => {
+        if (!isMounted || inFlight) return;
+        inFlight = true;
         try {
           const res = await fetch('/api/solana/verify-tx', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ reference, tokenType, amountInUSD: amountUSD, userId })
           });
+          if (!res.ok) return;
           const data = await res.json();
-          if (data.success) {
+          if (isMounted && data.success) {
             setStatus('success');
-            clearInterval(interval);
+            if (interval) clearInterval(interval);
           }
-        } catch (err) {
+        } catch {
           // keep polling, waiting for payment
+        } finally {
+          inFlight = false;
         }
       }, 5000); // Check every 5 seconds
     }
-    return () => clearInterval(interval);
+    return () => {
+      isMounted = false;
+      if (interval) clearInterval(interval);
+    };
   }, [qrUrl, status, reference, tokenType, amountUSD, userId, warning]);
 
   const generatePayment = async () => {
